@@ -1,0 +1,43 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.game_highlight_hype;
+
+import "webcast/data.proto";
+
+message HighlightHypeRound {
+  string round_id_str = 1;
+  string room_id_str = 2;
+  int64 game_id = 3;
+  string highlight_type = 4;
+  .webcast.data.Text highlight_type_name = 5;
+  int64 start_at = 6;
+  int64 end_at = 7;
+  int64 target_score = 8;
+  string cover_url = 9;  // unverified
+  string highlight_url = 10;  // unverified
+  string cover_uri = 11;  // unverified
+  string highlight_uri = 12;  // unverified
+  .webcast.data.game_highlight_hype.HighlightHypeRoundState state = 13;
+  int64 total_score = 14;  // unverified
+  repeated .webcast.data.game_highlight_hype.HighlightHypeRoundTopSupporter top10 = 15;  // unverified
+  int64 contributor_count = 16;  // unverified
+  .webcast.data.Text game_name = 17;  // unverified
+  string game_cover_url = 18;  // unverified
+}
+
+enum HighlightHypeRoundState {
+  HIGHLIGHT_HYPE_ROUND_STATE_HIGHLIGHT_HYPE_ROUND_STATE_UNKNOWN = 0;
+  HIGHLIGHT_HYPE_ROUND_STATE_HIGHLIGHT_HYPE_ROUND_STATE_PENDING = 1;
+  HIGHLIGHT_HYPE_ROUND_STATE_HIGHLIGHT_HYPE_ROUND_STATE_CHARGING = 2;
+  HIGHLIGHT_HYPE_ROUND_STATE_HIGHLIGHT_HYPE_ROUND_STATE_SETTLED = 3;
+}
+
+message HighlightHypeRoundTopSupporter {
+  .webcast.data.User user = 1;  // unverified
+  int64 score = 2;  // unverified
+}

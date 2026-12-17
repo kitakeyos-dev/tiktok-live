@@ -1,0 +1,36 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.multi_guest_play;
+
+enum PlayScene {
+  PLAY_SCENE_PLAY_SCENE_UNKNOWN = 0;
+  PLAY_SCENE_PLAY_SCENE_COUNTDOWN_FOR_ALL = 1;
+  PLAY_SCENE_PLAY_SCENE_COUNTDOWN_FOR_SINGLE = 2;
+  PLAY_SCENE_PLAY_SCENE_LIVE_SHOW = 3;
+  PLAY_SCENE_PLAY_SCENE_AIGC = 4;
+  PLAY_SCENE_PLAY_SCENE_KARAOKE = 5;
+  PLAY_SCENE_PLAY_SCENE_DRAW_GUESS = 6;
+  PLAY_SCENE_PLAY_SCENE_ENLARGE_GRID = 7;
+  PLAY_SCENE_PLAY_SCENE_GIFT_PRIORITY_LINK = 8;
+  PLAY_SCENE_PLAY_SCENE_GIFT_THRESHOLD_LINK = 9;
+  PLAY_SCENE_PLAY_SCENE_NOTICE_BOARD = 10;
+  PLAY_SCENE_PLAY_SCENE_PLAYBOOK = 11;
+  PLAY_SCENE_PLAY_SCENE_GUEST_SHOWDOWN = 12;
+  PLAY_SCENE_PLAY_SCENE_TOP_GUEST = 13;
+  PLAY_SCENE_PLAY_SCENE_ENLARGE_GUEST = 14;
+  PLAY_SCENE_PLAY_SCENE_TEXT_HEADER = 15;
+  PLAY_SCENE_PLAY_SCENE_VIBING_SHOW = 16;
+  PLAY_SCENE_PLAY_SCENE_JUST_DANCE = 1000;
+}
+
+enum PlayUserTag {
+  PLAY_USER_TAG_PLAY_USER_TAG_UNKNOWN = 0;
+  PLAY_USER_TAG_PLAY_USER_TAG_GUEST_SHOWDOWN_NORMAL = 1;
+  PLAY_USER_TAG_PLAY_USER_TAG_GUEST_SHOWDOWN_WINNER = 2;
+  PLAY_USER_TAG_PLAY_USER_TAG_GUEST_SHOWDOWN_LOSER = 3;
+}

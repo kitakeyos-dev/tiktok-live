@@ -1,0 +1,10 @@
+[package]
+name = "protogen"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+prost-build = "0.14"
+prost-types = "0.14"
+protox = "0.10"

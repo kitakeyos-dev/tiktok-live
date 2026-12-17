@@ -1,0 +1,24 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package tikcast.linkmic.battle_common;
+
+enum BattleInvitationRole {
+  BATTLE_INVITATION_ROLE_BATTLE_INVITATION_ROLE_UNKNOWN = 0;
+  BATTLE_INVITATION_ROLE_BATTLE_INVITATION_ROLE_INVITER = 1;
+  BATTLE_INVITATION_ROLE_BATTLE_INVITATION_ROLE_INVITEE = 2;
+}
+
+enum BattleInviteType {
+  BATTLE_INVITE_TYPE_NORMAL = 0;
+  BATTLE_INVITE_TYPE_AGAIN = 1;
+  BATTLE_INVITE_TYPE_BATTLE_INVITE_TYPE_TEAM_PAIR_INVITER = 2;
+  BATTLE_INVITE_TYPE_BATTLE_INVITE_TYPE_TEAM_PAIR_QUICK_RECOMMEND_COHOST_INVITEE = 3;
+  BATTLE_INVITE_TYPE_BATTLE_INVITE_TYPE_TEAM_PAIR_QUICK_RECOMMEND_SOLO_INVITEE = 4;
+  BATTLE_INVITE_TYPE_BATTLE_INVITE_TYPE_DIRECT_BATTLE = 5;
+  BATTLE_INVITE_TYPE_BATTLE_INVITE_TYPE_REMATCH_RECOMMEND = 6;
+}

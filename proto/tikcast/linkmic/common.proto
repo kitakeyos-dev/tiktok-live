@@ -1,0 +1,639 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package tikcast.linkmic.common;
+
+import "webcast/data.proto";
+
+enum AgreeStatus {
+  AGREE_STATUS_AGREE_UNKNOWN = 0;
+  AGREE_STATUS_AGREE = 1;
+  AGREE_STATUS_REJECT = 2;
+}
+
+message AllListUser {
+  repeated .tikcast.linkmic.common.LinkLayerListUser linked_list = 2;
+  repeated .tikcast.linkmic.common.LinkLayerListUser applied_list = 3;  // unverified
+  repeated .tikcast.linkmic.common.LinkLayerListUser invited_list = 4;  // unverified
+  repeated .tikcast.linkmic.common.LinkLayerListUser ready_list = 5;  // unverified
+}
+
+message AnchorLayoutSetting {
+  .tikcast.linkmic.common.LayoutStyle latest_layout_style = 1;  // unverified
+  repeated .tikcast.linkmic.common.AnchorLayoutStyleSetting layout_style_settings = 2;  // unverified
+  repeated .tikcast.linkmic.common.AnchorPanelLayoutTypeSetting panel_layout_type_setting = 3;  // unverified
+}
+
+message AnchorLayoutStyleSetting {
+  .tikcast.linkmic.common.LayoutStyle layout_style = 1;  // unverified
+  int32 max_position = 2;  // unverified
+}
+
+message AnchorPanelLayoutTypeSetting {
+  .tikcast.linkmic.common.PanelLayoutType panel_layout_type = 1;  // unverified
+  int32 max_position = 2;  // unverified
+}
+
+message ByteRTCExtInfo {
+  int32 default_signaling_server_first = 1;  // unverified
+}
+
+message CohostStreamConfig {
+  string screen_share_stream_id = 1;  // unverified
+}
+
+message CohostTypeLayoutExtra {
+  int32 is_zoom_layout = 1;  // unverified
+  int32 offset_y = 2;
+  int32 scene = 3;
+  bool local_layout_only = 4;  // unverified
+  int32 is_enlarge_mode = 5;  // unverified
+  bool disable_match_component = 6;  // unverified
+  int32 rematch_spot_id = 7;  // unverified
+  int64 screen_share_user_id = 8;  // unverified
+}
+
+message CohostTypeLayoutNonSeiExtra {
+}
+
+message CohostTypeSpotExtra {
+  bool is_enlarged = 1;  // unverified
+  .tikcast.linkmic.common.ContentPositionType content_type = 2;  // unverified
+  int32 pre_enlarge_spot_id = 3;  // unverified
+}
+
+message CohostTypeSpotNonSeiExtra {
+}
+
+message CohostUserInfo {
+  message CohostMode {
+    bool is_take_the_stage_v2_supported = 1;  // unverified
+    int64 highest_take_the_stage_version_supported = 2;  // unverified
+  }
+  int64 permission_type = 1;  // unverified
+  .tikcast.linkmic.common.SourceType source_type = 2;  // unverified
+  bool is_low_version = 3;  // unverified
+  int64 best_teammate_uid = 4;  // unverified
+  bool has_topic_perm = 5;  // unverified
+  .tikcast.linkmic.common.CohostStreamConfig stream_config = 6;  // unverified
+  bool in_different_invite_type_control_group = 7;  // unverified
+  .tikcast.linkmic.common.CohostUserInfo.CohostMode cohost_mode = 8;  // unverified
+  string nickname = 11;  // unverified
+  string display_id = 12;  // unverified
+  .webcast.data.Image avatar_thumb = 13;  // unverified
+  int64 follow_status = 14;  // unverified
+  string user_id_str = 15;  // unverified
+  bool is_enigma = 16;  // unverified
+}
+
+message ContentPosition {
+  string content_i_d = 1;  // unverified
+  .tikcast.linkmic.common.ContentPositionType content_type = 2;  // unverified
+  .tikcast.linkmic.common.Position pos = 3;  // unverified
+  string content_linkmic_i_d = 4;  // unverified
+  int64 start_time_nano = 5;  // unverified
+}
+
+enum ContentPositionType {
+  CONTENT_POSITION_TYPE_CONTENT_POSITION_TYPE_UNKNOWN = 0;
+  CONTENT_POSITION_TYPE_CONTENT_POSITION_TYPE_STREAM = 1;
+  CONTENT_POSITION_TYPE_CONTENT_POSITION_TYPE_LIVE_STUDIO_STREAM_PORTRAIT = 2;
+  CONTENT_POSITION_TYPE_CONTENT_POSITION_TYPE_LIVE_STUDIO_STREAM_LANDSCAPE = 3;
+  CONTENT_POSITION_TYPE_CONTENT_POSITION_TYPE_JUST_DANCE = 5;
+}
+
+message DSLConfig {
+  int32 scene_version = 1;  // unverified
+  string layout_id = 2;  // unverified
+}
+
+message GroupChannelAllUser {
+  int64 group_channel_id = 1;
+  repeated .tikcast.linkmic.common.GroupChannelUser user = 2;
+  int64 content_version = 3;
+}
+
+message GroupChannelUser {
+  int64 channel_id = 1;
+  .tikcast.linkmic.common.GroupStatus status = 2;
+  .tikcast.linkmic.common.JoinType type = 3;
+  .tikcast.linkmic.common.AllListUser all_user = 4;
+  int64 join_time = 5;
+  int64 linked_time = 6;
+  .tikcast.linkmic.common.GroupPlayer owner_user = 7;
+  string group_linkmic_id = 8;
+}
+
+message GroupPlayer {
+  int64 channel_id = 1;
+  .tikcast.linkmic.common.Player user = 2;
+}
+
+enum GroupStatus {
+  GROUP_STATUS_GROUP_STATUS_UNKNOWN = 0;
+  GROUP_STATUS_GROUP_STATUS_WAITING = 1;
+  GROUP_STATUS_GROUP_STATUS_LINKED = 3;
+}
+
+enum GuestSubscribeMode {
+  GUEST_SUBSCRIBE_MODE_GUEST_SUBSCRIBE_MODE_UNDEFINED = 0;
+  GUEST_SUBSCRIBE_MODE_GUEST_SUBSCRIBE_MODE_NONE = 1;
+  GUEST_SUBSCRIBE_MODE_GUEST_SUBSCRIBE_MODE_AUDIO_ONLY = 2;
+  GUEST_SUBSCRIBE_MODE_GUEST_SUBSCRIBE_MODE_VIDEO_ONLY = 3;
+  GUEST_SUBSCRIBE_MODE_GUEST_SUBSCRIBE_MODE_AUDIO_AND_VIDEO = 4;
+}
+
+message GuestUserInfo {
+  string user_id_str = 1;  // unverified
+  string nickname = 2;  // unverified
+  string display_id = 3;  // unverified
+  .webcast.data.Image avatar_thumb = 4;  // unverified
+  int64 room_id = 5;  // unverified
+  string linkmic_id_str = 6;  // unverified
+  bool is_enigma = 7;  // unverified
+}
+
+enum JoinType {
+  JOIN_TYPE_JOIN_TYPE_UNKNOWN = 0;
+  JOIN_TYPE_CHANNEL_APPLY = 1;
+  JOIN_TYPE_CHANNEL_INVITE = 2;
+  JOIN_TYPE_GROUP_APPLY = 100;
+  JOIN_TYPE_GROUP_APPLY_FOLLOW = 101;
+  JOIN_TYPE_GROUP_INVITE = 102;
+  JOIN_TYPE_GROUP_INVITE_FOLLOW = 103;
+  JOIN_TYPE_GROUP_OWNER_JOIN = 104;
+}
+
+enum KickoutReason {
+  KICKOUT_REASON_KICKOUT_REASON_UNKNOWN = 0;
+  KICKOUT_REASON_KICKOUT_REASON_FIRST_FRAME_TIMEOUT = 1;
+  KICKOUT_REASON_KICKOUT_REASON_BY_HOST = 2;
+  KICKOUT_REASON_KICKOUT_REASON_RTC_LOST_CONNECTION = 3;
+  KICKOUT_REASON_KICKOUT_REASON_BY_PUNISH = 4;
+  KICKOUT_REASON_KICKOUT_REASON_BY_ADMIN = 5;
+  KICKOUT_REASON_KICKOUT_REASON_HOST_REMOVE_ALL_GUESTS = 6;
+  KICKOUT_REASON_KICKOUT_REASON_ENIGMA_EXPIRE = 7;
+}
+
+message LayoutData {
+  .tikcast.linkmic.common.LayoutState layout = 1;
+  repeated .tikcast.linkmic.common.SpotInfo spot_list = 2;
+  int64 version = 3;
+  int64 group_channel_id = 4;
+  repeated .tikcast.linkmic.common.PosIdentity ui_pos = 101;  // unverified
+}
+
+enum LayoutEnlargeStatus {
+  LAYOUT_ENLARGE_STATUS_NONE = 0;
+  LAYOUT_ENLARGE_STATUS_SINGLE_ENLARGED = 1;
+  LAYOUT_ENLARGE_STATUS_DOUBLE_ENLARGED = 2;
+}
+
+message LayoutState {
+  string layout_id = 1;
+  string layout_key = 2;
+  .tikcast.linkmic.common.MultiGuestLayoutExtra multi_guest_layout_extra = 3;
+  .tikcast.linkmic.common.MultiGuestLayoutNonSeiExtra multi_guest_layout_non_sei_extra = 4;
+  .tikcast.linkmic.common.CohostTypeLayoutExtra cohost_layout_extra = 5;
+  .tikcast.linkmic.common.CohostTypeLayoutNonSeiExtra cohost_layout_non_sei_extra = 6;  // unverified
+}
+
+enum LayoutStyle {
+  LAYOUT_STYLE_UNDEFINED = 0;
+  LAYOUT_STYLE_OVERLAPPING_FLOW = 1;
+  LAYOUT_STYLE_OVERLAPPING_FIXED = 2;
+  LAYOUT_STYLE_GRID_FLOW = 3;
+  LAYOUT_STYLE_GRID_FIXED = 4;
+}
+
+message LinkEnvelopeMessagePayload {
+  enum LinkEnvelopeMessageType {
+    LINK_ENVELOPE_MESSAGE_TYPE_LINK_ENVELOPE_MESSAGE_TYPE_UNKNOWN = 0;
+    LINK_ENVELOPE_MESSAGE_TYPE_LINK_ENVELOPE_MESSAGE_TYPE_RESOLUTION_DEMAND = 1;
+  }
+  .tikcast.linkmic.common.LinkEnvelopeMessagePayload.LinkEnvelopeMessageType message_type = 1;  // unverified
+  .tikcast.linkmic.common.ResolutionDemandPayload resolution_demand_payload = 100;  // unverified
+}
+
+message LinkLayerListUser {
+  .tikcast.linkmic.common.Player user = 1;
+  string linkmic_id = 2;
+  .tikcast.linkmic.common.Position pos = 3;
+  int64 linked_time_nano = 4;
+  string app_version = 5;  // unverified
+  .tikcast.linkmic.common.LinkerUserType user_type = 6;
+  string linker_session_id = 7;  // unverified
+}
+
+enum LinkMicUserAdminType {
+  LINK_MIC_USER_ADMIN_TYPE_UNDEFINED_TYPE = 0;
+  LINK_MIC_USER_ADMIN_TYPE_MANAGER_TYPE = 1;
+  LINK_MIC_USER_ADMIN_TYPE_HOST_TYPE = 2;
+}
+
+message LinkPosition {
+  int32 position = 1;  // unverified
+  int32 opt = 2;  // unverified
+}
+
+message LinkUserIdentity {
+  .tikcast.linkmic.common.Player player = 1;  // unverified
+  string link_mic_id = 2;  // unverified
+  int64 channel_id = 3;  // unverified
+}
+
+enum LinkedSubReason {
+  LINKED_SUB_REASON_LINKED_SUB_REASON_UNKNOWN = 0;
+  LINKED_SUB_REASON_LINKED_SUB_REASON_REJECT_RETRY_AUTO_PERMIT = 1;
+}
+
+message LinkerMediaChangeOperator {
+  int64 user_id = 1;  // unverified
+  .tikcast.linkmic.common.LinkMicUserAdminType operator_type = 2;  // unverified
+  string nick_name = 3;  // unverified
+  string display_id = 4;  // unverified
+}
+
+enum LinkerMode {
+  LINKER_MODE_LINKER_MODE_UNKNOWN = 0;
+  LINKER_MODE_LINKER_MODE_INNER = 1;
+  LINKER_MODE_LINKER_MODE_CROSS = 2;
+  LINKER_MODE_LINKER_MODE_MIXED = 3;
+}
+
+enum LinkerUserType {
+  LINKER_USER_TYPE_LINKER_USER_TYPE_UNKNOWN = 0;
+  LINKER_USER_TYPE_LINKER_USER_TYPE_GUEST = 1;
+  LINKER_USER_TYPE_LINKER_USER_TYPE_HOST = 2;
+}
+
+enum MigrateType {
+  MIGRATE_TYPE_MIGRATE_TYPE_DEFAULT = 0;
+  MIGRATE_TYPE_MIGRATE_TYPE_MIGRATE_GROUP = 1;
+  MIGRATE_TYPE_MIGRATE_TYPE_PERMIT_JOIN_MERGE = 2;
+  MIGRATE_TYPE_MIGRATE_TYPE_JOIN_DIRECT_MERGE = 3;
+  MIGRATE_TYPE_MIGRATE_TYPE_LEAVE_GROUP_SPLITED = 4;
+  MIGRATE_TYPE_MIGRATE_TYPE_PERMIT_JOIN_FALLBACK_GROUP_CHANGED = 5;
+}
+
+message MigrationDetails {
+  bool is_migrate = 1;  // unverified
+  int64 source_group_channel_id = 2;  // unverified
+  int64 target_group_channel_id = 3;  // unverified
+  .tikcast.linkmic.common.MigrateType migrate_type = 4;  // unverified
+}
+
+message MultiGuestLayoutExtra {
+  .tikcast.linkmic.common.LayoutStyle origin_layout_style = 1;  // unverified
+  .tikcast.linkmic.common.LayoutStyle current_layout_style = 2;  // unverified
+  int32 origin_max_position = 3;  // unverified
+  int32 current_max_position = 4;  // unverified
+  .tikcast.linkmic.common.LayoutEnlargeStatus enlarge_status = 5;  // unverified
+  .tikcast.linkmic.common.PanelLayoutType current_panel_layout_type = 6;  // unverified
+  .tikcast.linkmic.common.SocialGameLayoutExtra social_game = 7;  // unverified
+}
+
+message MultiGuestLayoutNonSeiExtra {
+  .tikcast.linkmic.common.SocialGameLayoutNonSeiExtra social_game = 1;  // unverified
+  bool enable_sharebg_show = 2;  // unverified
+}
+
+message MultiGuestSpotExtra {
+  bool is_enlarged = 1;  // unverified
+  bool is_single_zoom_enabled = 2;  // unverified
+  bool is_double_zoom_enabled = 3;  // unverified
+  bool is_switch_spot_enabled = 4;  // unverified
+  int32 spot_rank = 5;  // unverified
+  .tikcast.linkmic.common.ContentPositionType content_position_type = 6;  // unverified
+  .tikcast.linkmic.common.SocialGameUserSpotExtra social_game_user = 7;  // unverified
+}
+
+message MultiGuestSpotNonSeiExtra {
+  .tikcast.linkmic.common.SocialGameUserSpotNonSeiExtra social_game_user = 1;  // unverified
+}
+
+enum PanelLayoutType {
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_UNDEFINED = 0;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_FULLSCREEN = 1;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_OVERLAPPING_FLOW = 2;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_OVERLAPPING_FIXED = 3;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_GRID_FLOW = 4;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_GRID_FIXED = 5;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_GRID_FIXED_DOUBLE_LARGE = 6;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_OVERLAPPING_FIXED_DOUBLE_CAMP = 7;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_UGC = 8;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_AUDIO_FIXED_GRID = 9;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_AUDIO_SPOTLIGHT = 10;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_THEATER = 11;
+  PANEL_LAYOUT_TYPE_PANEL_LAYOUT_TYPE_ROUND_TABLE = 12;
+}
+
+message Player {
+  int64 room_id = 1;
+  int64 user_id = 2;
+}
+
+message PosIdentity {
+  .tikcast.linkmic.common.PosIdentityType type = 1;
+  string value = 2;
+}
+
+message PosIdentityExtra {
+  string content_linkmic_i_d = 1;  // unverified
+  .tikcast.linkmic.common.GuestSubscribeMode guest_subscribe_mode = 2;  // unverified
+}
+
+enum PosIdentityType {
+  POS_IDENTITY_TYPE_IDENTITY_EMPTY_SLOT = 0;
+  POS_IDENTITY_TYPE_IDENTITY_RTC_USER_ID = 1;
+  POS_IDENTITY_TYPE_IDENTITY_RTC_STREAM_ID = 2;
+  POS_IDENTITY_TYPE_IDENTITY_LIVE_USER_ID = 3;
+}
+
+message Position {
+  int32 type = 1;  // unverified
+  .tikcast.linkmic.common.LinkPosition link = 2;  // unverified
+}
+
+message RTCBitrateMap {
+  int32 xx1 = 1;  // unverified
+  int32 xx2 = 2;  // unverified
+  int32 xx3 = 3;  // unverified
+  int32 xx4 = 4;  // unverified
+}
+
+message RTCEngineConfig {
+  string rtc_app_id = 1;  // unverified
+  string rtc_user_id = 2;  // unverified
+  string rtc_token = 3;  // unverified
+  int64 rtc_channel_id = 4;  // unverified
+}
+
+message RTCExtraInfo {
+  .tikcast.linkmic.common.RTCEngineConfig live_rtc_engine_config = 1;  // unverified
+  repeated .tikcast.linkmic.common.RTCLiveVideoParam live_rtc_video_param = 2;  // unverified
+  .tikcast.linkmic.common.RTCBitrateMap rtc_bitrate_map = 3;  // unverified
+  int32 rtc_fps = 4;  // unverified
+  .tikcast.linkmic.common.RTCMixBase rtc_mix_base = 5;  // unverified
+  .tikcast.linkmic.common.ByteRTCExtInfo byte_rtc_ext_info = 6;  // unverified
+  .tikcast.linkmic.common.RTCInfoExtra extra = 7;  // unverified
+  string rtc_business_id = 8;  // unverified
+  .tikcast.linkmic.common.RTCOther rtc_other = 9;  // unverified
+  int32 interact_client_type = 10;  // unverified
+}
+
+message RTCInfoExtra {
+  string version = 1;  // unverified
+}
+
+message RTCLiveVideoParam {
+  int32 strategy_id = 1;  // unverified
+  .tikcast.linkmic.common.RTCVideoParam params = 2;  // unverified
+}
+
+message RTCMixBase {
+  int32 bitrate = 1;  // unverified
+}
+
+message RTCOther {
+  int32 max_transcoding_cb_interval_second = 1;  // unverified
+}
+
+message RTCVideoParam {
+  int32 width = 1;  // unverified
+  int32 height = 2;  // unverified
+  int32 fps = 3;  // unverified
+  int32 bitrate_kbps = 4;  // unverified
+}
+
+enum ReplyStatus {
+  REPLY_STATUS_REPLY_STATUS_UNKNOWN = 0;
+  REPLY_STATUS_REPLY_STATUS_AGREE = 1;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_PERSONALLY = 2;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_TYPE_NOT_SUPPORT = 3;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_PROCESSING_INVITATION = 4;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_BY_TIMEOUT = 5;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_EXCEPTION = 6;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_SYSTEM_NOT_SUPPORTED = 7;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_SUBTYPE_DIFFERENCE = 8;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_MICROOM = 9;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_NOT_LOAD_PLUGIN = 10;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_MULTI_GUEST = 11;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_PAUSE_LIVE = 12;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_OPEN_CAMERA_DIALOG_SHOWING = 13;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_DRAW_GUESSING = 14;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_RANDOM_MATCHING = 15;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_MATCH_PROCESSING = 16;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_MICROOM_FOR_MULTI_COHOST = 17;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_COHOST_FINISHED = 18;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_NOT_CONNECTED = 19;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_LINKMIC_FULL = 20;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_ARC_INCOMPATIBLE = 21;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_PROCESSING_OTHER_INVITE = 22;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_PROCESSING_OTHER_APPLY = 23;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_ANCHOR_COHOST = 24;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_TOPIC_PAIRING = 25;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_POSITION_CONFLICT = 26;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_CONFLICT_QUICK_COHOST = 27;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_TAKE_STAGE_PROCESSING = 28;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_CATCH_BEANS_PROCESSING = 29;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_VIEWER_WISHES_PROCESSING = 30;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_IN_COHOST_WITH_GUEST = 31;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_SERVER_IN_COHOST_WITH_GUEST = 33;
+  REPLY_STATUS_REPLY_STATUS_REFUSE_SERVER_EXCEPTION = 34;
+}
+
+message ResolutionDemandPayload {
+  enum ResolutionDemandActionType {
+    RESOLUTION_DEMAND_ACTION_TYPE_RESOLUTION_DEMAND_ACTION_TYPE_UNKNOWN = 0;
+    RESOLUTION_DEMAND_ACTION_TYPE_RESOLUTION_DEMAND_ACTION_TYPE_DEMAND = 1;
+    RESOLUTION_DEMAND_ACTION_TYPE_RESOLUTION_DEMAND_ACTION_TYPE_CANCEL = 2;
+  }
+  .tikcast.linkmic.common.ResolutionDemandPayload.ResolutionDemandActionType action = 1;  // unverified
+  double width_ratio = 2;  // unverified
+  double height_ratio = 3;  // unverified
+  string config_id = 4;  // unverified
+  string layout_key = 5;  // unverified
+  int64 spot_id = 6;  // unverified
+  int64 canvas_width = 7;  // unverified
+  int64 canvas_height = 8;  // unverified
+  int64 timestamp_ms = 9;  // unverified
+}
+
+enum Scene {
+  SCENE_SCENE_UNKNOWN = 0;
+  SCENE_SCENE_CO_HOST = 2;
+  SCENE_SCENE_MULTI_LIVE = 4;
+}
+
+enum SocialGameID {
+  SOCIAL_GAME_ID_SOCIAL_GAME_ID_NONE = 0;
+  SOCIAL_GAME_ID_SOCIAL_GAME_ID_JUST_DANCE = 1000;
+  SOCIAL_GAME_ID_SOCIAL_GAME_ID_LUDO = 1001;
+}
+
+enum SocialGameJustDanceStatus {
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_NONE = 0;
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_PREPARE = 1;
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_START = 2;
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_FINISH = 3;
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_PREPARE_LAYOUT = 6;
+  SOCIAL_GAME_JUST_DANCE_STATUS_SOCIAL_GAME_JUST_DANCE_STATUS_DATA_INVALID = 99;
+}
+
+enum SocialGameJustDanceUserStatus {
+  SOCIAL_GAME_JUST_DANCE_USER_STATUS_SOCIAL_GAME_JUST_DANCE_USER_STATUS_NONE = 0;
+  SOCIAL_GAME_JUST_DANCE_USER_STATUS_SOCIAL_GAME_JUST_DANCE_USER_STATUS_PREPARE = 1;
+  SOCIAL_GAME_JUST_DANCE_USER_STATUS_SOCIAL_GAME_JUST_DANCE_USER_STATUS_READY = 2;
+}
+
+message SocialGameLayoutExtra {
+  .tikcast.linkmic.common.SocialGameID game_id = 1;  // unverified
+  .tikcast.linkmic.common.SocialGameJustDanceStatus game_just_dance_status = 2;  // unverified
+  int64 game_session_id = 3;  // unverified
+  int64 game_start_play_ms = 4;  // unverified
+  int64 game_option_id = 5;  // unverified
+  string loki_panel_name = 6;  // unverified
+  string required_loki_resource_id = 7;  // unverified
+  string optional_loki_resource_id = 8;  // unverified
+  int64 loki_update_ts = 9;  // unverified
+  string external_room_id = 10;  // unverified
+  string external_round_id = 11;  // unverified
+  int64 social_game_id = 12;  // unverified
+  int64 game_provider_id = 13;  // unverified
+  int64 external_game_id = 14;  // unverified
+  string stream_id = 15;  // unverified
+  .tikcast.linkmic.common.SocialGameStatus game_status = 16;  // unverified
+}
+
+message SocialGameLayoutNonSeiExtra {
+  string just_dance_song_title = 1;  // unverified
+}
+
+enum SocialGameStatus {
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_NONE = 0;
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_PREPARE = 1;
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_START = 2;
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_FINISH = 3;
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_PREPARE_LAYOUT = 6;
+  SOCIAL_GAME_STATUS_SOCIAL_GAME_STATUS_DATA_INVALID = 99;
+}
+
+message SocialGameUserSpotExtra {
+  .tikcast.linkmic.common.SocialGameJustDanceUserStatus game_just_dance_user_status = 1;  // unverified
+  bool is_enlarged = 2;  // unverified
+  bool is_main_content = 3;  // unverified
+  int64 render_type = 4;  // unverified
+  .tikcast.linkmic.common.SocialGameUserStatus game_user_status = 5;  // unverified
+}
+
+message SocialGameUserSpotNonSeiExtra {
+  int32 game_score = 1;  // unverified
+}
+
+enum SocialGameUserStatus {
+  SOCIAL_GAME_USER_STATUS_SOCIAL_GAME_USER_STATUS_NONE = 0;
+  SOCIAL_GAME_USER_STATUS_SOCIAL_GAME_USER_STATUS_PREPARE = 1;
+  SOCIAL_GAME_USER_STATUS_SOCIAL_GAME_USER_STATUS_READY = 2;
+}
+
+enum SourceType {
+  SOURCE_TYPE_SOURCE_TYPE_UNKNOWN = 0;
+  SOURCE_TYPE_SOURCE_TYPE_FRIEND_LIST = 1;
+  SOURCE_TYPE_SOURCE_TYPE_RECOMMEND_LIST = 2;
+  SOURCE_TYPE_SOURCE_TYPE_RECENT = 3;
+  SOURCE_TYPE_SOURCE_TYPE_OTHER_FOLLOW = 4;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_PAIR = 5;
+  SOURCE_TYPE_SOURCE_TYPE_ACTIVITY = 6;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_RECOMMEND = 7;
+  SOURCE_TYPE_SOURCE_TYPE_OFFICIAL_CHANNEL = 8;
+  SOURCE_TYPE_SOURCE_TYPE_BEST_TEAMMATE = 9;
+  SOURCE_TYPE_SOURCE_TYPE_RESERVATION = 10;
+  SOURCE_TYPE_SOURCE_TYPE_PAIRING = 11;
+  SOURCE_TYPE_SOURCE_TYPE_PAIRING_ON_RESERVATION = 12;
+  SOURCE_TYPE_SOURCE_TYPE_TOPIC_QUICK_PAIR = 13;
+  SOURCE_TYPE_SOURCE_TYPE_TOPIC_QUICK_RECOMMEND = 14;
+  SOURCE_TYPE_SOURCE_TYPE_ONLINE_FRIEND_CAPSULE = 15;
+  SOURCE_TYPE_SOURCE_TYPE_NR_SELF_LOSS_CAPSULE = 16;
+  SOURCE_TYPE_SOURCE_TYPE_NR_OPPONENT_LOSS_CAPSULE = 17;
+  SOURCE_TYPE_SOURCE_TYPE_WEEKLY_RANK = 20;
+  SOURCE_TYPE_SOURCE_TYPE_HOURLY_RANK = 21;
+  SOURCE_TYPE_SOURCE_TYPE_WEEKLY_RISING = 23;
+  SOURCE_TYPE_SOURCE_TYPE_WEEKLY_ROOKIE = 24;
+  SOURCE_TYPE_SOURCE_TYPE_CONNECTION_LIST = 25;
+  SOURCE_TYPE_SOURCE_TYPE_DAILY_RANK = 26;
+  SOURCE_TYPE_SOURCE_TYPE_DAILY_RANK_HALL_OF_FAME = 27;
+  SOURCE_TYPE_SOURCE_TYPE_RESERVATION_BUBBLE = 28;
+  SOURCE_TYPE_SOURCE_TYPE_PAIRING_BUBBLE = 29;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_PHASE_ONE = 30;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_PHASE_TWO = 31;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_PHASE_THREE = 32;
+  SOURCE_TYPE_SOURCE_TYPE_DAILY_ROOKIE = 33;
+  SOURCE_TYPE_SOURCE_TYPE_MAY_KNOW_LIST = 34;
+  SOURCE_TYPE_SOURCE_TYPE_BANNER = 35;
+  SOURCE_TYPE_SOURCE_TYPE_FANS_TEAM_RANK = 36;
+  SOURCE_TYPE_SOURCE_TYPE_SEARCH = 37;
+  SOURCE_TYPE_SOURCE_TYPE_EOY_RANK_LIST = 38;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_CAMPAIGN_RANK = 39;
+  SOURCE_TYPE_SOURCE_TYPE_CREATOR_CLASS_RANK = 40;
+  SOURCE_TYPE_SOURCE_TYPE_HISTORY = 41;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_RECOMMEND_DURING_COHOST = 43;
+  SOURCE_TYPE_SOURCE_TYPE_GTM_MAINPAGE_1VN_KING = 44;
+  SOURCE_TYPE_SOURCE_TYPE_GTM_MAINPAGE_1VN_KNIGHT = 45;
+  SOURCE_TYPE_SOURCE_TYPE_GTM_RANK_1VN_KING = 46;
+  SOURCE_TYPE_SOURCE_TYPE_GTM_RANK_1VN_KNIGHT = 47;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_RECOMMEND_LIST_SEARCH = 48;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_RECOMMEND_LIST_ACTIVITY_PAGE = 49;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_QUICK_PAIR = 50;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_QUICK_RECOMMEND = 51;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_QUICK_RECOMMEND_DURING_COHOST = 52;
+  SOURCE_TYPE_SOURCE_TYPE_INVITE_OFFLIVE_FRIEND = 53;
+  SOURCE_TYPE_SOURCE_TYPE_AVAILABLE_FRIEND_CAPULE = 54;
+  SOURCE_TYPE_SOURCE_TYPE_RECOMMENDED_FRIEND_CAPULE = 55;
+  SOURCE_TYPE_SOURCE_TYPE_USER_SUGGESTED_LIST = 56;
+  SOURCE_TYPE_SOURCE_TYPE_TEAM_PAIR_QUICK_PAIR = 57;
+  SOURCE_TYPE_SOURCE_TYPE_TEAM_PAIR_QUICK_RECOMMEND_COHOST_ANCHOR = 58;
+  SOURCE_TYPE_SOURCE_TYPE_TEAM_PAIR_QUICK_RECOMMEND_SOLO_ANCHOR = 59;
+  SOURCE_TYPE_SOURCE_TYPE_BIG_EVENT_PLATFORM = 60;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_ACTIVITY_PAGE = 61;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_QUICK_PAIR = 62;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_QUICK_RECOMMAND = 63;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE = 64;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_DIRECT_BATTLE_QUICK_PAIR = 65;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_DIRECT_BATTLE_QUICK_RECOMMAND = 66;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_DIRECT_BATTLE_ACTIVITY_PAGE_PROFILE = 67;
+  SOURCE_TYPE_SOURCE_TYPE_LEAGUE_MATCH_DIRECT_BATTLE_RANK_LIST_PROFILE = 68;
+  SOURCE_TYPE_SOURCE_TYPE_MUSIC_SPOTLIGHT = 69;
+  SOURCE_TYPE_SOURCE_TYPE_FRIEND_RANK_LIST_PAGE = 70;
+  SOURCE_TYPE_SOURCE_TYPE_FRIEND_SUGGESTION_CAPSULE = 71;
+  SOURCE_TYPE_SOURCE_TYPE_SEARCH_FRIEND_SECTION = 72;
+  SOURCE_TYPE_SOURCE_TYPE_COMPANION_QUICK_COHOST = 73;
+  SOURCE_TYPE_SOURCE_TYPE_COMPANION_FRIEND_COHOST = 74;
+  SOURCE_TYPE_SOURCE_TYPE_COMPANION_QUICK_COHOST_QUICK_RECOMMAND = 75;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_MATCH_MANIA_INVITE = 76;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_MATCH_MANIA_QUICK_PAIR = 77;
+  SOURCE_TYPE_SOURCE_TYPE_CCPK_MATCH_MANIA_QUICK_RECOMMEND = 78;
+  SOURCE_TYPE_SOURCE_TYPE_MUSIC_ON_STAGE_DIRECT_BATTLE_INVITE = 79;
+  SOURCE_TYPE_SOURCE_TYPE_MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_PAIR = 80;
+  SOURCE_TYPE_SOURCE_TYPE_MUSIC_ON_STAGE_DIRECT_BATTLE_QUICK_RECOMMEND = 81;
+  SOURCE_TYPE_SOURCE_TYPE_BI_INVITATION_CAPSULE = 82;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_INVITE_CAPSULE_QUICK_PAIR = 83;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_INVITE_CAPSULE_QUICK_RECOMMEND = 84;
+  SOURCE_TYPE_SOURCE_TYPE_QUICK_INVITE_CAPSULE_QUICK_RECOMMEND_DURING_COHOST = 85;
+  SOURCE_TYPE_SOURCE_TYPE_MATCH_CAMPAIGN_DIRECT_BATTLE_ACTIVITY_PAGE = 86;
+  SOURCE_TYPE_SOURCE_TYPE_FRIEND_RANK_LIST_PAGE_RECOMMEND = 87;
+}
+
+message SpotInfo {
+  int32 spot_id = 1;
+  .tikcast.linkmic.common.PosIdentity pos_identity = 2;
+  .tikcast.linkmic.common.MultiGuestSpotExtra multi_guest_spot_extra = 3;
+  .tikcast.linkmic.common.MultiGuestSpotNonSeiExtra multi_guest_spot_non_sei_extra = 4;
+  .tikcast.linkmic.common.CohostTypeSpotExtra cohost_spot_extra = 5;
+  .tikcast.linkmic.common.CohostTypeSpotNonSeiExtra cohost_spot_non_sei_extra = 6;
+  .tikcast.linkmic.common.PosIdentityExtra pos_identity_extra = 7;  // unverified
+}

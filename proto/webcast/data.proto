@@ -1,0 +1,3731 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data;
+
+import "tikcast/linkmic/battle_common.proto";
+
+enum ActionButtonType {
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_UNKNOWN = 0;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_FOLLOW = 1;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_SET_GOAL = 2;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_START_MATCH = 3;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_ADD_STICKER = 4;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_ADD_CRM_STICKER = 5;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_START_COHOST = 6;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_INVITE_LEVEL_UP_GAMEPLAY = 7;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_SEND_GOODY_BAG = 8;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_PIN_MESSAGE = 9;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_ACTIVATE_UPGRADE_GIFT_GALLERY = 10;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_SET_FANS_CLUB_ID = 11;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_VIEWER_WISH = 12;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_OPEN_PLAYBOOK = 13;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_LIVE_GOAL_PIN = 14;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_GUESSING_GAME = 15;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_LAUNCH_GAME_QUIZ = 16;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_PIN_COMMENT = 17;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_INVITE_ON_MIC = 18;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_GALLERY = 19;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_ECOMMERCE_APP_PC = 20;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_MULTI_GUEST_INVITATION = 21;
+  ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_MULTI_GUEST_ACCEPTANCE = 22;
+}
+
+message ActivityBadgeInfo {
+  .webcast.data.LinkmicDisplayText badge_text = 1;  // unverified
+  .webcast.data.LinkmicDisplayText badge_text_dark = 2;  // unverified
+  string background_color = 3;  // unverified
+  string background_color_dark = 4;  // unverified
+  map<string, string> event_trace = 5;  // unverified
+}
+
+enum AnchorDecision {
+  ANCHOR_DECISION_ANCHOR_DECISION_UNKNOW = 0;
+  ANCHOR_DECISION_ANCHOR_DECISION_MANUAL_ACCEPT = 1;
+  ANCHOR_DECISION_ANCHOR_DECISION_MANUAL_REJECT = 2;
+  ANCHOR_DECISION_ANCHOR_DECISION_DEFAULT_ACCEPT = 3;
+  ANCHOR_DECISION_ANCHOR_DECISION_DEFAULT_REJECT = 4;
+  ANCHOR_DECISION_ANCHOR_DECISION_SYSTEM_CANCEL = 5;
+}
+
+message AnchorGiftModeMetaMap {
+  map<int64, .webcast.data.GiftModeMetaList> anchor_gift_mode_metas = 1;  // unverified
+}
+
+message AnchorLinkmicUserSettings {
+  bool is_turn_on = 1;  // unverified
+  bool accept_multi_linkmic = 2;  // unverified
+  bool accept_not_follower_invite = 3;  // unverified
+  bool allow_gift_to_other_anchors = 4;  // unverified
+  bool block_invitation_of_this_live = 5;  // unverified
+  bool receive_friend_multi_host_invites = 6;  // unverified
+  bool receive_friend_multi_host_application = 7;  // unverified
+  bool block_this_multi_host_invites = 8;  // unverified
+  bool block_this_multi_host_application = 9;  // unverified
+  bool receive_not_friend_multi_host_invites = 10;  // unverified
+  bool receive_not_friend_multi_host_application = 11;  // unverified
+  bool allow_live_notice_of_friends = 12;  // unverified
+  bool allow_friend_invites = 13;  // unverified
+  bool allow_suggested_invites = 14;  // unverified
+  bool allow_friend_invites_when_offlive = 15;  // unverified
+  bool allow_user_cohost_suggestions = 16;  // unverified
+  bool allow_missed_invitation_notice = 17;  // unverified
+  bool allow_live_notice_of_suggested = 18;  // unverified
+  bool allow_guest_request_during_cohost = 19;  // unverified
+  bool allow_guest_apply_during_cohost = 20;  // unverified
+  .webcast.data.SubtitleSettings subtitle_setting = 21;  // unverified
+}
+
+message AnchorMatchSettings {
+  bool enable_ai_commentary = 1;  // unverified
+}
+
+message ArrowConfig {
+  .webcast.data.Image icon = 1;  // unverified
+}
+
+message AssetBase {
+  .webcast.data.Image url = 2;
+  string md5 = 3;
+  .webcast.data.FaceRecognitionArchiveMeta face_meta = 4;
+}
+
+message AssetBundle {
+  message PrefabBundle {
+    repeated int64 prefab_effect_ids = 2;
+  }
+  repeated .webcast.data.AssetStruct assets = 1;
+  .webcast.data.AssetBundle.PrefabBundle prefab_bundle = 2;
+  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 3;  // unverified
+}
+
+message AssetExtra {
+  string effect_starling_key = 1;
+}
+
+message AssetStruct {
+  string name = 1;
+  string resource_uri = 2;
+  int64 legacy_effect_id = 3;  // unverified
+  .webcast.data.Image resource_url = 4;
+  string describe = 5;  // unverified
+  int64 id = 6;
+  int32 resource_type = 7;
+  string md5 = 8;
+  int64 size = 9;  // unverified
+  .webcast.data.LokiContent loki_content = 10;  // unverified
+  int32 download_type = 26;  // unverified
+  repeated string model_requirements = 27;  // unverified
+  .webcast.data.Image resource_bytevc1_url = 28;  // unverified
+  string bytevc1_md5 = 29;  // unverified
+  repeated .webcast.data.VideoResource video_resource_list = 30;
+  .webcast.data.FaceRecognitionArchiveMeta face_recognition_archive_meta = 31;
+  string lynx_url_settings_key = 32;  // unverified
+  int32 downgrade_resource_type = 33;
+  .webcast.data.AssetExtra asset_extra = 34;
+  .webcast.data.StickerAssetVariant sticker_asset_variant = 35;  // unverified
+  bool immediate_download = 36;  // unverified
+  .webcast.data.StickerAssetVariantReason sticker_asset_variant_reason = 37;  // unverified
+  bool force_use_im_or_resp_asset = 38;
+  repeated .webcast.data.DistributionStrategy distribution_strategy = 39;
+}
+
+enum BadgeDisplayType {
+  BADGE_DISPLAY_TYPE_BadgeDisplayType_Unknown = 0;
+  BADGE_DISPLAY_TYPE_BadgeDisplayType_Image = 1;
+  BADGE_DISPLAY_TYPE_BadgeDisplayType_Text = 2;
+  BADGE_DISPLAY_TYPE_BadgeDisplayType_String = 3;
+  BADGE_DISPLAY_TYPE_BadgeDisplayType_Combine = 4;
+}
+
+enum BadgeExhibitionType {
+  BADGE_EXHIBITION_TYPE_BadgeExhibitionTypeBadge = 0;
+  BADGE_EXHIBITION_TYPE_BadgeExhibitionTypeIdentityLabel = 1;
+}
+
+enum BadgePriorityType {
+  BADGE_PRIORITY_TYPE_BadgePriorityType_Unknown = 0;
+  BADGE_PRIORITY_TYPE_BadgePriorityType_StrongRelation = 10;
+  BADGE_PRIORITY_TYPE_BadgePriorityType_Platform = 20;
+  BADGE_PRIORITY_TYPE_BadgePriorityType_Relation = 30;
+  BADGE_PRIORITY_TYPE_BadgePriorityType_Activity = 40;
+  BADGE_PRIORITY_TYPE_BadgePriorityType_RankList = 50;
+}
+
+enum BadgeSceneType {
+  BADGE_SCENE_TYPE_BadgeSceneType_Unknown = 0;
+  BADGE_SCENE_TYPE_BadgeSceneType_Admin = 1;
+  BADGE_SCENE_TYPE_BadgeSceneType_FirstRecharge = 2;
+  BADGE_SCENE_TYPE_BadgeSceneType_Friends = 3;
+  BADGE_SCENE_TYPE_BadgeSceneType_Subscriber = 4;
+  BADGE_SCENE_TYPE_BadgeSceneType_Activity = 5;
+  BADGE_SCENE_TYPE_BadgeSceneType_Ranklist = 6;
+  BADGE_SCENE_TYPE_BadgeSceneType_NewSubscriber = 7;
+  BADGE_SCENE_TYPE_BadgeSceneType_UserGrade = 8;
+  BADGE_SCENE_TYPE_BadgeSceneType_StateControlledMedia = 9;
+  BADGE_SCENE_TYPE_BadgeSceneType_Fans = 10;
+  BADGE_SCENE_TYPE_BadgeSceneType_LivePro = 11;
+  BADGE_SCENE_TYPE_BadgeSceneType_Anchor = 12;
+  BADGE_SCENE_TYPE_BadgeSceneType_CLassRank = 13;
+  BADGE_SCENE_TYPE_BadgeSceneType_Enigma = 14;
+  BADGE_SCENE_TYPE_BadgeSceneType_TopBuyer = 15;
+  BADGE_SCENE_TYPE_BadgeSceneType_Guardian = 16;
+}
+
+message BadgeStruct {
+  .webcast.data.BadgeDisplayType display_type = 1;
+  .webcast.data.BadgePriorityType priority_type = 2;
+  // 1 moderator, 6 top gifter, 8 TikTok level, 10 fan club.
+  .webcast.data.BadgeSceneType scene_type = 3;
+  .webcast.data.Position position = 4;
+  .webcast.data.DisplayStatus display_status = 5;
+  int64 greyed_by_client = 6;
+  .webcast.data.BadgeExhibitionType exhibition_type = 7;  // unverified
+  string OpenWebURL = 10;
+  bool display = 11;
+  .webcast.data.PrivilegeLogExtra privilege_log_extra = 12;
+  bool is_customized = 24;  // unverified
+  oneof Data {
+    .webcast.data.ImageBadge image = 20;
+    .webcast.data.TextBadge text = 21;
+    .webcast.data.StringBadge str = 22;  // unverified
+    .webcast.data.CombineBadge combine = 23;
+  }
+}
+
+message BadgeText {
+  string key = 1;
+  string default_pattern = 2;
+  repeated string pieces = 3;  // unverified
+}
+
+enum BadgeTextPosition {
+  BADGE_TEXT_POSITION_BadgeTextPositionUnknown = 0;
+  BADGE_TEXT_POSITION_BadgeTextPositionRight = 1;
+  BADGE_TEXT_POSITION_BadgeTextPositionBelow = 2;
+}
+
+message BattleABTest {
+  .webcast.data.BattleABTestType ab_test_type = 1;
+  int64 group = 2;
+}
+
+message BattleABTestList {
+  repeated .webcast.data.BattleABTest ab_test_list = 1;
+}
+
+message BattleABTestSetting {
+  int64 key = 1;
+  .webcast.data.BattleABTestList value = 2;
+}
+
+enum BattleABTestType {
+  BATTLE_ABTEST_TYPE_UnknownABTestType = 0;
+  BATTLE_ABTEST_TYPE_MeanwhileInvite = 1;
+  BATTLE_ABTEST_TYPE_SpecifiedGift = 2;
+  BATTLE_ABTEST_TYPE_RTCMessageChannel = 3;
+  BATTLE_ABTEST_TYPE_ConnectionTimeOut = 4;
+  BATTLE_ABTEST_TYPE_RematchSkipTeammate = 5;
+  BATTLE_ABTEST_TYPE_OptInvitee4048 = 6;
+  BATTLE_ABTEST_TYPE_BATTLE_AB_TEST_TYPE_TIME_CALIBRATE = 7;
+  BATTLE_ABTEST_TYPE_LiveMatchIsPlaybookEnabled = 8;
+  BATTLE_ABTEST_TYPE_LiveMatchPlaybookIsDesignatedGiftEnabled = 9;
+  BATTLE_ABTEST_TYPE_LiveMatchPlaybookIsPunishEffectEnabled = 10;
+  BATTLE_ABTEST_TYPE_MatchIceShowdown = 11;
+  BATTLE_ABTEST_TYPE_MatchPlaybookOptimisation = 12;
+  BATTLE_ABTEST_TYPE_RematchOptimization = 13;
+  BATTLE_ABTEST_TYPE_MatchPlaybookUsability = 14;
+  BATTLE_ABTEST_TYPE_GoofyEffectMatchEnabled = 15;
+  BATTLE_ABTEST_TYPE_LiveMatchMusicCardEnabled = 16;
+  BATTLE_ABTEST_TYPE_LiveMatchBO3 = 17;
+  BATTLE_ABTEST_TYPE_LiveMatchConflictWithManualCohostOptEnabled = 18;
+  BATTLE_ABTEST_TYPE_LiveMatchConflictWithQuickCohostOptEnabled = 19;
+  BATTLE_ABTEST_TYPE_LiveMatchConlictWithOtherCohostOptEnabled = 20;
+  BATTLE_ABTEST_TYPE_LiveMatchInviteWaitingBlockCapsuleEnabled = 21;
+}
+
+message BattleComboInfo {
+  int64 user_id = 1;  // unverified
+  int64 combo_status = 2;  // unverified
+  int64 combo_count = 3;  // unverified
+  string combo_icon_url = 4;  // unverified
+  string combo_rule_guide_url = 5;  // unverified
+}
+
+message BattleComboInfoV2 {
+  int64 user_id = 1;  // unverified
+  int64 combo_status = 2;  // unverified
+  int64 combo_count = 3;  // unverified
+  string combo_icon_url = 4;  // unverified
+  .webcast.data.ComboType combo_type = 5;  // unverified
+  string combo_rule_guide_schema = 6;  // unverified
+  string user_id_str = 7;  // unverified
+  string combo_count_str = 8;  // unverified
+}
+
+message BattleEffect {
+  string type = 1;  // unverified
+  repeated string uid_list = 2;  // unverified
+  string effect_extra = 3;  // unverified
+}
+
+message BattleEffectInfos {
+  repeated .webcast.data.BattleEffect effect_info_list = 1;  // unverified
+  int64 effect_list_version = 2;  // unverified
+}
+
+message BattleFeatureFlags {
+  bool enable_match_countdown_optimization = 1;  // unverified
+  bool hide_combo_count_on_start = 2;  // unverified
+}
+
+message BattleGamePlayContent {
+  message TeamUser {
+    message UserInfo {
+      int64 user_id = 1;  // unverified
+      int64 room_id = 2;  // unverified
+      .tikcast.linkmic.battle_common.BattleInvitationRole invitation_role = 3;  // unverified
+    }
+    int64 team_id = 1;
+    repeated int64 user_id = 2;
+    repeated .webcast.data.BattleGamePlayContent.TeamUser.UserInfo user_info_list = 3;  // unverified
+  }
+  int64 battle_id = 1;
+  int64 group_channel_id = 2;
+  repeated .webcast.data.BattleGamePlayContent.TeamUser team_member = 3;
+  int64 source_type = 4;  // unverified
+  .tikcast.linkmic.battle_common.BattleInviteType invite_type = 5;
+}
+
+enum BattleItemCardQueueType {
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_UNKNOWN = 0;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_CRITICAL = 1;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_SMOKE = 2;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_EXTRA_TIME = 3;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_SPECIAL_EFFECT = 4;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_TOP_2 = 5;
+  BATTLE_ITEM_CARD_QUEUE_TYPE_BATTLE_ITEM_CARD_QUEUE_TOP_3 = 6;
+}
+
+enum BattleItemCardType {
+  BATTLE_ITEM_CARD_TYPE_UNKNOWN_CARD = 0;
+  BATTLE_ITEM_CARD_TYPE_CRITICAL_STRIKE_CARD = 1;
+  BATTLE_ITEM_CARD_TYPE_SMOKE_CARD = 2;
+  BATTLE_ITEM_CARD_TYPE_EXTRA_TIME_CARD = 3;
+  BATTLE_ITEM_CARD_TYPE_SPECIAL_EFFECT_CARD = 4;
+  BATTLE_ITEM_CARD_TYPE_POTION_CARD = 5;
+  BATTLE_ITEM_CARD_TYPE_WAVE_CARD = 6;
+  BATTLE_ITEM_CARD_TYPE_TOP2_CARD = 7;
+  BATTLE_ITEM_CARD_TYPE_TOP3_CARD = 8;
+  BATTLE_ITEM_CARD_TYPE_VAULT_GLOVE_CARD = 9;
+  BATTLE_ITEM_CARD_TYPE_MUSIC_CARD = 11;
+}
+
+message BattleResult {
+  enum Result {
+    RESULT_WIN = 0;
+    RESULT_LOSE = 1;
+    RESULT_DRAW = 2;
+  }
+  int64 user_id = 1;  // unverified
+  .webcast.data.BattleResult.Result result = 2;  // unverified
+  int64 score = 3;  // unverified
+  int64 diamond_score = 4;  // unverified
+  int64 enigma_score = 5;  // unverified
+  int64 enigma_uv = 6;  // unverified
+}
+
+message BattleRivalTag {
+  .webcast.data.Image bg_image = 1;  // unverified
+  .webcast.data.Image icon_image = 2;  // unverified
+  string content = 3;  // unverified
+}
+
+enum BattleScene {
+  BATTLE_SCENE_BATTLE_SCENE_NORMAL = 0;
+  BATTLE_SCENE_BATTLE_SCENE_TEAM_PAIR = 1;
+  BATTLE_SCENE_BATTLE_SCENE_DIRECT_BATTLE = 2;
+}
+
+message BattleSeriesConfig {
+  .webcast.data.BattleSeriesFormat format = 1;  // unverified
+  int32 transition_duration_sec = 3;  // unverified
+}
+
+message BattleSeriesContext {
+  int64 series_id = 1;  // unverified
+  .webcast.data.BattleSeriesConfig config = 2;  // unverified
+  .webcast.data.BattleSeriesPhase phase = 3;  // unverified
+  int32 current_round = 4;  // unverified
+  int64 current_battle_id = 5;  // unverified
+  repeated .webcast.data.BattleSeriesSide sides = 6;  // unverified
+  map<int64, int32> win_count_by_side_id = 7;  // unverified
+  .webcast.data.BattleSeriesRoundSnapshot last_round = 8;  // unverified
+  .webcast.data.BattleSeriesFinalResult final_result = 9;  // unverified
+  int64 next_battle_start_time_ms = 10;  // unverified
+  int64 version = 11;  // unverified
+  .webcast.data.BattleSeriesTerminationReason termination_reason = 12;  // unverified
+  int64 interrupted_side_id = 13;  // unverified
+  int64 interrupted_user_id = 14;  // unverified
+  int32 max_round_count = 15;  // unverified
+}
+
+message BattleSeriesFinalResult {
+  map<int64, .webcast.data.BattleSeriesOutcome> side_outcome = 1;  // unverified
+  int32 completed_round_count = 2;  // unverified
+  int64 final_battle_id = 3;  // unverified
+}
+
+enum BattleSeriesFormat {
+  BATTLE_SERIES_FORMAT_BATTLE_SERIES_FORMAT_UNKNOWN = 0;
+  BATTLE_SERIES_FORMAT_BATTLE_SERIES_FORMAT_BO3 = 2;
+}
+
+enum BattleSeriesOutcome {
+  BATTLE_SERIES_OUTCOME_BATTLE_SERIES_OUTCOME_UNKNOWN = 0;
+  BATTLE_SERIES_OUTCOME_BATTLE_SERIES_OUTCOME_WIN = 1;
+  BATTLE_SERIES_OUTCOME_BATTLE_SERIES_OUTCOME_LOSE = 2;
+  BATTLE_SERIES_OUTCOME_BATTLE_SERIES_OUTCOME_DRAW = 3;
+}
+
+enum BattleSeriesPhase {
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_UNKNOWN = 0;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_PENDING = 1;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_INVITING = 2;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_ROUND_PENDING = 3;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_ROUND_PLAYING = 4;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_ROUND_SETTLING = 5;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_TERMINAL = 6;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_FINISHED = 7;
+  BATTLE_SERIES_PHASE_BATTLE_SERIES_PHASE_CANCELED = 8;
+}
+
+message BattleSeriesRoundSnapshot {
+  int32 round_no = 1;  // unverified
+  int64 battle_id = 2;  // unverified
+  map<int64, .webcast.data.BattleSeriesOutcome> side_outcome = 3;  // unverified
+}
+
+message BattleSeriesSide {
+  int64 side_id = 1;  // unverified
+  .webcast.data.BattleSeriesSideType side_type = 2;  // unverified
+}
+
+enum BattleSeriesSideType {
+  BATTLE_SERIES_SIDE_TYPE_BATTLE_SERIES_SIDE_TYPE_UNKNOWN = 0;
+  BATTLE_SERIES_SIDE_TYPE_BATTLE_SERIES_SIDE_TYPE_INDIVIDUAL = 1;
+  BATTLE_SERIES_SIDE_TYPE_BATTLE_SERIES_SIDE_TYPE_TEAM = 2;
+}
+
+enum BattleSeriesTerminationReason {
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_UNKNOWN = 0;
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_NORMAL = 1;
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_PARTICIPANT_EXIT = 2;
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_CANCELED_BEFORE_START = 3;
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_UNRECOVERABLE_ERROR = 4;
+  BATTLE_SERIES_TERMINATION_REASON_BATTLE_SERIES_TERMINATION_REASON_ENDED_BY_PARTICIPANT = 5;
+}
+
+message BattleSettings {
+  enum BattleStatus {
+    BATTLE_STATUS_BattleNotStarted = 0;
+    BATTLE_STATUS_BattleStarted = 1;
+    BATTLE_STATUS_BattleFinished = 2;
+    BATTLE_STATUS_BattlePunishStarted = 3;
+    BATTLE_STATUS_BattlePunishFinished = 4;
+  }
+  int64 battle_id = 1;
+  int64 start_time_ms = 2;
+  int64 duration = 3;
+  int64 channel_id = 4;
+  .webcast.data.BattleSettings.BattleStatus status = 5;
+  .tikcast.linkmic.battle_common.BattleInviteType invite_type = 6;
+  .webcast.data.GiftModeMeta gift_mode_meta = 7;
+  .webcast.data.BattleType battle_type = 8;
+  int64 extra_duration_second = 9;
+  int64 end_time_ms = 10;
+  .webcast.data.BattleScene scene = 11;  // unverified
+  int64 source_type = 12;  // unverified
+  .webcast.data.IceShowdownSetting ice_showdown_setting = 13;
+  .webcast.data.MatchGameplayOption gameplay_option = 14;  // unverified
+  .webcast.data.GiftModeMetaV2 gift_mode_meta_v2 = 15;
+  .webcast.data.GoofyEffectInfo goofy_effect_info = 16;  // unverified
+  .webcast.data.BattleSeriesContext series_context = 17;  // unverified
+  bool is_next_round_accepted = 18;  // unverified
+}
+
+message BattleTaskConfig {
+  message GiftAmountGuide {
+    .webcast.data.Prompt guide_prompt = 1;  // unverified
+    int32 prompt_type = 2;  // unverified
+    int32 disappear_duration = 3;  // unverified
+    .webcast.data.Image icon_image = 11;  // unverified
+    .webcast.data.Image gift_image = 12;  // unverified
+    int64 recommend_gift_id = 21;  // unverified
+    int32 recommend_gift_count = 22;  // unverified
+    .webcast.data.Text guide_content = 23;  // unverified
+  }
+  message PreviewPeriod {
+    int64 duration = 1;
+    .webcast.data.Prompt prompt = 2;
+    .webcast.data.Image icon_image = 25;
+  }
+  message RewardConfig {
+    int64 reward_start_time = 1;
+    int64 duration = 2;
+    int64 reward_multiple = 3;
+    int64 reward_start_timestamp = 4;
+    .webcast.data.Prompt reward_prepare_prompt = 11;
+    .webcast.data.Prompt rewarding_prompt = 12;
+    .webcast.data.Prompt click_prompt = 13;  // unverified
+  }
+  message TargetConfig {
+    enum ClickAction {
+      CLICK_ACTION_GIFT_PANEL = 0;
+      CLICK_ACTION_SCHEMA_REDIRECT = 1;
+    }
+    enum PromptType {
+      PROMPT_TYPE_STATIC = 0;
+      PROMPT_TYPE_PROGRESS = 1;
+    }
+    enum TargetType {
+      TARGET_TYPE_UNKNOWN = 0;
+      TARGET_TYPE_GIFT_COUNT = 1;
+      TARGET_TYPE_GIFT_AMOUNT = 2;
+      TARGET_TYPE_TEAM_GIFT_COUNT = 3;
+      TARGET_TYPE_TEAM_GIFT_AMOUNT = 4;
+      TARGET_TYPE_INDIVIDUAL_GIFT_COUNT = 5;
+      TARGET_TYPE_INDIVIDUAL_GIFT_AMOUNT = 6;
+      TARGET_TYPE_ONE_V_N_GIFT_COUNT = 7;
+      TARGET_TYPE_ONE_V_N_GIFT_AMOUNT = 8;
+      TARGET_TYPE_CATCH_BEANS_GIFT_COUNT = 9;
+      TARGET_TYPE_JOIN_FANS_CLUB = 21;
+      TARGET_TYPE_START_BONUS = 22;
+    }
+    int64 target_start_time = 1;
+    int64 duration = 2;
+    int64 target_start_timestamp = 3;
+    .webcast.data.BattleTaskConfig.TargetConfig.ClickAction click_action = 11;  // unverified
+    .webcast.data.Prompt click_prompt = 12;
+    .webcast.data.BattleTaskConfig.TargetConfig.PromptType prompt_type = 21;
+    .webcast.data.BattleTaskConfig.TargetConfig.TargetType target_type = 24;
+    .webcast.data.Image icon_image = 25;
+    string click_action_schema_url = 26;  // unverified
+    oneof prompt {
+      .webcast.data.Prompt static_prompt = 22;  // unverified
+      int64 progress_target = 23;
+    }
+  }
+  int64 preview_start_time = 1;
+  repeated .webcast.data.BattleTaskConfig.PreviewPeriod preview_config = 2;
+  .webcast.data.BattleTaskConfig.TargetConfig target_config = 3;
+  .webcast.data.BattleTaskConfig.RewardConfig reward_config = 4;
+  map<int64, .webcast.data.BattleTaskConfig.GiftAmountGuide> gift_amount_guide = 5;  // unverified
+  int64 preview_start_timestamp = 6;
+  string preview_click_action_schema_url = 7;
+}
+
+enum BattleType {
+  BATTLE_TYPE_UnknownBattleType = 0;
+  BATTLE_TYPE_NormalBattle = 1;
+  BATTLE_TYPE_TeamBattle = 2;
+  BATTLE_TYPE_IndividualBattle = 3;
+  BATTLE_TYPE_BattleType1vN = 4;
+  BATTLE_TYPE_TakeTheStage = 51;
+  BATTLE_TYPE_GroupShow = 52;
+  BATTLE_TYPE_Beans = 53;
+  BATTLE_TYPE_GroupRankList = 54;
+  BATTLE_TYPE_AgencyRankList = 55;
+}
+
+message BattleUserInfo {
+  message BaseUserInfo {
+    int64 user_id = 1;
+    string nick_name = 2;
+    .webcast.data.Image avatar_thumb = 3;
+    string display_id = 4;
+    int64 room_id = 5;  // unverified
+    .tikcast.linkmic.battle_common.BattleInvitationRole invitation_role = 6;  // unverified
+  }
+  .webcast.data.BattleUserInfo.BaseUserInfo user = 1;
+  repeated .webcast.data.BattleRivalTag tags = 2;  // unverified
+}
+
+message BattleUserSettings {
+  bool is_turn_on = 1;  // unverified
+  bool accept_not_follower_invite = 2;  // unverified
+  bool allow_gift_to_other_anchors = 3;  // unverified
+}
+
+message BefViewRenderSize {
+  int32 w = 1;  // unverified
+  int32 h = 2;  // unverified
+}
+
+message BestTeammateRelation {
+  int64 user_id = 1;  // unverified
+  int64 best_teammate_id = 2;  // unverified
+}
+
+message ChallengeInfo {
+  int64 playbook_id = 1;  // unverified
+  int64 playbook_content_id = 2;  // unverified
+  .webcast.data.Text playbook_name_text = 3;  // unverified
+  string playbook_name_border_color = 4;  // unverified
+  .webcast.data.Image playbook_icon = 5;  // unverified
+  .webcast.data.GradientColor count_down_bar_color = 6;  // unverified
+  .webcast.data.EmojiResource count_down_emoji = 7;  // unverified
+  int64 anchor_ab_info = 8;  // unverified
+  .webcast.data.Text start_text = 9;  // unverified
+  .webcast.data.Text skip_text = 10;  // unverified
+  map<string, .webcast.data.GradientColor> detail_page_color = 11;  // unverified
+  .webcast.data.Text playbook_intro_text = 12;  // unverified
+  string playbook_intro_schema = 13;  // unverified
+  .webcast.data.EmojiResource skip_emoji = 14;  // unverified
+  int64 challenge_id = 15;  // unverified
+  int64 negotiation_end_timestamp = 16;  // unverified
+  .webcast.data.GradientColor playbook_name_color = 17;  // unverified
+  map<int64, .webcast.data.AnchorDecision> anchor_decisions = 18;  // unverified
+}
+
+enum CoHostPermissoinType {
+  CO_HOST_PERMISSOIN_TYPE_NO_PERM = 0;
+  CO_HOST_PERMISSOIN_TYPE_COHOST_PERM = 1;
+  CO_HOST_PERMISSOIN_TYPE_MULTIHOST_PERM = 2;
+}
+
+message CohostABInfo {
+  bool live_match_button_opt = 1;  // unverified
+  bool is_cohost_multiguest = 2;  // unverified
+  bool is_match_playbook_enabled = 3;  // unverified
+  bool is_cohost_during_multiguest_enabled = 4;  // unverified
+  bool is_match_playbook_optimisation_enabled = 5;  // unverified
+  bool is_match_playbook_usability_enabled = 6;  // unverified
+  bool is_match_playbook_reminder_enabled = 7;  // unverified
+  bool is_match_goofy_effect_enabled = 8;  // unverified
+}
+
+message CohostABTest {
+  .webcast.data.CohostABTestType ab_test_type = 1;  // unverified
+  int64 group = 2;  // unverified
+}
+
+message CohostABTestList {
+  repeated .webcast.data.CohostABTest ab_test_list = 1;  // unverified
+}
+
+message CohostABTestSetting {
+  int64 key = 1;  // unverified
+  .webcast.data.CohostABTestList value = 2;  // unverified
+}
+
+enum CohostABTestType {
+  COHOST_ABTEST_TYPE_COHOST_AB_TEST_TYPE_UNKNOWN = 0;
+  COHOST_ABTEST_TYPE_COHOST_AB_TEST_TYPE_LINK_TIMEOUT_STRATEGY = 1;
+  COHOST_ABTEST_TYPE_COHOST_AB_TEST_TYPE_COHOST_RESERVATION = 2;
+  COHOST_ABTEST_TYPE_COHOST_AB_TEST_TYPE_QUICK_PAIR_NEW_ARCH_SWITCH = 3;
+  COHOST_ABTEST_TYPE_COHOST_AB_TEST_TYPE_COHOST_INVITATION_TEXT = 4;
+}
+
+message CohostContentGuideInfo {
+  .webcast.data.BattleType recommended_battle_type = 1;  // unverified
+}
+
+enum CohostInvitationRoleType {
+  COHOST_INVITATION_ROLE_TYPE_COHOST_INVITATION_ROLE_TYPE_UNKNOWN = 0;
+  COHOST_INVITATION_ROLE_TYPE_COHOST_INVITATION_ROLE_TYPE_INVITER = 1;
+  COHOST_INVITATION_ROLE_TYPE_COHOST_INVITATION_ROLE_TYPE_INVITEE = 2;
+}
+
+enum CohostLayoutMode {
+  COHOST_LAYOUT_MODE_COHOST_LAYOUT_MODE_NORMAL = 0;
+  COHOST_LAYOUT_MODE_COHOST_LAYOUT_MODE_SCREEN_SHARE = 1;
+}
+
+message CohostListUser {
+  int64 user_id = 1;  // unverified
+  string nick_name = 2;  // unverified
+  .webcast.data.Image avatar_thumb = 3;  // unverified
+  int64 linked_time = 4;  // unverified
+  .webcast.data.LinkmicPlayType play_type = 5;  // unverified
+  int64 room_id = 6;  // unverified
+  .webcast.data.LinkmicUserStatus linkmic_user_status = 7;  // unverified
+  int64 link_remaining_time = 8;  // unverified
+  .webcast.data.CoHostPermissoinType permission_type = 9;  // unverified
+  string display_id = 10;  // unverified
+  int64 follow_status = 11;  // unverified
+  bool is_low_version = 12;  // unverified
+  int64 rival_user_id = 13;  // unverified
+  int64 rival_room_id = 14;  // unverified
+  bool is_initiator = 15;  // unverified
+  string linkmic_id_str = 16;  // unverified
+  int64 best_teammate_uid = 17;  // unverified
+  bool has_topic_perm = 18;  // unverified
+  int64 inner_channel_id = 19;  // unverified
+}
+
+enum CohostNudgeInfo {
+  COHOST_NUDGE_INFO_COHOST_NUDGE_INFO_NONE = 0;
+  COHOST_NUDGE_INFO_COHOST_NUDGE_INFO_YOUR_NUDGE = 1;
+  COHOST_NUDGE_INFO_COHOST_NUDGE_INFO_NUDGED_YOU = 2;
+}
+
+message CohostTopic {
+  int64 id = 1;  // unverified
+  string title_key = 2;  // unverified
+  string title_text = 3;  // unverified
+  bool liked = 21;  // unverified
+  int64 total_heat = 22;  // unverified
+  int64 total_rivals = 23;  // unverified
+  repeated .webcast.data.Image rivals_avatar = 24;  // unverified
+}
+
+message CombineBadge {
+  .webcast.data.BadgeDisplayType display_type = 1;
+  .webcast.data.Image icon = 2;
+  .webcast.data.BadgeText text = 3;
+  string str = 4;
+  .webcast.data.PaddingInfo padding = 5;
+  .webcast.data.FontStyle font_style = 6;
+  .webcast.data.ProfileCardPanel profile_card_panel = 7;
+  .webcast.data.CombineBadgeBackground background = 11;
+  .webcast.data.CombineBadgeBackground background_dark_mode = 12;
+  bool icon_auto_mirrored = 13;
+  bool background_auto_mirrored = 14;
+  int32 public_screen_show_style = 15;
+  int32 personal_card_show_style = 16;
+  int32 ranklist_online_audience_show_style = 17;
+  int32 multi_guest_show_style = 18;
+  .webcast.data.ArrowConfig arrow_config = 19;  // unverified
+  .webcast.data.PaddingInfo padding_new_font = 20;
+}
+
+message CombineBadgeBackground {
+  .webcast.data.Image image = 1;
+  string background_color_code = 2;
+  string border_color_code = 3;
+  .webcast.data.StretchableBackgroundImage stretchable_background_image = 4;
+  .webcast.data.Image left_side_image = 5;
+}
+
+enum ComboType {
+  COMBO_TYPE_ComboTypeUnknow = 0;
+  COMBO_TYPE_ComboTypeNormal = 1;
+  COMBO_TYPE_ComboTypeActivity = 2;
+}
+
+message CommonCardInfo {
+  string card_name_key = 1;
+  .webcast.data.Image card_image = 2;
+  int64 send_time_sec = 3;
+  .webcast.data.BattleUserInfo send_user = 4;
+  int64 effect_last_duration = 5;
+  string rule_url = 6;
+  int64 effect_time_sec = 7;
+  int64 to_anchor_id = 8;
+  string to_anchor_id_str = 9;
+}
+
+message CommunityActiveDecoration {
+  int64 decoration_id = 1;  // unverified
+  .webcast.data.CommunitySlotType slot_type = 2;  // unverified
+  map<int32, .webcast.data.Image> images = 3;  // unverified
+}
+
+message CommunityHeartMeInfo {
+  map<int32, .webcast.data.CommunityActiveDecoration> slots = 1;
+  .webcast.data.Image thrown_item_image = 2;
+  int64 anchor_community_level = 3;
+}
+
+enum CommunitySlotType {
+  COMMUNITY_SLOT_TYPE_SLOT_UNKNOWN = 0;
+  COMMUNITY_SLOT_TYPE_SLOT_HAND = 1;
+  COMMUNITY_SLOT_TYPE_SLOT_FACE = 2;
+  COMMUNITY_SLOT_TYPE_SLOT_HEAD = 3;
+  COMMUNITY_SLOT_TYPE_SLOT_BACK = 4;
+  COMMUNITY_SLOT_TYPE_SLOT_SKIN = 5;
+}
+
+message CriticalStrikeCardInfo {
+  string card_name_key = 1;
+  .webcast.data.Image card_image = 2;
+  int64 send_time_sec = 3;
+  .webcast.data.BattleUserInfo send_user = 4;
+  int64 effect_last_duration = 5;
+  int64 critical_strike_rate_low = 6;
+  int64 critical_strike_rate_high = 7;
+  int64 multiple = 8;
+  string gift_name_key = 9;  // unverified
+  string rule_url = 10;
+  int64 effect_time_sec = 11;
+  int64 to_anchor_id = 12;
+  string to_anchor_id_str = 13;
+}
+
+enum CycleType {
+  CYCLE_TYPE_CycleTypeUnknown = 0;
+  CYCLE_TYPE_CycleTypeFixedTime = 1;
+  CYCLE_TYPE_CycleTypePermanent = 2;
+}
+
+enum DescriptionType {
+  DESCRIPTION_TYPE_DESCRIPTION_TYPE_DEFAULT = 0;
+  DESCRIPTION_TYPE_DESCRIPTION_TYPE_PRESET = 1;
+  DESCRIPTION_TYPE_DESCRIPTION_TYPE_HIDE = 2;
+}
+
+enum DetailBlockReason {
+  DETAIL_BLOCK_REASON_BlockReasonNone = 0;
+  DETAIL_BLOCK_REASON_InLinkmic = 100;
+  DETAIL_BLOCK_REASON_MultiHostFull = 101;
+  DETAIL_BLOCK_REASON_InCohostLinkmic = 102;
+  DETAIL_BLOCK_REASON_DealOtherInvite = 103;
+  DETAIL_BLOCK_REASON_DealOtherApply = 104;
+  DETAIL_BLOCK_REASON_InPKStatus = 105;
+  DETAIL_BLOCK_REASON_SelfInPKStatus = 106;
+  DETAIL_BLOCK_REASON_InCohostInviteApply = 107;
+  DETAIL_BLOCK_REASON_InAudienceLinkmic = 108;
+  DETAIL_BLOCK_REASON_WaitingAutoMatch = 109;
+  DETAIL_BLOCK_REASON_InviteNeedToJoin = 110;
+  DETAIL_BLOCK_REASON_JoinNeedToInvite = 111;
+  DETAIL_BLOCK_REASON_InTakeTheStageStatus = 112;
+  DETAIL_BLOCK_REASON_SelfInTakeTheStageStatus = 113;
+  DETAIL_BLOCK_REASON_InCatchBeans = 114;
+  DETAIL_BLOCK_REASON_SelfInCatchBeans = 115;
+  DETAIL_BLOCK_REASON_JoiningLastSeat = 116;
+  DETAIL_BLOCK_REASON_InCohostXMultiGuest = 117;
+  DETAIL_BLOCK_REASON_SelfInCohostXMultiGuest = 118;
+  DETAIL_BLOCK_REASON_GuestIncompatibleVersion = 119;
+  DETAIL_BLOCK_REASON_UnsupportedGuestPlaymode = 120;
+  DETAIL_BLOCK_REASON_SelfGuestIncompatibleVersion = 121;
+  DETAIL_BLOCK_REASON_SelfUnsupportedGuestPlaymode = 122;
+  DETAIL_BLOCK_REASON_AnchorControlGroupForCohostXMultiguest = 123;
+  DETAIL_BLOCK_REASON_AnchorNotCompatibleVersion = 124;
+  DETAIL_BLOCK_REASON_CohostXMultiguestDeny = 125;
+  DETAIL_BLOCK_REASON_WaitingBattleInvite = 126;
+  DETAIL_BLOCK_REASON_NoLinkmicPermission = 200;
+  DETAIL_BLOCK_REASON_AnchorLinkmicSettingClosed = 202;
+  DETAIL_BLOCK_REASON_AnchorLinkmicRefuseNotFollower = 203;
+  DETAIL_BLOCK_REASON_AnchorLinkmicBlockInvitationOfLive = 204;
+  DETAIL_BLOCK_REASON_AnchorLinkmicRefuseFriendInvite = 205;
+  DETAIL_BLOCK_REASON_AnchorLinkmicRefuseFriendApply = 206;
+  DETAIL_BLOCK_REASON_AnchorLinkmicRefuseNotFriendInvite = 207;
+  DETAIL_BLOCK_REASON_AnchorLinkmicRefuseNotFriendApply = 208;
+  DETAIL_BLOCK_REASON_AnchorLinkmicBlockInvitationOfMultiHost = 209;
+  DETAIL_BLOCK_REASON_AnchorLinkmicBlockApplyOfMultiHost = 210;
+  DETAIL_BLOCK_REASON_RoomPaused = 300;
+  DETAIL_BLOCK_REASON_LiveTypeAudio = 301;
+  DETAIL_BLOCK_REASON_RoomInteractionConflict = 302;
+  DETAIL_BLOCK_REASON_RivalVersionNotSupport = 303;
+  DETAIL_BLOCK_REASON_SelfVersionNotSupport = 304;
+  DETAIL_BLOCK_REASON_MatureThemeMismatch = 305;
+  DETAIL_BLOCK_REASON_SelfInOfficialChannel = 306;
+  DETAIL_BLOCK_REASON_RivalInOfficialChannel = 307;
+  DETAIL_BLOCK_REASON_InOfficialBackupChannel = 308;
+  DETAIL_BLOCK_REASON_RivalReserveFull = 309;
+  DETAIL_BLOCK_REASON_AnchorNotLiving = 310;
+  DETAIL_BLOCK_REASON_AnchorIsSelf = 311;
+  DETAIL_BLOCK_REASON_PrivateRoom = 312;
+  DETAIL_BLOCK_REASON_BlockedByRival = 313;
+  DETAIL_BLOCK_REASON_SelfBlockedRival = 314;
+  DETAIL_BLOCK_REASON_ViewerRegionNotSupport = 315;
+  DETAIL_BLOCK_REASON_SubscriberRoom = 316;
+  DETAIL_BLOCK_REASON_RegionalBlock = 317;
+  DETAIL_BLOCK_REASON_PenaltyBanned = 318;
+  DETAIL_BLOCK_REASON_BlockProgramLiveTabRoom = 319;
+  DETAIL_BLOCK_REASON_UserNotOnline = 320;
+  DETAIL_BLOCK_REASON_InLiveStudio = 321;
+  DETAIL_BLOCK_REASON_AnchorNoFeatureAccess = 323;
+  DETAIL_BLOCK_REASON_InnerChannelNotReady = 324;
+  DETAIL_BLOCK_REASON_NetworkError = 400;
+  DETAIL_BLOCK_REASON_RoomFilterError = 401;
+  DETAIL_BLOCK_REASON_NotRecommend = 500;
+}
+
+message DisplayConfig {
+  message ExemptStrategy {
+    bool exempt_both_host = 1;  // unverified
+    int32 exempt_audience_top = 2;  // unverified
+  }
+  int64 threshold = 1;  // unverified
+  string text = 2;  // unverified
+  int64 diff_threshold = 3;  // unverified
+  string diff_text = 4;  // unverified
+  .webcast.data.DisplayConfig.ExemptStrategy exempt_strategy = 5;  // unverified
+}
+
+message DisplayControl {
+  enum HorizontalOnclickTriggerType {
+    HORIZONTAL_ONCLICK_TRIGGER_TYPE_OnclickTriggerType_Unknown = 0;
+    HORIZONTAL_ONCLICK_TRIGGER_TYPE_OnclickTriggerType_Left = 1;
+    HORIZONTAL_ONCLICK_TRIGGER_TYPE_OnclickTriggerType_Middle = 2;
+    HORIZONTAL_ONCLICK_TRIGGER_TYPE_OnclickTriggerType_Right = 3;
+    HORIZONTAL_ONCLICK_TRIGGER_TYPE_OnclickTriggerType_AllArea = 4;
+  }
+  int32 priority = 1;
+  int64 duration = 2;
+  map<int32, .webcast.data.ShowResult> target_group_show_rst = 3;  // unverified
+  .webcast.data.DisplayControl.HorizontalOnclickTriggerType horizontal_trigger_type = 4;
+}
+
+enum DisplayStatus {
+  DISPLAY_STATUS_DisplayStatusNormal = 0;
+  DISPLAY_STATUS_DisplayStatusShadow = 1;
+}
+
+message DistributionStrategy {
+  enum ResourceType {
+    RESOURCE_TYPE_RESOURCE_TYPE_UNKNOWN = 0;
+    RESOURCE_TYPE_RESOURCE_TYPE_FACE_STICKER = 1;
+    RESOURCE_TYPE_RESOURCE_TYPE_FACE_PREFAB = 2;
+  }
+  .webcast.data.AssetBase asset_base = 1;
+  .webcast.data.DistributionStrategy.ResourceType resource_type = 2;
+}
+
+message DynamicRestriction {
+  .webcast.data.SceneRestriction scenes = 1;
+  repeated .webcast.data.ReceiverRestriction receivers = 2;  // unverified
+}
+
+message EffectingCardQueue {
+  .webcast.data.BattleItemCardQueueType queue_type = 1;  // unverified
+  repeated .webcast.data.BattleItemCardType valid_card_types = 2;  // unverified
+  repeated .webcast.data.EffectingCardQueueItem card_queue = 3;  // unverified
+  int64 queue_version = 4;  // unverified
+}
+
+message EffectingCardQueueItem {
+  oneof card {
+    .webcast.data.CriticalStrikeCardInfo critical_strike_cards = 1;  // unverified
+    .webcast.data.SmokeCardInfo smoke_cards = 2;  // unverified
+    .webcast.data.ExtraTimeCardInfo extra_time_cards = 3;  // unverified
+    .webcast.data.SpecialEffectCardInfo special_effect_cards = 4;  // unverified
+    .webcast.data.PotionCardInfo potion_cards = 5;  // unverified
+    .webcast.data.WaveCardInfo wave_cards = 6;  // unverified
+    .webcast.data.Top2CardInfo top2_cards = 7;  // unverified
+    .webcast.data.Top3CardInfo top3_cards = 8;  // unverified
+    .webcast.data.VaultGloveCardInfo vault_gloves_cards = 9;  // unverified
+    .webcast.data.MusicCardInfo music_cards = 11;  // unverified
+  }
+}
+
+message EmojiResource {
+  .webcast.data.Image background_image = 1;  // unverified
+  .webcast.data.Image emoji_image = 2;  // unverified
+  .webcast.data.Text emoji_text = 3;  // unverified
+  string text_border_color = 4;  // unverified
+  .webcast.data.GradientColor text_color = 5;  // unverified
+}
+
+// A sticker emote. Not in TikTok's web bundles: read from captured messages.
+message Emote {
+  string emote_id = 1;
+  .webcast.data.Image image = 2;
+}
+
+message EnigmaBattleExtraInfo {
+  bool has_started = 1;  // unverified
+  bool is_gift_from_enigma = 2;  // unverified
+}
+
+message EnigmaBattleSetting {
+  bool is_startable = 1;
+  int64 enigma_battle_campaign_start = 2;
+  int64 enigma_battle_campaign_end = 3;
+  repeated int64 enigma_score_reveal_countdown_sec = 4;
+  int64 enigma_score_reveal_duration_sec = 5;
+}
+
+enum EnvelopeBusinessType {
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeUnknown = 0;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeUserDiamond = 1;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypePlatformDiamond = 2;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypePlatformShell = 3;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypePortal = 4;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypePlatformMerch = 5;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeEOYDiamond = 6;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeFanClubGTM = 7;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypePlatformPortal = 9;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeEOYGtmPopularityTicket = 10;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeEOYGtmRevenueDiamond = 11;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeEOYGtmGameDiamond = 12;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeCreatorLeaguePromotionGTM = 13;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeMOYGtmPopularityTicket = 14;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeSuperFan = 19;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeBattleMatchVirtualTicket = 20;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeUserGift = 21;
+  ENVELOPE_BUSINESS_TYPE_BusinessTypeFanLand = 22;
+}
+
+enum EnvelopeDisplay {
+  ENVELOPE_DISPLAY_EnvelopeDisplayUnknown = 0;
+  ENVELOPE_DISPLAY_EnvelopeDisplayNew = 1;
+  ENVELOPE_DISPLAY_EnvelopeDisplayHide = 2;
+  ENVELOPE_DISPLAY_EnvelopePublicScreenNotice = 3;
+}
+
+message EnvelopeEnigmaInfo {
+  bool is_enigma_mask_on = 1;  // unverified
+}
+
+enum EnvelopeFollowShowStatus {
+  ENVELOPE_FOLLOW_SHOW_STATUS_EnvelopeFollowShowUnknown = 0;
+  ENVELOPE_FOLLOW_SHOW_STATUS_EnvelopeFollowShow = 1;
+  ENVELOPE_FOLLOW_SHOW_STATUS_EnvelopeFollowNotShow = 2;
+}
+
+message EnvelopeGift {
+  int64 gift_id = 1;  // unverified
+  int64 gift_price = 2;  // unverified
+  .webcast.data.Text gift_name = 3;  // unverified
+  .webcast.data.Image gift_image = 4;  // unverified
+}
+
+message EnvelopeReward {
+  .webcast.data.EnvelopeRewardType type = 1;
+  int64 count = 2;
+  int64 gift_id = 4;  // unverified
+  int64 price = 5;  // unverified
+}
+
+message EnvelopeRewardPool {
+  repeated .webcast.data.EnvelopeReward rewards = 2;
+}
+
+enum EnvelopeRewardType {
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeUnknown = 0;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeDiamond = 1;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeActivityShell = 2;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeActivityMerch = 3;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeContainerExample = 4;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypePopularityTicket = 5;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeVote = 6;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeSuperFan = 7;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeMatchVirtualTicket = 8;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeGift = 9;
+  ENVELOPE_REWARD_TYPE_EnvelopeRewardTypeFanLand = 10;
+}
+
+message EventUserInfo {
+  int64 user_id = 1;  // unverified
+  string avatar_uri = 2;  // unverified
+}
+
+message ExtraTimeCardInfo {
+  string card_name_key = 1;
+  .webcast.data.Image card_image = 2;
+  int64 send_time_sec = 3;
+  .webcast.data.BattleUserInfo send_user = 4;
+  int64 effect_last_duration = 5;
+  string rule_url = 6;
+  int64 effect_time_sec = 7;
+  int64 to_anchor_id = 8;
+  int64 extra_duration_sec = 9;
+  string to_anchor_id_str = 10;
+}
+
+message FaceRecognitionArchiveMeta {
+  string version = 1;
+  repeated string requirement = 2;  // unverified
+  string model_names = 3;
+  string sdk_extra = 4;
+}
+
+enum FansClubJoinStatus {
+  FANS_CLUB_JOIN_STATUS_FANS_CLUB_JOIN_STATUS_UNKNOWN = 0;
+  FANS_CLUB_JOIN_STATUS_FANS_CLUB_JOIN_STATUS_JOINED = 1;
+  FANS_CLUB_JOIN_STATUS_FANS_CLUB_JOIN_STATUS_QUIT = 2;
+}
+
+message FansLevelInfo {
+  int64 userID = 1;  // unverified
+  int64 anchorID = 2;  // unverified
+  int64 score = 3;  // unverified
+  int64 level = 4;  // unverified
+  bool is_sleeping = 5;  // unverified
+  int64 time_to_sleep = 6;  // unverified
+  .webcast.data.FansScoreRule fans_score_rule = 7;  // unverified
+  .webcast.data.BadgeStruct badge = 8;  // unverified
+  .webcast.data.FansClubJoinStatus join_status = 9;  // unverified
+  bool is_super_fan = 10;  // unverified
+}
+
+message FansLevelUpgradeInfo {
+  int64 user_id = 1;  // unverified
+  int64 anchor_id = 2;  // unverified
+  int64 level = 3;  // unverified
+  int64 level_upgrade_expired_time = 4;  // unverified
+}
+
+message FansScoreRule {
+  int64 level = 1;  // unverified
+  int64 level_min_score = 2;  // unverified
+  int64 level_max_score = 3;  // unverified
+}
+
+enum FansTaskType {
+  FANS_TASK_TYPE_FansTaskType_Unknown = 0;
+  FANS_TASK_TYPE_FansTaskType_FansGift = 1;
+  FANS_TASK_TYPE_FansTaskType_WatchLive = 2;
+  FANS_TASK_TYPE_FansTaskType_SendingGift = 3;
+  FANS_TASK_TYPE_FansTaskType_Comment = 4;
+  FANS_TASK_TYPE_FansTaskType_PopularVote = 5;
+  FANS_TASK_TYPE_FansTaskType_Bonus = 6;
+  FANS_TASK_TYPE_FansTaskType_EmoteComment = 7;
+  FANS_TASK_TYPE_FansTaskType_MonthGift = 11;
+  FANS_TASK_TYPE_FansTaskType_MonthComment = 12;
+  FANS_TASK_TYPE_FansTaskType_LongActive = 21;
+  FANS_TASK_TYPE_FansTaskType_LiveNotify = 22;
+  FANS_TASK_TYPE_FansTaskType_LongHeartMe = 23;
+  FANS_TASK_TYPE_FansTaskType_LongWatch = 24;
+  FANS_TASK_TYPE_FansTaskType_LongComment = 25;
+  FANS_TASK_TYPE_FansTaskType_WeeklyTreasureBox = 31;
+  FANS_TASK_TYPE_FansTaskType_WeeklyFansHighlight = 32;
+}
+
+message FlyingMicResources {
+  .webcast.data.Image path_image = 1;  // unverified
+  .webcast.data.Image mic_image = 2;  // unverified
+  repeated .webcast.data.TransitionConfig transition_configs = 3;  // unverified
+}
+
+message FontStyle {
+  int32 font_size = 1;
+  int32 font_width = 2;  // unverified
+  string font_color = 3;
+  string border_color = 4;  // unverified
+}
+
+enum ForceInsertType {
+  FORCE_INSERT_TYPE_FORCE_INSERT_TYPE_NONE = 0;
+  FORCE_INSERT_TYPE_FORCE_INSERT_TYPE_MISS_INVITE = 1;
+}
+
+message GameHighlightHypeStickerLayout {
+  int64 x = 1;
+  int64 y = 2;
+  int64 w = 3;
+  int64 h = 4;
+  int64 top_left_w = 5;  // unverified
+  int64 top_left_h = 6;  // unverified
+  int64 bottom_right_w = 7;  // unverified
+  int64 bottom_right_h = 8;  // unverified
+}
+
+message GamePlayContent {
+  oneof gameplay {
+    .webcast.data.BattleGamePlayContent battle_gameplay_content = 1;
+  }
+}
+
+message GameServerFeature {
+  int32 id = 1;
+  string value = 2;
+  map<string, string> value_map = 3;
+}
+
+enum GetSource {
+  GET_SOURCE_GetSourceUnknown = 0;
+  GET_SOURCE_GetSourceGoLivePage = 1;
+  GET_SOURCE_GetSourceClientEnterRoom = 2;
+  GET_SOURCE_GetSourceClientBuildIndicator = 3;
+  GET_SOURCE_GetSourceGiftGalleryPage = 4;
+  GET_SOURCE_GetSourceLiveGoalDetailPage = 5;
+  GET_SOURCE_GetSourceLiveGoalChallengePage = 6;
+  GET_SOURCE_GetSourceFullScreenModeTips = 7;
+}
+
+enum GiftBadgeType {
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_DEFAULT_GIFT_BADGE = 0;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_CAMPAIGN_GIFT_BADGE = 1;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_TRENDING_GIFT_BADGE = 2;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_NEW_GIFT_BADGE = 3;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_RANDOM_GIFT_BADGE = 4;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_COLOR_GIFT_BADGE = 5;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_AUDIO_GIFT_BADGE = 6;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_UNIVERSE_GIFT_BADGE = 7;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_GLUP_GIFT_BADGE = 8;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_FANS_CLUB_GIFT_BADGE = 9;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_PARTNERSHIP_GIFT_BADGE = 10;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_CHRISTMAS_GIFT_BADGE = 11;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_CUSTOM_GIFT_BADGE = 12;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_GALLERY_GIFTER = 13;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_PK = 14;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_VAULT = 15;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_LIVE_GOAL = 16;
+  GIFT_BADGE_TYPE_GIFT_BADGE_TYPE_VIEWER_PICKS = 17;
+}
+
+message GiftBoxInfo {
+  int64 capacity = 1;  // unverified
+  bool is_primary_box = 2;  // unverified
+  string scheme_url = 3;  // unverified
+  repeated .webcast.data.GiftInfoInBox gift_infos_in_box = 4;  // unverified
+}
+
+message GiftColorInfo {
+  int64 color_id = 1;  // unverified
+  string color_name = 2;  // unverified
+  repeated string color_values = 3;  // unverified
+  .webcast.data.Image color_image = 4;  // unverified
+  .webcast.data.Image gift_image = 5;  // unverified
+  int64 color_effect_id = 6;  // unverified
+  bool is_default = 7;  // unverified
+  int64 color_image_size = 8;  // unverified
+  repeated string color_reason = 9;  // unverified
+  string color_name_english = 10;  // unverified
+  string gift_describe = 11;  // unverified
+}
+
+message GiftEffect {
+  repeated .webcast.data.AssetStruct assets = 1;
+  .webcast.data.GiftEffectSpecs specs = 2;
+  repeated .webcast.data.GiftEffectInlineResource inline_resources = 3;  // unverified
+  map<string, string> event_tracking_params = 5;  // unverified
+}
+
+message GiftEffectAnimaxSpec {
+  int64 template_asset_id = 1;  // unverified
+  map<string, int64> slots = 2;  // unverified
+}
+
+message GiftEffectCrossScreenStickerSpec {
+  map<int64, int32> single_action_asset_ids = 1;  // unverified
+  map<int64, int32> action_asset_ids = 2;  // unverified
+  map<int64, int32> reaction_asset_ids = 3;  // unverified
+}
+
+message GiftEffectInlineResource {
+  int64 id = 1;  // unverified
+  oneof payload {
+    .webcast.data.Image image = 2;  // unverified
+  }
+}
+
+message GiftEffectLiveGenSpec {
+  string resource_uri = 1;  // unverified
+  string md5 = 2;  // unverified
+  int64 fallback_asset_id = 3;  // unverified
+  int64 face_detection_asset_id = 4;  // unverified
+}
+
+message GiftEffectLynxSpec {
+  repeated int64 asset_ids = 1;  // unverified
+}
+
+message GiftEffectPrefabSpec {
+  int64 template_asset_id = 1;
+  repeated int64 prefab_asset_ids = 2;
+}
+
+message GiftEffectSerialSpec {
+  repeated int64 serial_asset_ids = 2;  // unverified
+}
+
+message GiftEffectSpecs {
+  .webcast.data.GiftEffectCrossScreenStickerSpec cross_screen_sticker = 1;  // unverified
+  .webcast.data.GiftEffectLynxSpec lynx = 2;  // unverified
+  .webcast.data.GiftEffectPrefabSpec prefab = 3;
+  .webcast.data.GiftEffectSerialSpec serial_spec = 4;  // unverified
+  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 5;  // unverified
+  .webcast.data.GiftEffectLiveGenSpec live_gen_effect_spec = 6;  // unverified
+  .webcast.data.GiftEffectAnimaxSpec animax_spec = 7;  // unverified
+}
+
+message GiftEffectStreamSpec {
+  int64 basic_asset_id = 1;  // unverified
+  repeated int64 extra_asset_ids = 2;  // unverified
+}
+
+message GiftGalleryBadgeInfo {
+  .webcast.data.GiftGalleryBadgeSection league_info = 1;  // unverified
+  .webcast.data.GiftGalleryBadgeSection gallery_info = 2;  // unverified
+  string background_color = 3;  // unverified
+  string separator_color = 4;  // unverified
+  string dark_mode_background_color = 5;  // unverified
+  string league_name = 6;  // unverified
+  string schema = 7;  // unverified
+}
+
+message GiftGalleryBadgeSection {
+  .webcast.data.Image icon = 1;  // unverified
+  .webcast.data.LinkMicGiftGalleryDisplayText display_text = 2;  // unverified
+  bool should_show = 3;  // unverified
+  .webcast.data.Image dark_mode_icon = 4;  // unverified
+}
+
+message GiftIMPriority {
+  repeated int64 queue_sizes = 1;
+  int64 self_queue_priority = 2;
+  int64 priority = 3;
+}
+
+message GiftInfoInBox {
+  int64 gift_id = 1;  // unverified
+  int64 effect_id = 2;  // unverified
+  int64 color_id = 3;  // unverified
+  int32 remain_times = 4;  // unverified
+  .webcast.data.AssetStruct asset = 5;  // unverified
+}
+
+message GiftLockInfo {
+  bool lock = 1;  // unverified
+  int32 lock_type = 2;  // unverified
+  int32 gift_level = 3;  // unverified
+  bool highlight_enabled = 4;  // unverified
+  string unlock_button_text = 5;  // unverified
+  string unlock_schema = 6;  // unverified
+}
+
+message GiftModeMeta {
+  int64 gift_id = 1;  // unverified
+  string gift_name_key = 2;  // unverified
+  .webcast.data.Image gift_icon_image = 3;  // unverified
+  .webcast.data.Text gift_mode_desc = 4;  // unverified
+}
+
+message GiftModeMetaList {
+  repeated .webcast.data.GiftModeMeta gift_mode_meta = 1;  // unverified
+}
+
+message GiftModeMetaV2 {
+  map<int64, .webcast.data.AnchorGiftModeMetaMap> anchor_gift_mode_meta_by_type = 1;
+}
+
+message GiftPanelBeaconBubble {
+  string lynx_url = 1;  // unverified
+  string lynx_extra = 2;  // unverified
+  .webcast.data.GiftPanelBeaconBubbleType type = 3;  // unverified
+}
+
+enum GiftPanelBeaconBubbleType {
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_UNKNOWN = 0;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_DEFAULT = 1;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_LYNX_DEFAULT = 2;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_LIVE_GOAL = 3;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_GALLERY = 4;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_UG_HIGH_PRIORITY = 5;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_UG_LOW_PRIORITY = 6;
+  GIFT_PANEL_BEACON_BUBBLE_TYPE_GIFT_PANEL_BEACON_BUBBLE_TYPE_VIEWER_PICKS = 7;
+}
+
+enum GiftPermissionType {
+  GIFT_PERMISSION_TYPE_UnknownType = 0;
+  GIFT_PERMISSION_TYPE_NoGiftPermission = 1;
+  GIFT_PERMISSION_TYPE_AnchorClose = 2;
+  GIFT_PERMISSION_TYPE_HasGiftPermission = 3;
+  GIFT_PERMISSION_TYPE_AnchorBanned = 4;
+}
+
+message GiftResource {
+  int64 id = 1;  // unverified
+  .webcast.data.Image image = 2;  // unverified
+  int64 effect_id = 3;  // unverified
+}
+
+enum GiftShowType {
+  GIFT_SHOW_TYPE_GiftShowDefault = 0;
+  GIFT_SHOW_TYPE_GiftShowName = 1;
+}
+
+message GiftStruct {
+  message BatchGiftInfo {
+    bool can_batch_send = 1;  // unverified
+    repeated int64 available_counts = 2;  // unverified
+  }
+  message ColorGroup {
+    string group_name = 1;  // unverified
+    repeated .webcast.data.GiftColorInfo color_infos = 2;  // unverified
+  }
+  message ColorPickerInfo {
+    repeated .webcast.data.GiftStruct.ColorGroup groups = 1;  // unverified
+  }
+  message CrossScreenEffectInfo {
+    map<int64, int32> single_action_effect_ids = 1;  // unverified
+    map<int64, int32> action_effect_ids = 2;  // unverified
+    map<int64, int32> reaction_effect_ids = 3;  // unverified
+  }
+  message GiftPanelBanner {
+    .webcast.data.Text display_text = 1;  // unverified
+    .webcast.data.Image left_icon = 2;  // unverified
+    string schema_url = 3;  // unverified
+    string deprecated = 4;  // unverified
+    repeated string bg_color_values = 5;  // unverified
+    string banner_lynx_url = 6;  // unverified
+    int32 banner_priority = 7;  // unverified
+    string banner_lynx_extra = 8;  // unverified
+    .webcast.data.Image bg_image = 9;  // unverified
+  }
+  message GiftPickerInfo {
+    message GiftInfo {
+      int64 gift_id = 1;  // unverified
+      string gift_name = 2;  // unverified
+      int64 gift_price = 3;  // unverified
+      .webcast.data.Image gift_image = 4;  // unverified
+    }
+    repeated .webcast.data.GiftStruct.GiftPickerInfo.GiftInfo gifts = 1;  // unverified
+    string more_scheme_link = 2;  // unverified
+  }
+  message GiftRandomEffectInfo {
+    .webcast.data.GiftStruct.RandomGiftPanelBanner random_gift_panel_banner = 1;  // unverified
+    repeated int64 effect_ids = 2;  // unverified
+    string host_key = 3;  // unverified
+    string audience_key = 4;  // unverified
+    .webcast.data.GiftStruct.RandomGiftBubble random_gift_bubble = 5;  // unverified
+  }
+  message GiftSeriesInfo {
+    string series_name = 2;  // unverified
+    repeated int64 gift_ids = 3;  // unverified
+    bool enabled = 4;  // unverified
+    .webcast.data.Image container_background = 5;  // unverified
+    string send_gift_button_color = 6;  // unverified
+    string pointing_back_tri_color = 7;  // unverified
+    string series_name_color = 8;  // unverified
+    int64 end_time_sec = 9;  // unverified
+  }
+  message GiftSkin {
+    int64 gift_skin_id = 1;  // unverified
+    string gift_skin_name = 2;  // unverified
+    .webcast.data.Image static_image = 3;  // unverified
+    .webcast.data.Image animated_image = 4;  // unverified
+  }
+  message GiftSkinToGiftTextsInfo {
+    int64 gift_skin_id = 1;  // unverified
+    repeated int64 gift_text_ids = 2;  // unverified
+  }
+  message GiftSponsorInfo {
+    int64 sponsor_id = 1;  // unverified
+    int64 sponsor_count = 2;  // unverified
+    int64 current_count = 3;  // unverified
+    int64 left_count_to_sponsor = 4;  // unverified
+    bool can_sponsor = 5;  // unverified
+  }
+  message GiftText {
+    int64 gift_text_id = 1;  // unverified
+    string gift_text_name = 2;  // unverified
+  }
+  message LynxCrossScreenEffectInfo {
+    repeated int64 effect_ids = 4;  // unverified
+  }
+  message MusicGiftInfo {
+    message AudioResource {
+      string audio_url = 1;  // unverified
+      string lyrics_url = 2;  // unverified
+      int64 snippet_id = 3;  // unverified
+    }
+    string artist_name = 1;  // unverified
+    .webcast.data.GiftStruct.MusicGiftInfo.AudioResource resource = 2;  // unverified
+    int64 song_id = 3;  // unverified
+    int64 mood_id = 4;  // unverified
+    string song_name = 5;  // unverified
+  }
+  message RandomGiftBubble {
+    string display_text = 1;  // unverified
+    .webcast.data.Image icon_dynamic_effect = 2;  // unverified
+  }
+  message RandomGiftPanelBanner {
+    .webcast.data.Image bg_image = 1;  // unverified
+    .webcast.data.Image shading_image = 2;  // unverified
+    int64 target_num = 3;  // unverified
+    int64 collect_num = 4;  // unverified
+    string display_text = 5;  // unverified
+    .webcast.data.Image left_icon = 6;  // unverified
+    string schema_url = 7;  // unverified
+    repeated string bg_color_values = 8;  // unverified
+    int64 round = 9;  // unverified
+    int32 banner_priority = 10;  // unverified
+  }
+  enum SchemeGiftType {
+    SCHEME_GIFT_TYPE_SCHEME_GIFT_TYPE_NONE = 0;
+    SCHEME_GIFT_TYPE_SCHEME_GIFT_TYPE_MAGIC = 1;
+    SCHEME_GIFT_TYPE_SCHEME_GIFT_TYPE_OUTFIT = 2;
+    SCHEME_GIFT_TYPE_SCHEME_GIFT_TYPE_SHINY_CARD = 3;
+  }
+  message SchemeInfo {
+    .webcast.data.GiftStruct.SchemeGiftType scheme_gift_type = 1;  // unverified
+    string scheme_url = 2;  // unverified
+    string scheme_describe = 3;  // unverified
+    string scheme_describe_color = 4;  // unverified
+  }
+  message UGGiftStructInfo {
+    bool is_ug_gift = 1;  // unverified
+    int64 ug_points_cost = 2;  // unverified
+  }
+  .webcast.data.Image image = 1;
+  string describe = 2;
+  int64 duration = 4;
+  int64 id = 5;
+  bool for_linkmic = 7;
+  bool combo = 10;
+  int32 type = 11;
+  // Price of one, in coins.
+  int32 diamond_count = 12;
+  bool is_displayed_on_panel = 13;
+  int64 primary_effect_id = 14;
+  .webcast.data.Image gift_label_icon = 15;
+  string name = 16;
+  .webcast.data.Image icon = 21;
+  string gold_effect = 24;  // unverified
+  .webcast.data.Image preview_image = 47;  // unverified
+  .webcast.data.GiftStruct.GiftPanelBanner gift_panel_banner = 48;  // unverified
+  bool is_broadcast_gift = 49;  // unverified
+  bool is_effect_befview = 50;  // unverified
+  bool is_random_gift = 51;  // unverified
+  bool is_box_gift = 52;  // unverified
+  bool can_put_in_gift_box = 53;  // unverified
+  .webcast.data.GiftBoxInfo gift_box_info = 54;  // unverified
+  map<string, string> tracker_params = 100;  // unverified
+  .webcast.data.GiftLockInfo lock_info = 101;  // unverified
+  repeated .webcast.data.GiftColorInfo color_infos = 102;  // unverified
+  string gift_rank_recommend_info = 103;  // unverified
+  .webcast.data.GiftStruct.GiftRandomEffectInfo random_effect_info = 104;  // unverified
+  int32 gift_sub_type = 105;  // unverified
+  repeated int32 gift_vertical_scenarios = 106;
+  int32 group_in_tab = 107;  // unverified
+  bool is_gallery_gift = 108;  // unverified
+  .webcast.data.GiftStruct.GiftSponsorInfo gift_sponsor_info = 109;  // unverified
+  repeated .webcast.data.GiftStruct.GiftSkin gift_skins = 110;  // unverified
+  .webcast.data.GiftBadgeType gift_label_type = 111;  // unverified
+  repeated .webcast.data.GiftStruct.GiftText gift_texts = 112;  // unverified
+  repeated .webcast.data.GiftStruct.GiftSkinToGiftTextsInfo gift_skin_to_gift_texts_infos = 113;  // unverified
+  int64 expiration_timestamp = 114;  // unverified
+  .webcast.data.GiftStruct.BatchGiftInfo batch_gift_info = 115;  // unverified
+  bool is_global_gift = 116;  // unverified
+  bool disable_gallery_banner = 117;  // unverified
+  .webcast.data.GiftStruct.UGGiftStructInfo ug_gift_info = 118;  // unverified
+  .webcast.data.GiftStruct.CrossScreenEffectInfo cross_screen_effect_info = 119;  // unverified
+  .webcast.data.GiftPanelBeaconBubble beacon_bubble = 120;  // unverified
+  map<string, .webcast.data.GiftResource> gift_resources = 121;  // unverified
+  int64 resource_id = 122;  // unverified
+  map<int64, string> biz_extra = 123;  // unverified
+  .webcast.data.GiftStruct.LynxCrossScreenEffectInfo lynx_cross_screen_effect_info = 124;  // unverified
+  string gift_struct_hash = 125;  // unverified
+  .webcast.data.GiftStruct.SchemeInfo scheme_info = 126;  // unverified
+  .webcast.data.GiftStruct.GiftSeriesInfo series_info = 127;  // unverified
+  .webcast.data.GiftStruct.ColorPickerInfo color_picker_info = 128;  // unverified
+  .webcast.data.GiftStruct.MusicGiftInfo music_info = 140;  // unverified
+  .webcast.data.Image gift_bottom_right_label_icon = 141;  // unverified
+  string gallery_gift_type = 142;  // unverified
+  .webcast.data.GiftStruct.GiftPickerInfo gift_picker_info = 143;  // unverified
+  bool is_gallery_team_up_gift = 144;  // unverified
+  string strategy_event = 201;  // unverified
+}
+
+message GiftSubGoal {
+  string name = 1;
+  .webcast.data.Image icon = 2;
+  int64 diamond_count = 3;
+  int32 type = 4;
+  bool team_up_mode_gift = 5;  // unverified
+}
+
+enum GiftTrayBackgroundAnimationStyle {
+  GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_NONE = 0;
+  GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_LIGHT = 1;
+  GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_GIFT_TRAY_BACKGROUND_ANIMATION_STYLE_STRONG = 2;
+}
+
+message GiftTrayInfo {
+  .webcast.data.Image tray_dynamic_img = 1;  // unverified
+  bool can_mirror = 2;  // unverified
+  .webcast.data.Image tray_normal_bg_img = 3;  // unverified
+  repeated string tray_normal_bg_color = 4;  // unverified
+  .webcast.data.Image tray_small_bg_img = 5;  // unverified
+  repeated string tray_small_bg_color = 6;  // unverified
+  .webcast.data.Text right_tag_text = 7;  // unverified
+  .webcast.data.Image right_tag_bg_img = 8;  // unverified
+  repeated string right_tag_bg_color = 9;  // unverified
+  string tray_name_text_color = 10;  // unverified
+  string tray_desc_text_color = 11;  // unverified
+  string right_tag_jump_schema = 12;  // unverified
+  string gift_tray_jump_schema = 13;  // unverified
+  .webcast.data.Image tray_texture_img = 14;  // unverified
+  .webcast.data.Image tray_entrance_animation = 15;  // unverified
+  .webcast.data.GiftTrayBackgroundAnimationStyle background_animation_style = 16;  // unverified
+}
+
+enum GiftTrayStyle {
+  GIFT_TRAY_STYLE_GIFT_TRAY_STYLE_DEFAULT = 0;
+  GIFT_TRAY_STYLE_GIFT_TRAY_STYLE_GALLERY_REPURCHASE_FULL = 1;
+  GIFT_TRAY_STYLE_GIFT_TRAY_STYLE_GALLERY_REPURCHASE_BACKGROUND = 2;
+}
+
+message GiftsInBox {
+  repeated .webcast.data.GiftInfoInBox gifts_info_in_box = 1;  // unverified
+}
+
+message Goal {
+  message AuditInfo {
+    enum AuditTaskType {
+      AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT = 0;
+      AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL = 1;
+    }
+    int64 violation_id = 1;  // unverified
+    .webcast.data.Goal.AuditInfo.AuditTaskType task_type = 2;  // unverified
+  }
+  int64 id = 1;
+  .webcast.data.GoalType type = 2;
+  .webcast.data.GoalStatus status = 3;
+  repeated .webcast.data.SubGoal sub_goals = 4;
+  string description = 5;
+  int32 audit_status = 6;
+  .webcast.data.CycleType cycle_type = 7;
+  int64 start_time = 8;
+  int64 expire_time = 9;
+  int64 real_finish_time = 10;
+  repeated .webcast.data.GoalContributor contributors = 11;
+  int32 contributors_length = 12;
+  string id_str = 13;
+  string audit_description = 14;
+  .webcast.data.GoalStats stats = 15;  // unverified
+  string goal_extra_info = 16;
+  .webcast.data.GoalMode mode = 17;
+  .webcast.data.Goal.AuditInfo audit_info = 18;  // unverified
+  .webcast.data.DescriptionType description_type = 19;  // unverified
+  string challenge_type = 20;
+  bool is_uneditable = 21;  // unverified
+  .webcast.data.GoalReward goal_reward = 22;  // unverified
+  .webcast.data.GoalCreateSource create_source = 23;
+}
+
+message GoalComparison {
+  int64 coins_incr = 1;  // unverified
+  int64 contributor_incr = 2;  // unverified
+}
+
+message GoalContributor {
+  int64 user_id = 1;
+  .webcast.data.Image avatar = 2;
+  string display_id = 3;
+  int64 score = 4;
+  string user_id_str = 5;
+  bool in_room = 6;
+  bool is_friend = 7;
+  repeated .webcast.data.BadgeStruct badge_list = 8;
+  bool follow_by_owner = 9;  // unverified
+  bool is_fist_contribute = 10;  // unverified
+  repeated .webcast.data.SubGoalContribution sub_goal_contributions = 11;  // unverified
+  .webcast.data.User.EnigmaInfo enigma_info = 12;
+  string goal_contributor_extra = 100;  // unverified
+}
+
+enum GoalCreateSource {
+  GOAL_CREATE_SOURCE_GoalCreateSourceNormal = 0;
+  GOAL_CREATE_SOURCE_GoalCreateSourceAutoCommit = 1;
+}
+
+enum GoalMessageSource {
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceUnknown = 0;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceCommit = 1;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceProgressUpdate = 2;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourcePin = 3;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceUnPin = 4;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceReviewCallback = 5;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceSuspend = 6;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceChallengePrompt = 7;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceFlashGoalPrompt = 8;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceFlashGoalStart = 9;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceFlashGoalLightTorch = 10;
+  GOAL_MESSAGE_SOURCE_GoalMessageSourceGoalRewardStart = 11;
+}
+
+enum GoalMode {
+  GOAL_MODE_GoalModeSingleSubGoal = 0;
+  GOAL_MODE_GoalModeMultiSubGoal = 1;
+}
+
+message GoalPinInfo {
+  bool pin = 1;  // unverified
+  bool unpin = 2;  // unverified
+  int64 pin_end_time = 3;  // unverified
+  int64 sub_goal_id = 4;  // unverified
+  string sub_goal_id_str = 5;  // unverified
+}
+
+message GoalReward {
+  string reward_content = 1;  // unverified
+  int32 top_n = 2;  // unverified
+  bool has_sticker = 3;  // unverified
+  int32 audit_status = 4;  // unverified
+  string reward_direct_message = 5;  // unverified
+  string reward_template_id = 6;  // unverified
+  .webcast.data.GoalRewardSource reward_source = 7;  // unverified
+  bool is_hit_opt_ab = 8;  // unverified
+}
+
+enum GoalRewardSource {
+  GOAL_REWARD_SOURCE_GOAL_REWARD_SOURCE_DEFAULT = 0;
+  GOAL_REWARD_SOURCE_GOAL_REWARD_SOURCE_CUSTOM = 1;
+}
+
+message GoalStats {
+  int64 total_coins = 1;  // unverified
+  int64 total_contributor = 2;  // unverified
+  .webcast.data.GoalComparison comparison = 3;  // unverified
+  int64 total_new_fans = 4;  // unverified
+}
+
+enum GoalStatus {
+  GOAL_STATUS_GoalStatusUnknown = 0;
+  GOAL_STATUS_GoalStatusNotStart = 1;
+  GOAL_STATUS_GoalStatusOngoing = 2;
+  GOAL_STATUS_GoalStatusFinished = 3;
+  GOAL_STATUS_GoalStatusDeleted = 4;
+  GOAL_STATUS_GoalStatusAchieved = 5;
+  GOAL_STATUS_GoalStatusExpired = 6;
+}
+
+enum GoalType {
+  GOAL_TYPE_GoalTypeUnknown = 0;
+  GOAL_TYPE_GoalTypeStream = 1;
+  GOAL_TYPE_GoalTypeSubscription = 2;
+  GOAL_TYPE_GoalTypeGallery = 3;
+  GOAL_TYPE_GoalTypeFlash = 4;
+}
+
+message GoofyEffectInfo {
+  int64 specific_resource_id = 1;  // unverified
+  bool is_random_effect = 2;  // unverified
+}
+
+message GradientColor {
+  string type = 1;  // unverified
+  string start_color = 2;  // unverified
+  string end_color = 3;  // unverified
+}
+
+enum GuestMicCameraChangeScene {
+  GUEST_MIC_CAMERA_CHANGE_SCENE_CHANGE_SCENE_UNKNOWN = 0;
+  GUEST_MIC_CAMERA_CHANGE_SCENE_LIVE_SHOW_BY_ANCHOR_AUTO = 1;
+  GUEST_MIC_CAMERA_CHANGE_SCENE_LIVE_SHOW_BY_SERVER_NORMAL = 2;
+  GUEST_MIC_CAMERA_CHANGE_SCENE_LIVE_SHOW_BY_SHOW_END = 3;
+  GUEST_MIC_CAMERA_CHANGE_SCENE_COHOST_WITH_GUEST = 4;
+  GUEST_MIC_CAMERA_CHANGE_SCENE_ANCHOR_DISABLE_GUEST_OPEN_CAMERA = 5;
+}
+
+enum GuestMicCameraManageOp {
+  GUEST_MIC_CAMERA_MANAGE_OP_OPEN_MIC = 0;
+  GUEST_MIC_CAMERA_MANAGE_OP_OPEN_CAMERA = 1;
+  GUEST_MIC_CAMERA_MANAGE_OP_CLOSE_MIC = 2;
+  GUEST_MIC_CAMERA_MANAGE_OP_CLOSE_CAMERA = 3;
+  GUEST_MIC_CAMERA_MANAGE_OP_CLOSE_MIC_PUNISH = 4;
+  GUEST_MIC_CAMERA_MANAGE_OP_CLOSE_ALL_MIC = 5;
+  GUEST_MIC_CAMERA_MANAGE_OP_CLOSE_ALL_CAMERA = 6;
+}
+
+message Hashtag {
+  int64 id = 1;  // unverified
+  string title = 2;  // unverified
+  .webcast.data.Image image = 3;  // unverified
+  .webcast.data.HashtagNamespace namespace = 4;  // unverified
+}
+
+enum HashtagNamespace {
+  HASHTAG_NAMESPACE_Global = 0;
+  HASHTAG_NAMESPACE_Gaming = 1;
+}
+
+message HighScoreControlCfg {
+  bool normal_control_applied = 1;  // unverified
+  int64 threshold = 2;  // unverified
+  repeated int64 origin_display_to_user_list = 3;  // unverified
+}
+
+enum HorizontalPaddingRule {
+  HORIZONTAL_PADDING_RULE_HorizontalPaddingRuleUseMiddleAndWidth = 0;
+  HORIZONTAL_PADDING_RULE_HorizontalPaddingRuleUseLeftAndMiddleAndRight = 1;
+}
+
+message IceShowdownInfo {
+  .webcast.data.IceShowdownSetting setting_type = 1;
+  int64 prompt_time_ms = 2;
+  int64 start_time_ms = 3;
+}
+
+enum IceShowdownSetting {
+  ICE_SHOWDOWN_SETTING_ICE_SHOWDOWN_OFF = 0;
+  ICE_SHOWDOWN_SETTING_ICE_SHOWDOWN_MANUAL = 1;
+  ICE_SHOWDOWN_SETTING_ICE_SHOWDOWN_SYSTEM = 2;
+}
+
+message IconConfig {
+  .webcast.data.Image icon = 1;  // unverified
+  .webcast.data.CombineBadgeBackground background = 2;  // unverified
+}
+
+message Image {
+  message Content {
+    string name = 1;  // unverified
+    string font_color = 2;  // unverified
+    int64 level = 3;  // unverified
+  }
+  repeated string url_list = 1;
+  string uri = 2;
+  int64 height = 3;
+  int64 width = 4;
+  string avg_color = 5;
+  int32 image_type = 6;
+  string open_web_url = 7;
+  .webcast.data.Image.Content content = 8;  // unverified
+  bool is_animated = 9;  // unverified
+}
+
+message ImageBadge {
+  .webcast.data.BadgeDisplayType display_type = 1;
+  .webcast.data.Image image = 2;
+}
+
+message Indicator {
+  string key = 1;
+  .webcast.data.IndicatorOp op = 2;
+}
+
+enum IndicatorOp {
+  INDICATOR_OP_IndicatorOpUnknown = 0;
+  INDICATOR_OP_IndicatorOpAdd = 1;
+  INDICATOR_OP_IndicatorOpRemove = 2;
+  INDICATOR_OP_IndicatorOpUpdate = 3;
+  INDICATOR_OP_IndicatorOpPin = 4;
+  INDICATOR_OP_IndicatorOpUnPin = 5;
+}
+
+message InteractionQuestion {
+  int64 question_id = 1;  // unverified
+  string content = 2;  // unverified
+  int32 answer_status = 3;  // unverified
+  int64 create_time = 4;  // unverified
+  .webcast.data.User user = 5;  // unverified
+  .webcast.data.QuestionCreateFrom create_from = 20;  // unverified
+  .webcast.data.QuestionAnswerFrom answer_from = 21;  // unverified
+}
+
+message LabelConfig {
+  string label = 1;  // unverified
+  .webcast.data.FontStyle font_style = 2;  // unverified
+  .webcast.data.CombineBadgeBackground background = 3;  // unverified
+}
+
+message LeagueScoreInfo {
+  int64 estimated_score = 1;  // unverified
+  bool is_opt_out = 2;  // unverified
+  bool is_activity_period = 3;  // unverified
+  .webcast.data.Text content_text = 4;  // unverified
+  bool class_opt_out = 5;  // unverified
+  .webcast.data.Text content_text_open = 6;  // unverified
+  .webcast.data.MatchTheme match_theme = 7;  // unverified
+  .webcast.data.Image left_icon = 8;  // unverified
+  .webcast.data.Image right_icon = 9;  // unverified
+  string right_schema_jump_link = 10;  // unverified
+}
+
+message LikeEffect {
+  int64 version = 1;
+  int64 effect_cnt = 2;
+  int64 effect_interval_ms = 3;
+  int64 level = 4;
+}
+
+enum LinkListStatus {
+  LINK_LIST_STATUS_STATUS_UNKOWN = 0;
+  LINK_LIST_STATUS_STATUS_WAITING = 1;
+  LINK_LIST_STATUS_STATUS_LINKED = 2;
+  LINK_LIST_STATUS_STATUS_FINISHED = 3;
+  LINK_LIST_STATUS_STATUS_WAITING_OR_LINKED = 4;
+}
+
+message LinkMicGiftGalleryDisplayText {
+  string content = 1;  // unverified
+  string color = 2;  // unverified
+  string dark_mode_color = 3;  // unverified
+}
+
+enum LinkRoleType {
+  LINK_ROLE_TYPE_TYPE_ROLE_TYPE_UNKOWN = 0;
+  LINK_ROLE_TYPE_TYPE_LEADER = 1;
+  LINK_ROLE_TYPE_TYPE_PLAYER = 2;
+  LINK_ROLE_TYPE_TYPE_INVITEE = 3;
+  LINK_ROLE_TYPE_TYPE_APPLIER = 4;
+}
+
+enum LinkSilenceStatus {
+  LINK_SILENCE_STATUS_STATUS_UNSILENCE = 0;
+  LINK_SILENCE_STATUS_STATUS_SILENCE_BY_SELF = 1;
+  LINK_SILENCE_STATUS_STATUS_SILENCE_BY_OWNER = 2;
+}
+
+enum LinkType {
+  LINK_TYPE_TYPE_UNKNOWN = 0;
+  LINK_TYPE_TYPE_VIDEO = 1;
+  LINK_TYPE_TYPE_AUDIO = 2;
+  LINK_TYPE_TYPE_VIRTUAL = 3;
+}
+
+enum LinkUserType {
+  LINK_USER_TYPE_LINK_USER_TYPE_DEFAULT = 0;
+  LINK_USER_TYPE_LINK_USER_TYPE_KARAOKE = 1;
+}
+
+message LinkerInviteMessageExtra {
+  message InviterRivalExtra {
+    message AuthenticationInfo {
+      string custom_verify = 1;  // unverified
+      string enterprise_verify_reason = 2;  // unverified
+      .webcast.data.Image authentication_badge = 3;  // unverified
+    }
+    int64 TextType = 1;  // unverified
+    string Text = 2;  // unverified
+    string Label = 3;  // unverified
+    int64 user_count = 4;  // unverified
+    .webcast.data.Image avatar_thumb = 5;  // unverified
+    string display_id = 6;  // unverified
+    .webcast.data.LinkerInviteMessageExtra.InviterRivalExtra.AuthenticationInfo authentication_info = 7;  // unverified
+    string nickname = 8;  // unverified
+    int64 follow_status = 9;  // unverified
+    .webcast.data.Hashtag hashtag = 10;  // unverified
+    .webcast.data.TopHostInfo top_host_info = 11;  // unverified
+    int64 user_id = 12;  // unverified
+    bool is_best_teammate = 13;  // unverified
+    .webcast.data.OptPairInfo opt_pair_info = 14;  // unverified
+    int64 follower_count = 15;  // unverified
+  }
+  int64 match_type = 1;  // unverified
+  int64 invite_type = 2;  // unverified
+  int64 sub_type = 3;  // unverified
+  string theme = 4;  // unverified
+  int64 duration = 5;  // unverified
+  int64 layout = 6;  // unverified
+  string tips = 7;  // unverified
+  .webcast.data.LinkerInviteMessageExtra.InviterRivalExtra extra = 8;  // unverified
+  repeated .webcast.data.LinkerInviteMessageExtra.InviterRivalExtra other_users = 9;  // unverified
+  .webcast.data.CohostTopic topic_info = 10;  // unverified
+  string algo_request_id = 11;  // unverified
+}
+
+enum LinkmicApplierSortSetting {
+  LINKMIC_APPLIER_SORT_SETTING_LINKMIC_APPLIER_SORT_SETTING_NONE = 0;
+  LINKMIC_APPLIER_SORT_SETTING_LINKMIC_APPLIER_SORT_SETTING_BY_GIFT_SCORE = 1;
+}
+
+enum LinkmicAudienceType {
+  LINKMIC_AUDIENCE_TYPE_AUDIENCE_TYPE_UNKNOWN = 0;
+  LINKMIC_AUDIENCE_TYPE_VIDEO = 1;
+  LINKMIC_AUDIENCE_TYPE_AUDIO = 2;
+}
+
+message LinkmicDisplayText {
+  string color = 1;  // unverified
+  string key = 20;  // unverified
+  string default_pattern = 21;  // unverified
+  repeated .webcast.data.LinkmicDisplayTextPieces pieces = 22;  // unverified
+}
+
+message LinkmicDisplayTextPieces {
+  oneof PieceType {
+    string string_piece = 1;  // unverified
+  }
+}
+
+enum LinkmicGiftExpressionStrategy {
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_ControlV1 = 0;
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_ExperimentV1 = 1;
+  LINKMIC_GIFT_EXPRESSION_STRATEGY_ExperimentV2 = 2;
+}
+
+enum LinkmicMultiLiveEnum {
+  LINKMIC_MULTI_LIVE_ENUM_DEFAULT = 0;
+  LINKMIC_MULTI_LIVE_ENUM_ANCHOR_USE_NEW_LAYOUT = 1;
+}
+
+enum LinkmicPlayType {
+  LINKMIC_PLAY_TYPE_PLAYTYPE_INVITE = 0;
+  LINKMIC_PLAY_TYPE_PLAYTYPE_APPLY = 1;
+  LINKMIC_PLAY_TYPE_PLAYTYPE_RESERVE = 2;
+  LINKMIC_PLAY_TYPE_PLAYTYPE_OFFLIVE = 3;
+  LINKMIC_PLAY_TYPE_PLAYTYPE_OFFLINE = 4;
+  LINKMIC_PLAY_TYPE_PLAYTYPE_DIRECT_BATTLE = 5;
+}
+
+enum LinkmicReplyType {
+  LINKMIC_REPLY_TYPE_RT_UNKNOWN = 0;
+  LINKMIC_REPLY_TYPE_RT_AGREE = 1;
+  LINKMIC_REPLY_TYPE_RT_REJECT = 2;
+}
+
+enum LinkmicRoleType {
+  LINKMIC_ROLE_TYPE_ROLE_TYPE_UNKOWN = 0;
+  LINKMIC_ROLE_TYPE_LEADER = 1;
+  LINKMIC_ROLE_TYPE_PLAYER = 2;
+  LINKMIC_ROLE_TYPE_INVITEE = 3;
+}
+
+enum LinkmicShareRevenueSetting {
+  LINKMIC_SHARE_REVENUE_SETTING_LINKMIC_SHARE_REVENUE_NOT_SET = 0;
+  LINKMIC_SHARE_REVENUE_SETTING_LINKMIC_SHARE_REVENUE_OPEN = 1;
+  LINKMIC_SHARE_REVENUE_SETTING_LINKMIC_SHARE_REVENUE_CLOSE = 2;
+}
+
+message LinkmicShareRevenueSettingStruct {
+  int64 share_revenue_setting_version_code = 1;  // unverified
+  .webcast.data.LinkmicShareRevenueSetting linkmic_share_revenue_setting = 2;  // unverified
+  .webcast.data.LinkmicUserSettingMultiGuestShareRevenueRatio linkmic_share_revenue_setting_ratio = 3;  // unverified
+  bool enable_setting_ratio = 4;  // unverified
+}
+
+enum LinkmicStatus {
+  LINKMIC_STATUS_DISABLE = 0;
+  LINKMIC_STATUS_ENABLE = 1;
+  LINKMIC_STATUS_JUST_FOLLOWING = 2;
+  LINKMIC_STATUS_MULTI_LINKING = 3;
+  LINKMIC_STATUS_MULTI_LINKING_ONLY_FOLLOWING = 4;
+}
+
+enum LinkmicUserSettingDisableGuestOpenCamera {
+  LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_UN_SET = 0;
+  LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_STATUS_OPEN = 1;
+  LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_LINKMIC_USER_SETTING_DISABLE_GUEST_OPEN_CAMERA_STATUS_CLOSE = 2;
+}
+
+enum LinkmicUserSettingDisableVideoLinkmic {
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_UN_SET = 0;
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_OPEN_AND_SHOW = 1;
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_CLOSE_AND_SHOW = 2;
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_OPEN_AND_HIDE = 3;
+  LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_LINKMIC_USER_SETTING_DISABLE_VIDEO_LINKMIC_CLOSE_AND_HIDE = 4;
+}
+
+message LinkmicUserSettingInfo {
+  int64 user_id = 1;  // unverified
+  .webcast.data.LinkmicUserSettingLayout layout = 2;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction fix_mic_num = 3;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_user = 4;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_follower_only = 5;  // unverified
+  .webcast.data.LinkmicApplierSortSetting applier_sort_setting = 7;  // unverified
+  int64 applier_sort_gift_score_threshold = 8;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_friends = 9;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_followers = 10;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_others = 11;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction enable_show_multi_guest_layout = 12;  // unverified
+  .webcast.data.LinkmicUserSettingDisableVideoLinkmic disable_video_linkmic = 13;  // unverified
+  .webcast.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;  // unverified
+  int64 multi_guest_share_revenue_info_version = 15;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction show_available_spot = 16;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction save_as_default_layout = 17;  // unverified
+  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation = 18;  // unverified
+  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once = 19;  // unverified
+  .webcast.data.LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera = 20;  // unverified
+}
+
+enum LinkmicUserSettingLayout {
+  LINKMIC_USER_SETTING_LAYOUT_LINKMIC_USER_SETTING_LAYOUT_GRID = 0;
+  LINKMIC_USER_SETTING_LAYOUT_LINKMIC_USER_SETTING_LAYOUT_FLOATING = 1;
+}
+
+enum LinkmicUserSettingMultiGuestAllowCohostInvitation {
+  LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_NOT_SET = 0;
+  LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_OPEN = 1;
+  LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_LINKMIC_USER_SETTING_MULTI_GUEST_ALLOW_COHOST_INVITATION_CLOSE = 2;
+}
+
+enum LinkmicUserSettingMultiGuestApplyAutoApprove {
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_NOT_SET = 0;
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_ALL_AUDIENCE = 1;
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_ONLY_FOLLOWER = 2;
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_ONLY_FRIEND = 3;
+  LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_LINKMIC_USER_SETTING_MULTI_GUEST_APPLY_AUTO_APPROVE_ONLY_GIFTER = 4;
+}
+
+enum LinkmicUserSettingMultiGuestShareRevenueRatio {
+  LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_NOT_SET = 0;
+  LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_ZERO = 1;
+  LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_30 = 2;
+  LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_LINKMIC_USER_SETTING_MULTI_GUEST_SHARE_REVENUE_RATIO_70 = 3;
+}
+
+enum LinkmicUserSettingShowAction {
+  LINKMIC_USER_SETTING_SHOW_ACTION_LINKMIC_USER_SETTING_SHOW_ACTION_CHECKED = 0;
+  LINKMIC_USER_SETTING_SHOW_ACTION_LINKMIC_USER_SETTING_SHOW_ACTION_NOT_CHECKED = 1;
+  LINKMIC_USER_SETTING_SHOW_ACTION_LINKMIC_USER_SETTING_SHOW_ACTION_HIDE = 2;
+  LINKMIC_USER_SETTING_SHOW_ACTION_LINKMIC_USER_SETTING_SHOW_ACTION_OPEN = 3;
+  LINKMIC_USER_SETTING_SHOW_ACTION_LINKMIC_USER_SETTING_SHOW_ACTION_CLOSE = 4;
+}
+
+enum LinkmicUserStatus {
+  LINKMIC_USER_STATUS_USERSTATUS_NONE = 0;
+  LINKMIC_USER_STATUS_USERSTATUS_LINKED = 1;
+  LINKMIC_USER_STATUS_USERSTATUS_APPLYING = 2;
+  LINKMIC_USER_STATUS_USERSTATUS_INVITING = 3;
+}
+
+message ListUser {
+  .webcast.data.User user = 1;  // unverified
+  int64 linkmic_id = 2;  // unverified
+  string linkmic_id_str = 3;  // unverified
+  .webcast.data.LinkListStatus link_status = 4;  // unverified
+  .webcast.data.LinkType link_type = 5;  // unverified
+  int32 user_position = 6;  // unverified
+  .webcast.data.LinkSilenceStatus silence_status = 7;  // unverified
+  int64 modify_time = 8;  // unverified
+  int64 linker_id = 9;  // unverified
+  .webcast.data.LinkRoleType role_type = 10;  // unverified
+}
+
+message LiveEventInfo {
+  enum EventPayMethod {
+    EVENT_PAY_METHOD_EventPayMethodInvalid = 0;
+    EVENT_PAY_METHOD_EventPayMethodCoins = 1;
+    EVENT_PAY_METHOD_EventPayMethodCash = 2;
+  }
+  message WalletPackage {
+    string iap_id = 1;  // unverified
+    string usd_price_show = 2;  // unverified
+  }
+  int64 event_id = 1;  // unverified
+  int64 start_time = 2;  // unverified
+  int64 duration = 3;  // unverified
+  string title = 4;  // unverified
+  string description = 5;  // unverified
+  bool has_subscribed = 6;  // unverified
+  bool is_paid_event = 7;  // unverified
+  int64 ticket_amount = 8;  // unverified
+  .webcast.data.LiveEventInfo.EventPayMethod pay_method = 9;  // unverified
+  map<string, .webcast.data.LiveEventInfo.WalletPackage> wallet_pkg_dict = 10;  // unverified
+  repeated .webcast.data.EventUserInfo event_user_info = 11;  // unverified
+  int64 subscribed_count = 12;  // unverified
+  .webcast.data.PaidEventPreview paid_event_preview = 13;  // unverified
+  .webcast.data.LiveEventInfo.WalletPackage wallet_package = 14;  // unverified
+  int64 register_type = 15;  // unverified
+  string periodic_settings = 16;  // unverified
+  string periodic_shows = 17;  // unverified
+}
+
+message LiveMessageID {
+  string primary_id = 1;
+  string message_scene = 2;
+}
+
+message LiveMessageSEI {
+  .webcast.data.LiveMessageID unique_id = 1;
+  int64 timestamp = 2;
+}
+
+message LokiContent {
+  string gift_type = 1;  // unverified
+  int64 gift_duration = 2;  // unverified
+  bool need_screen_shot = 3;  // unverified
+  bool should_multi_frame = 4;  // unverified
+  string view_overlay = 5;  // unverified
+  .webcast.data.BefViewRenderSize bef_view_render_size = 6;  // unverified
+  int32 bef_view_render_fps = 7;  // unverified
+  int32 bef_view_fit_mode = 8;  // unverified
+  string model_names = 9;  // unverified
+  repeated string requirements = 10;  // unverified
+}
+
+message LynxGiftExtra {
+  int64 id = 1;  // unverified
+  int64 code = 2;  // unverified
+  int64 type = 3;  // unverified
+  repeated string params = 4;  // unverified
+  string extra = 5;  // unverified
+}
+
+enum MGMatchType {
+  MGMATCH_TYPE_MG_MATCH_TYPE_DEFAULT = 0;
+  MGMATCH_TYPE_MG_MATCH_TYPE_RANDOM_CHAT = 1;
+  MGMATCH_TYPE_MG_MATCH_TYPE_DANCE_PARTY = 2;
+  MGMATCH_TYPE_MG_MATCH_TYPE_NEARBY = 3;
+}
+
+enum MGSourceRole {
+  MGSOURCE_ROLE_MG_SOURCE_ROLE_ANCHOR = 0;
+  MGSOURCE_ROLE_MG_SOURCE_ROLE_ADMIN = 1;
+  MGSOURCE_ROLE_MG_SOURCE_ROLE_GUEST = 2;
+}
+
+enum MatchGameplayOption {
+  MATCH_GAMEPLAY_OPTION_MATCH_OPTION_UNKNOWN = 0;
+  MATCH_GAMEPLAY_OPTION_MATCH_OPTION_SPECIFIC_GIFT = 1;
+  MATCH_GAMEPLAY_OPTION_MATCH_OPTION_ICE_SHOWDOWN = 2;
+  MATCH_GAMEPLAY_OPTION_MATCH_OPTION_GOOFY_EFFECT = 5;
+}
+
+message MatchInfo {
+  int64 critical = 1;  // unverified
+  bool effect_card_in_use = 2;  // unverified
+  .webcast.data.MatchInfo_MultiplierType multiplier_type = 3;  // unverified
+  int64 multiplier_value = 4;  // unverified
+}
+
+enum MatchInfo_MultiplierType {
+  MATCH_INFO_MULTIPLIER_TYPE_UNSPECIFIED = 0;
+  MATCH_INFO_MULTIPLIER_TYPE_CRITICAL_STRIKE = 1;
+  MATCH_INFO_MULTIPLIER_TYPE_TOP2 = 2;
+  MATCH_INFO_MULTIPLIER_TYPE_TOP3 = 3;
+  MATCH_INFO_MULTIPLIER_TYPE_VAULT_GLOVE = 4;
+  MATCH_INFO_MULTIPLIER_TYPE_MUSIC = 5;
+}
+
+message MatchInvitePanelConfig {
+  .webcast.data.Text header_text = 1;  // unverified
+  .webcast.data.Text header_text_dark_mode = 2;  // unverified
+  .webcast.data.Text desc_text = 3;  // unverified
+  .webcast.data.Text desc_text_dark_mode = 4;  // unverified
+  .webcast.data.Image desc_icon = 5;  // unverified
+  .webcast.data.Image desc_icon_dark_mode = 6;  // unverified
+}
+
+message MatchOpeningAnimationConfig {
+  string start_animation_rule = 1;  // unverified
+  repeated string start_animation_rules = 2;  // unverified
+}
+
+enum MatchPreferenceTag {
+  MATCH_PREFERENCE_TAG_MATCH_PREFERENCE_TAG_UNSPECIFIED = 0;
+  MATCH_PREFERENCE_TAG_MATCH_PREFERENCE_TAG_MUSIC = 1;
+}
+
+message MatchProgressBarEffectInfo {
+  .webcast.data.MatchProgressBarEffectLevel effect_level = 1;
+  int64 leading_anchor_id = 2;
+  int64 enigma_leading_anchor_id = 3;
+  .webcast.data.MatchProgressBarEffectLevel enigma_effect_level = 4;
+}
+
+enum MatchProgressBarEffectLevel {
+  MATCH_PROGRESS_BAR_EFFECT_LEVEL_MATCH_PROGRESS_BAR_EFFECT_LEVEL_UNKNOWN = 0;
+  MATCH_PROGRESS_BAR_EFFECT_LEVEL_MATCH_PROGRESS_BAR_EFFECT_LEVEL_L1 = 1;
+  MATCH_PROGRESS_BAR_EFFECT_LEVEL_MATCH_PROGRESS_BAR_EFFECT_LEVEL_L2 = 2;
+  MATCH_PROGRESS_BAR_EFFECT_LEVEL_MATCH_PROGRESS_BAR_EFFECT_LEVEL_L3 = 3;
+  MATCH_PROGRESS_BAR_EFFECT_LEVEL_MATCH_PROGRESS_BAR_EFFECT_LEVEL_L4 = 4;
+}
+
+message MatchProgressBarGiftEffect {
+  int64 score_delta = 1;  // unverified
+  .webcast.data.ProgressBarGiftDisplayScope display_scope = 2;  // unverified
+  int64 target_user_id = 3;  // unverified
+  .webcast.data.ProgressBarGiftEffectLevel effect_level = 4;  // unverified
+  .webcast.data.Image sender_avatar_thumb = 5;  // unverified
+}
+
+message MatchPunishEffectInfo {
+  message EffectStruct {
+    int64 effect_resource_id = 1;  // unverified
+  }
+  map<int64, int64> user_to_effect_map = 1;  // unverified
+  map<int64, .webcast.data.MatchPunishEffectInfo.EffectStruct> effect_to_effect_struct_map = 2;  // unverified
+}
+
+message MatchPunishExtraInfo {
+  .webcast.data.MatchPunishEffectInfo match_punish_effect_info = 1;  // unverified
+  .webcast.data.CohostContentGuideInfo cohost_content_guide_info = 2;  // unverified
+  .webcast.data.RecommendedPlaybookInfo recommended_playbook_info = 3;  // unverified
+}
+
+enum MatchTheme {
+  MATCH_THEME_MATCH_THEME_UNKNOWN = 0;
+  MATCH_THEME_MATCH_THEME_NORMAL = 1;
+  MATCH_THEME_MATCH_THEME_LEAGUE_MATCH = 2;
+  MATCH_THEME_MATCH_THEME_CCPK_MATCH_MANIA = 3;
+  MATCH_THEME_MATCH_THEME_EOY_26 = 4;
+}
+
+message MatchThemeDisplayResource {
+  .webcast.data.MatchTheme match_theme = 1;  // unverified
+  .webcast.data.MatchOpeningAnimationConfig match_opening_animation_config = 2;  // unverified
+  .webcast.data.MatchTitleBarConfig match_title_bar_config = 3;  // unverified
+  .webcast.data.MatchInvitePanelConfig match_invite_panel_config = 4;  // unverified
+}
+
+message MatchTitleBarConfig {
+  repeated .webcast.data.MatchTitleBarDisplayRule display_rules = 1;  // unverified
+}
+
+message MatchTitleBarDisplayRule {
+  .webcast.data.MatchTitleBarTrigger trigger = 1;  // unverified
+  .webcast.data.TitleBarDisplayResource display_resource = 2;  // unverified
+}
+
+message MatchTitleBarTrigger {
+  .webcast.data.MatchTitleBarTriggerType type = 1;  // unverified
+}
+
+enum MatchTitleBarTriggerType {
+  MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_INVALID = 0;
+  MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_OPEN = 1;
+  MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_RULE = 2;
+  MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_PUNISH_START = 3;
+  MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_PUNISH_ONGOING = 4;
+}
+
+message MsgFilter {
+  bool is_gifter = 1;  // unverified
+  bool is_subscribed_to_anchor = 2;  // unverified
+}
+
+enum MultiGuestOutsideRoomInviteSource {
+  MULTI_GUEST_OUTSIDE_ROOM_INVITE_SOURCE_OUTSIDE_ROOM_INVITE_SOURCE_UNKNOWN = 0;
+  MULTI_GUEST_OUTSIDE_ROOM_INVITE_SOURCE_OUTSIDE_ROOM_INVITE_SOURCE_PANEL = 1;
+  MULTI_GUEST_OUTSIDE_ROOM_INVITE_SOURCE_OUTSIDE_ROOM_INVITE_SOURCE_CAPSULE = 2;
+  MULTI_GUEST_OUTSIDE_ROOM_INVITE_SOURCE_OUTSIDE_ROOM_INVITE_SOURCE_EMPTY_POSITION = 3;
+}
+
+enum MultiplierType {
+  MULTIPLIER_TYPE_MULTIPLIER_UNKNOWN = 0;
+  MULTIPLIER_TYPE_MULTIPLIER_CRITICAL_STRIKE = 1;
+  MULTIPLIER_TYPE_MULTIPLIER_TOP2 = 2;
+  MULTIPLIER_TYPE_MULTIPLIER_TOP3 = 3;
+  MULTIPLIER_TYPE_MULTIPLIER_VAULT_GLOVE = 4;
+  MULTIPLIER_TYPE_MULTIPLIER_MUSIC = 5;
+}
+
+enum MusicCardDetectionResult {
+  MUSIC_CARD_DETECTION_RESULT_MUSIC_CARD_DETECTION_RESULT_DETECTING = 0;
+  MUSIC_CARD_DETECTION_RESULT_MUSIC_CARD_DETECTION_RESULT_REWARDED = 1;
+  MUSIC_CARD_DETECTION_RESULT_MUSIC_CARD_DETECTION_RESULT_NOT_REWARDED = 2;
+}
+
+message MusicCardInfo {
+  .webcast.data.CommonCardInfo common = 1;  // unverified
+  int64 award_start_time_sec = 2;  // unverified
+  int64 multiple = 3;  // unverified
+  int64 critical_strike_rate_low = 4;  // unverified
+  int64 critical_strike_rate_high = 5;  // unverified
+  .webcast.data.MusicCardDetectionResult detection_result = 6;  // unverified
+}
+
+enum MuteStatus {
+  MUTE_STATUS_MUTE = 0;
+  MUTE_STATUS_UNMUTE = 1;
+}
+
+message NumberConfig {
+  int64 number = 1;  // unverified
+  .webcast.data.FontStyle font_style = 2;  // unverified
+  .webcast.data.CombineBadgeBackground background = 3;  // unverified
+}
+
+message OptPairInfo {
+  message TeamInfo {
+    int64 team_id = 1;  // unverified
+    repeated int64 user_id = 2;  // unverified
+  }
+  int64 mapping_id = 1;  // unverified
+  int64 expected_time_sec = 2;  // unverified
+  .webcast.data.OptPairStatus opt_pair_status = 3;  // unverified
+  int64 opt_pair_type = 4;  // unverified
+  repeated .webcast.data.OptPairInfo.TeamInfo team_info = 5;  // unverified
+  int32 source = 6;  // unverified
+  int64 playbook_id = 7;  // unverified
+  int64 task_duration_sec = 8;  // unverified
+}
+
+enum OptPairStatus {
+  OPT_PAIR_STATUS_OPT_PAIR_STATUS_UNKNOWN = 0;
+  OPT_PAIR_STATUS_OPT_PAIR_STATUS_OFFLINE = 1;
+  OPT_PAIR_STATUS_OPT_PAIR_STATUS_FINISHED = 2;
+}
+
+message PaddingInfo {
+  bool use_specific = 1;
+  int32 middle_padding = 2;
+  int32 badge_width = 3;
+  int32 left_padding = 4;
+  int32 right_padding = 5;
+  int32 icon_top_padding = 6;  // unverified
+  int32 icon_bottom_padding = 7;  // unverified
+  .webcast.data.HorizontalPaddingRule horizontal_padding_rule = 8;
+  .webcast.data.VerticalPaddingRule vertical_padding_rule = 9;  // unverified
+}
+
+message PaidEventPreview {
+  int64 allow_preview = 1;  // unverified
+  int64 allow_preview_time = 2;  // unverified
+}
+
+message PatternRef {
+  string key = 1;
+  string default_pattern = 2;
+  map<string, string> key_groups = 3;  // unverified
+}
+
+enum PerceptionDialogIconType {
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeNone = 0;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeWarning = 1;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeLinkMic = 2;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeGuestLinkMic = 3;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeLive = 4;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeTreasureBox = 5;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeMute = 6;
+  PERCEPTION_DIALOG_ICON_TYPE_IconGamepadAccessRevoked = 7;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeBanReportLiveSingleRoom = 8;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeBanReportLiveAllRoom = 9;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeBanReportLiveGreenScreen = 10;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeGift = 11;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeAppealSuccess = 12;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeMatch = 13;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeLiveGoal = 14;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeSubscription = 15;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeStarComment = 16;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeRanking = 17;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeCommon = 18;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeMonetization = 19;
+  PERCEPTION_DIALOG_ICON_TYPE_IconTypeServicePlusAccess = 20;
+}
+
+message PerceptionDialogInfo {
+  .webcast.data.PerceptionDialogIconType icon_type = 1;  // unverified
+  .webcast.data.Text title = 2;  // unverified
+  .webcast.data.Text sub_title = 3;  // unverified
+  .webcast.data.Text advice_action_text = 4;  // unverified
+  .webcast.data.Text default_action_text = 5;  // unverified
+  string violation_detail_url = 6;  // unverified
+  int32 scene = 7;  // unverified
+  int64 target_user_id = 8;  // unverified
+  int64 target_room_id = 9;  // unverified
+  int64 count_down_time = 10;  // unverified
+  bool show_feedback = 11;  // unverified
+  repeated .webcast.data.PerceptionFeedbackOption feedback_options = 12;  // unverified
+  int64 policy_tip = 13;  // unverified
+  int32 appeal_popup = 14;  // unverified
+  .webcast.data.Text close_action_text = 15;  // unverified
+}
+
+message PerceptionFeedbackOption {
+  int64 id = 1;  // unverified
+  string content_key = 2;  // unverified
+}
+
+enum Position {
+  POSITION_PositionUnknown = 0;
+  POSITION_PositionLeft = 1;
+  POSITION_PositionRight = 2;
+}
+
+message PotionCardInfo {
+  string card_name_key = 1;  // unverified
+  .webcast.data.Image card_image = 2;  // unverified
+  int64 send_time_sec = 3;  // unverified
+  .webcast.data.BattleUserInfo send_user = 4;  // unverified
+  int64 effect_last_duration = 5;  // unverified
+  string rule_url = 6;  // unverified
+  int64 effect_time_sec = 7;  // unverified
+  int64 to_anchor_id = 8;  // unverified
+}
+
+message PreferenceMatchOutcome {
+  .webcast.data.PreferenceType preference_type = 1;  // unverified
+  int32 outcome_code = 2;  // unverified
+}
+
+enum PreferenceType {
+  PREFERENCE_TYPE_PREFERENCE_TYPE_UNSPECIFIED = 0;
+  PREFERENCE_TYPE_PREFERENCE_TYPE_MUSIC = 1;
+  PREFERENCE_TYPE_PREFERENCE_TYPE_REGION = 2;
+}
+
+message PrivilegeLogExtra {
+  string data_version = 1;
+  string privilege_id = 2;
+  string privilege_version = 3;
+  string privilege_order_id = 4;
+  // The badge's level, as text.
+  string level = 5;
+  int64 start_time = 6;
+  int64 end_time = 7;
+}
+
+message ProfileCardPanel {
+  bool use_new_profile_card_style = 1;  // unverified
+  .webcast.data.BadgeTextPosition badge_text_position = 2;  // unverified
+  .webcast.data.ProjectionConfig projection_config = 3;
+  .webcast.data.ProfileContent profile_content = 4;
+  .webcast.data.SeparatorConfig separator_config = 5;  // unverified
+}
+
+message ProfileContent {
+  bool use_content = 1;  // unverified
+  repeated .webcast.data.IconConfig icon_list = 2;  // unverified
+  .webcast.data.NumberConfig number_config = 3;  // unverified
+  .webcast.data.LabelConfig label_config = 4;  // unverified
+}
+
+enum ProgressBarGiftDisplayScope {
+  PROGRESS_BAR_GIFT_DISPLAY_SCOPE_DISPLAY_SCOPE_UNKNOWN = 0;
+  PROGRESS_BAR_GIFT_DISPLAY_SCOPE_ALL_MATCH_ROOMS = 1;
+  PROGRESS_BAR_GIFT_DISPLAY_SCOPE_SPECIFIED_USER = 2;
+}
+
+enum ProgressBarGiftEffectLevel {
+  PROGRESS_BAR_GIFT_EFFECT_LEVEL_PROGRESS_BAR_GIFT_EFFECT_LEVEL_UNKNOWN = 0;
+  PROGRESS_BAR_GIFT_EFFECT_LEVEL_PROGRESS_BAR_GIFT_EFFECT_LEVEL_SCORE_ONLY = 1;
+  PROGRESS_BAR_GIFT_EFFECT_LEVEL_PROGRESS_BAR_GIFT_EFFECT_LEVEL_AVATAR = 2;
+  PROGRESS_BAR_GIFT_EFFECT_LEVEL_PROGRESS_BAR_GIFT_EFFECT_LEVEL_LARGE_AVATAR = 3;
+}
+
+message ProjectionConfig {
+  bool use_projection = 1;  // unverified
+  .webcast.data.Image icon = 2;
+}
+
+message Prompt {
+  string prompt_key = 1;
+  repeated .webcast.data.PromptElem elems = 2;
+}
+
+message PromptElem {
+  string prompt_field = 1;
+  string value = 2;
+}
+
+message PunishEventInfo {
+  string punish_type = 1;  // unverified
+  string punish_reason = 2;  // unverified
+  string punish_id = 3;  // unverified
+  int64 violation_uid = 4;  // unverified
+  .webcast.data.PunishTypeId punish_type_id = 5;  // unverified
+  int64 duration = 6;  // unverified
+  string punish_perception_code = 7;  // unverified
+  int64 end_time = 8;  // unverified
+  string violation_uid_str = 9;  // unverified
+  string show_reason = 10;  // unverified
+  int64 end_time_v2 = 11;  // unverified
+}
+
+enum PunishTypeId {
+  PUNISH_TYPE_ID_PunishTypeIdUnknown = 0;
+  PUNISH_TYPE_ID_PunishTypeIDInterruptRoom = 1;
+  PUNISH_TYPE_ID_PunishTypeIDNR = 3;
+  PUNISH_TYPE_ID_PunishTypeIDBanWebcast = 4;
+  PUNISH_TYPE_ID_PunishTypeIdBanLinkMic = 9;
+  PUNISH_TYPE_ID_PunishTypeIdBanGamePartnership = 25;
+  PUNISH_TYPE_ID_PunishTypeIdRemoveGamePartnership = 26;
+  PUNISH_TYPE_ID_PunishTypeIDBanCoHostLinkmic = 55;
+  PUNISH_TYPE_ID_PunishTypeIDAuthorityLimitMatch = 57;
+  PUNISH_TYPE_ID_PunishTypeIDBanVoiceChat = 59;
+  PUNISH_TYPE_ID_PunishTypeIDBanLiveGoal = 64;
+  PUNISH_TYPE_ID_PunishTypeIDViewerLimit = 70;
+  PUNISH_TYPE_ID_PunishTypeIDLiveConsoleBan = 76;
+}
+
+enum QuestionAnswerFrom {
+  QUESTION_ANSWER_FROM_List = 0;
+  QUESTION_ANSWER_FROM_Invite = 1;
+  QUESTION_ANSWER_FROM_Suggest = 2;
+  QUESTION_ANSWER_FROM_Quick = 3;
+  QUESTION_ANSWER_FROM_Pin = 4;
+}
+
+enum QuestionCreateFrom {
+  QUESTION_CREATE_FROM_AudienceManualInput = 0;
+  QUESTION_CREATE_FROM_AudienceUseRecommend = 1;
+  QUESTION_CREATE_FROM_AnchorUseRecommend = 2;
+}
+
+message RandomMatchContent {
+  message UserGroup {
+    message UserInfo {
+      int64 user_id = 1;  // unverified
+      int64 room_id = 2;  // unverified
+      .webcast.data.CohostInvitationRoleType invitation_role_type = 3;  // unverified
+      .webcast.data.Image avatar_thumb = 4;  // unverified
+      string nickname = 5;  // unverified
+      repeated .webcast.data.PreferenceMatchOutcome preference_outcomes = 6;  // unverified
+    }
+    repeated .webcast.data.RandomMatchContent.UserGroup.UserInfo user_info = 1;  // unverified
+  }
+  string match_id = 1;  // unverified
+  int64 source_type = 2;  // unverified
+  int64 paired_time = 3;  // unverified
+  repeated .webcast.data.RandomMatchContent.UserGroup paired_group_list = 4;  // unverified
+  .webcast.data.MatchPreferenceTag matched_preference_tag = 20;  // unverified
+}
+
+message ReceiverRestriction {
+  int64 user_id = 1;  // unverified
+  repeated int64 hidden_gids = 2;  // unverified
+}
+
+message RecommendedPlaybookInfo {
+  message PlaybookBizExtra {
+    map<string, string> custom_atomic_capabilities = 1;  // unverified
+  }
+  repeated int64 playbook_ids = 1;  // unverified
+  map<int64, .webcast.data.RecommendedPlaybookInfo.PlaybookBizExtra> playbook_biz_extras = 2;  // unverified
+}
+
+enum ReserveReplyStatus {
+  RESERVE_REPLY_STATUS_ReserveReplyStatusUnknown = 0;
+  RESERVE_REPLY_STATUS_ReserveReplyStatusWaitForMe = 1;
+}
+
+message RivalExtraInfo {
+  enum AnchorLayer {
+    ANCHOR_LAYER_AnchorLayerUnknown = 0;
+    ANCHOR_LAYER_AnchorLayerTop = 1;
+    ANCHOR_LAYER_AnchorLayerSMALL = 2;
+  }
+  message BattleInfo {
+    enum BattleInfoType {
+      BATTLE_INFO_TYPE_BATTLE_INFO_TYPE_NONE = 0;
+      BATTLE_INFO_TYPE_BATTLE_INFO_TYPE_AVERAGE_SCORE = 1;
+      BATTLE_INFO_TYPE_BATTLE_INFO_TYPE_MAX_SCORE = 2;
+      BATTLE_INFO_TYPE_BATTLE_INFO_TYPE_LAST_SCORE = 3;
+      BATTLE_INFO_TYPE_BATTLE_INFO_TYPE_WIN_STREAK = 4;
+    }
+    .webcast.data.RivalExtraInfo.BattleInfo.BattleInfoType info_type = 1;  // unverified
+    int64 value = 2;  // unverified
+  }
+  enum InviteBlockReason {
+    INVITE_BLOCK_REASON_None = 0;
+    INVITE_BLOCK_REASON_IsLinking = 1;
+    INVITE_BLOCK_REASON_InvitationDenied = 2;
+    INVITE_BLOCK_REASON_PermissionDenied = 3;
+    INVITE_BLOCK_REASON_LowClientVersion = 4;
+    INVITE_BLOCK_REASON_RoomPaused = 5;
+    INVITE_BLOCK_REASON_LinkmicFull = 6;
+    INVITE_BLOCK_REASON_MatureThemeNotMatch = 7;
+    INVITE_BLOCK_REASON_ReserveFull = 8;
+    INVITE_BLOCK_REASON_RegionalBlock = 9;
+    INVITE_BLOCK_REASON_BizConflict = 10;
+  }
+  message LinkerInfo {
+    message UserInfo {
+      int64 user_id = 1;  // unverified
+      string nick_name = 2;  // unverified
+      .webcast.data.Image avatar_thumb = 3;  // unverified
+    }
+    repeated .webcast.data.RivalExtraInfo.LinkerInfo.UserInfo linked_users = 1;  // unverified
+    bool in_quick_pairing = 2;  // unverified
+    repeated .webcast.data.RivalExtraInfo.LinkerInfo.UserInfo linked_guest_users = 3;  // unverified
+  }
+  message OffliveInviteInfo {
+    int64 inviter_timestamp = 1;  // unverified
+  }
+  message ReserveInfo {
+    int64 reservation_id = 1;  // unverified
+    .webcast.data.ReserveReplyStatus reply_status = 2;  // unverified
+    string bubble_tip = 3;  // unverified
+    int64 response_time = 4;  // unverified
+    bool is_reservation_sender = 5;  // unverified
+    int64 created_timestamp = 6;  // unverified
+    bool viewed = 7;  // unverified
+  }
+  enum TextType {
+    TEXT_TYPE_TextTypeUnknown = 0;
+    TEXT_TYPE_CurRoomFanTicket = 1;
+    TEXT_TYPE_TotalDiamondCount = 2;
+    TEXT_TYPE_Distance = 3;
+    TEXT_TYPE_DistanceCity = 4;
+  }
+  string text = 1;  // unverified
+  .webcast.data.RivalExtraInfo.TextType text_type = 2;  // unverified
+  string label = 3;  // unverified
+  .webcast.data.RivalExtraInfo.AnchorLayer anchor_layer = 4;  // unverified
+  .webcast.data.RivalExtraInfo.LinkerInfo linker_info = 5;  // unverified
+  .webcast.data.AnchorLinkmicUserSettings linkmic_user_settings = 6;  // unverified
+  .webcast.data.BattleUserSettings battle_user_settings = 7;  // unverified
+  .webcast.data.RivalExtraInfo.InviteBlockReason invite_block_reason = 8;  // unverified
+  .webcast.data.LinkmicPlayType show_play_type = 9;  // unverified
+  .webcast.data.TopHostInfo top_host_info = 10;  // unverified
+  .webcast.data.Tag tag = 11;  // unverified
+  .webcast.data.RivalExtraInfo.ReserveInfo reserve_info = 12;  // unverified
+  .webcast.data.DetailBlockReason detail_block_reason = 13;  // unverified
+  .webcast.data.OptPairInfo opt_pair_info = 14;  // unverified
+  .webcast.data.TagV2 tag_v2 = 15;  // unverified
+  int64 eoy_level = 16;  // unverified
+  .webcast.data.RivalExtraInfo.BattleInfo battle_info = 17;  // unverified
+  .webcast.data.CohostLayoutMode cohost_layout_mode = 18;  // unverified
+  .webcast.data.RivalsGameTag game_tag = 19;  // unverified
+  .webcast.data.GiftGalleryBadgeInfo gift_gallery_badge_info = 20;  // unverified
+  .webcast.data.RivalExtraInfo.OffliveInviteInfo offlive_invite_info = 21;  // unverified
+  .webcast.data.UserSuggestionInfo user_suggestion_info = 22;  // unverified
+  .webcast.data.UserSuggestionInfo friend_suggestion_info = 23;  // unverified
+  .webcast.data.ActivityBadgeInfo activity_badge_info = 24;  // unverified
+  .webcast.data.ForceInsertType force_insert_type = 25;  // unverified
+  bool is_missed_invite = 26;  // unverified
+}
+
+message RivalsGameTag {
+  int64 tag_id = 1;  // unverified
+  string tag_display_text = 2;  // unverified
+  int64 gap_time_tag = 3;  // unverified
+}
+
+message SceneRestriction {
+  repeated int64 normal_hidden_gids = 1;  // unverified
+  repeated int64 match_hidden_gids = 2;
+  repeated int64 cohost_hidden_gids = 3;
+  repeated int64 multiguest_hidden_gids = 4;
+}
+
+message SecondaryEffectInfo {
+  repeated int64 effect_ids = 1;  // unverified
+  repeated string builtin_strings = 2;  // unverified
+  int64 minute_game_gameplay_id = 3;  // unverified
+}
+
+message SeparatorConfig {
+  string color = 1;  // unverified
+}
+
+message ShowResult {
+  bool banned = 1;  // unverified
+}
+
+message SmokeCardInfo {
+  string card_name_key = 1;
+  .webcast.data.Image card_image = 2;
+  int64 send_time_sec = 3;
+  .webcast.data.BattleUserInfo send_user = 4;
+  int64 effect_last_duration = 5;
+  string rule_url = 6;
+  int64 effect_time_sec = 7;
+  int64 to_anchor_id = 12;
+  string to_anchor_id_str = 13;
+}
+
+message SpecialEffectCardInfo {
+  string card_name_key = 1;
+  .webcast.data.Image card_image = 2;
+  int64 send_time_sec = 3;
+  .webcast.data.BattleUserInfo send_user = 4;
+  int64 effect_last_duration = 5;
+  string rule_url = 6;
+  int64 effect_time_sec = 7;
+  int64 to_anchor_id = 8;
+  string to_anchor_id_str = 9;
+}
+
+enum StickerAssetVariant {
+  STICKER_ASSET_VARIANT_STICKER_ASSET_VARIANT_UNKNOWN = 0;
+  STICKER_ASSET_VARIANT_STICKER_ASSET_VARIANT_NORMAL = 1;
+  STICKER_ASSET_VARIANT_STICKER_ASSET_VARIANT_DOWNGRADE = 2;
+  STICKER_ASSET_VARIANT_STICKER_ASSET_VARIANT_FALLBACK = 3;
+}
+
+enum StickerAssetVariantReason {
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_UNKNOWN = 0;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_APP_VERSION = 1;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_DEVICE_IN_BLACKLIST = 2;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_DEVICE_NOT_IN_WHITELIST = 3;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_SDK_VERSION = 4;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_ES_VERSWION = 5;
+  STICKER_ASSET_VARIANT_REASON_STICKER_ASSET_VARIANT_REASON_DEVICE_SCORE = 6;
+}
+
+message StretchableBackgroundImage {
+  .webcast.data.Image image = 1;
+  repeated int64 flex_settings = 2;
+}
+
+message StringBadge {
+  .webcast.data.BadgeDisplayType display_type = 1;  // unverified
+  string str = 2;  // unverified
+}
+
+message SubGoal {
+  .webcast.data.SubGoalType type = 1;
+  int64 id = 2;
+  int64 progress = 3;
+  int64 target = 4;
+  string id_str = 6;
+  .webcast.data.SubGoalPinInfo pin_info = 7;  // unverified
+  .webcast.data.GetSource source = 8;  // unverified
+  string recommended_text = 9;  // unverified
+  string recommended_header = 10;  // unverified
+  oneof extra {
+    .webcast.data.GiftSubGoal gift = 5;
+  }
+}
+
+message SubGoalContribution {
+  string id = 1;  // unverified
+  int64 contribution_count = 2;  // unverified
+}
+
+message SubGoalPinInfo {
+  int64 pin_start_time = 1;  // unverified
+  int64 pin_end_time = 2;  // unverified
+  int64 pin_ready_time = 3;  // unverified
+}
+
+enum SubGoalType {
+  SUB_GOAL_TYPE_SubGoalTypeUnknown = 0;
+  SUB_GOAL_TYPE_SubGoalTypeGift = 1;
+  SUB_GOAL_TYPE_SubGoalTypeSubscription = 2;
+  SUB_GOAL_TYPE_SubGoalTypeVote = 3;
+  SUB_GOAL_TYPE_SubGoalTypeGallery = 4;
+  SUB_GOAL_TYPE_SubGoalTypeFlash = 5;
+}
+
+enum SubSplitPeriod {
+  SUB_SPLIT_PERIOD_SubSplitPeriod_Unknown = 0;
+  SUB_SPLIT_PERIOD_SubSplitPeriod_Announcement = 1;
+  SUB_SPLIT_PERIOD_SubSplitPeriod_Transition = 2;
+  SUB_SPLIT_PERIOD_SubSplitPeriod_Official = 3;
+}
+
+message SubSplitStatus {
+  bool is_old_sub_creator = 1;  // unverified
+  .webcast.data.SubSplitPeriod cur_period = 2;  // unverified
+}
+
+message SubtitleSettings {
+  int32 has_right = 1;  // unverified
+  int32 temporary_ban = 2;  // unverified
+  int32 enable = 3;  // unverified
+  int64 expire_date = 4;  // unverified
+  string target_language = 5;  // unverified
+  string label_text = 6;  // unverified
+}
+
+message Tag {
+  int32 tag_type = 1;  // unverified
+  string tag_value = 2;  // unverified
+  string tag_text = 3;  // unverified
+}
+
+enum TagType {
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_UNKNOWN = 0;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_USER_GRADE = 1;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FANS_LEVEL = 2;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_WATCH_ME_DAYS_AGO = 3;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_CUSTOM = 4;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_TITLE_GIFT = 5;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FIRST_JOINED_TEAM = 6;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_PAY_ACCOMPANY_DAYS = 7;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_SPONSOR_GIFT_LAST_ROOM = 8;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_MATCH_MVP_LAST_ROOM = 9;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LARGE_AMOUNT_GIFT_LAST_ROOM = 10;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_COMMENT_LAST_ROOM = 11;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_TITLED_GIFT = 12;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_MEET_ANNIVERSARY = 13;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FANS_SLEEP = 14;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_NOT_SEND_HEART_ME = 15;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_NOT_JOIN_TEAM = 16;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FIRST_WATCH_LIVE = 17;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_COMMENT = 18;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_GIFT_TIMES = 19;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_WATCH_LIVE_DURATION = 20;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_GIFT = 21;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_RECENT_LIVE_CONTRIBUTION_TOP = 22;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_JUST_UPGRADE = 28;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FAN_TOTAL_WATCH_DURATION = 29;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FAN_TOTAL_COMMENT_NUM = 30;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FAN_TOTAL_GIFT_SENT_NUM = 31;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_HOLD_INVITATION = 32;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_GET_INVITATION_FROM_ROOM = 33;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_USER_RANK_TOP = 34;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_MOST_EXPENSIVE_GIFT_SENT_ALL_TIME = 35;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_MOST_EXPENSIVE_GIFT_SENT_LAST_ACTIVITY = 36;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_VAULT_GIFTER = 37;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_ECOMMERCE_TAG = 42;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_NOT_FINISH_TICKET_TASK = 43;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_GALLERY_PROGRESS = 44;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_SEND_GIFT_NOT_FANS = 45;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_WATCH_LIVE_NOT_FANS = 46;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_TOP3_NOT_FANS = 47;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_UPGRADE_IN_ROOM = 48;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_VIEW = 51;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_VIEW_DURATION = 52;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_ACTIVE = 53;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_ACTIVE_NO_COMMENT = 54;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_VIEW_DURATION_NO_ACTIVE = 55;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_REP_VIEWER = 56;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_VIEW_DURATION_THIS_ROOM = 57;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_HIGH_ACTIVE_THIS_ROOM = 58;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_0 = 60;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_1 = 61;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_2 = 62;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_3 = 63;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_4 = 64;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_5 = 65;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_6 = 66;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_7 = 67;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_8 = 68;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_LLM_GEN_TAG_9 = 69;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FANS_RELATIONSHIP_MILESTONE = 71;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_FANS_MILESTONE_TODAY_CARD = 72;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_SUPER_FAN_PURCHASE = 74;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_SUPER_FAN_MONTHS = 75;
+  TAG_TYPE_TAG_TYPE_FANS_HIGHLIGHT = 100;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_AI_TAG_AVAILABLE = 201;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_AI_TAG_GENERATED = 202;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_AI_TAG_PINED = 203;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_MULTI_GUEST_INVITATION_CUE = 204;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_AI_TAG_PINED_BY_HOST = 210;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_PK_MVP_TIMES = 1001;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_SPONSOR_TIMES = 1002;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_JOIN_TEAM_DAYS = 1003;
+  TAG_TYPE_TAG_TYPE_CREATOR_CRM_TAG_TYPE_WATCH_LIVE_DAYS = 1004;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_FREQUENT_BUYER = 1010;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_BUYER = 1011;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_POTENTIAL_BUYER = 1012;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_BROWSER = 1013;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_LONG_TIME_VIEWER = 1014;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_COMMENTER = 1015;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_FOLLOWER = 1016;
+  TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_VIEWER = 1017;
+}
+
+message TagV2 {
+  message SecondDegreeRelationContent {
+    message UserInfo {
+      int64 user_id = 1;  // unverified
+      string nick_name = 2;  // unverified
+      .webcast.data.Image avatar_thumb = 3;  // unverified
+    }
+    repeated .webcast.data.TagV2.SecondDegreeRelationContent.UserInfo related_users = 1;  // unverified
+    int64 total_related_user_cnt = 2;  // unverified
+  }
+  message SimilarInterestContent {
+    int64 content_id = 1;  // unverified
+    string display_text = 2;  // unverified
+  }
+  enum TagClassification {
+    TAG_CLASSIFICATION_Unknown = 0;
+    TAG_CLASSIFICATION_CohostHistory = 1;
+    TAG_CLASSIFICATION_FirstDegreeRelation = 2;
+    TAG_CLASSIFICATION_SecondDegreeRelation = 3;
+    TAG_CLASSIFICATION_Rank = 4;
+    TAG_CLASSIFICATION_SimilarInterests = 5;
+    TAG_CLASSIFICATION_VerticalTag = 6;
+  }
+  .webcast.data.TagV2.TagClassification tag_classification = 1;  // unverified
+  int32 tag_type = 2;  // unverified
+  string tag_value = 3;  // unverified
+  string starling_key = 4;  // unverified
+  .webcast.data.TagV2.SimilarInterestContent similar_interest_content = 12;  // unverified
+  oneof content {
+    .webcast.data.TagV2.SecondDegreeRelationContent second_degree_relation_content = 10;  // unverified
+    int64 cohost_history_day = 11;  // unverified
+  }
+}
+
+message TeamBattleResult {
+  enum Result {
+    RESULT_WIN = 0;
+    RESULT_LOSE = 1;
+    RESULT_DRAW = 2;
+  }
+  int64 team_id = 1;
+  repeated .webcast.data.TeamUser team_user = 2;
+  .webcast.data.TeamBattleResult.Result result = 3;
+  int64 total_score = 4;
+  int64 total_enigma_score = 5;  // unverified
+  int64 total_enigma_uv = 6;  // unverified
+}
+
+message TeamMatchCampaign {
+  repeated .webcast.data.BestTeammateRelation best_teammate_relation = 1;  // unverified
+  repeated int64 start_SFX_team_id = 2;  // unverified
+  bool has_team_match_mvp_SFX = 3;  // unverified
+}
+
+message TeamUser {
+  int64 user_id = 1;
+  int64 score = 2;
+  string user_id_str = 3;
+  int64 enigma_score = 4;  // unverified
+}
+
+message TeamUserArmies {
+  int64 team_id = 1;
+  repeated .webcast.data.TeamUser team_user = 2;
+  int64 team_total_score = 3;
+  .webcast.data.UserArmies user_armies = 4;
+  int64 host_rank = 5;  // unverified
+  int64 team_total_enigma_score = 6;  // unverified
+  int64 team_total_enigma_uv = 7;  // unverified
+  map<int64, int64> host_visible_rank_from_team_id = 8;  // unverified
+}
+
+// Display text: a template whose `{n:...}` slots `pieces` fill in.
+message Text {
+  string key = 1;
+  string default_pattern = 2;
+  .webcast.data.TextFormat default_format = 3;
+  repeated .webcast.data.TextPiece pieces = 4;
+}
+
+message TextBadge {
+  .webcast.data.BadgeDisplayType display_type = 1;
+  string key = 2;
+  string default_pattern = 3;
+  repeated string pieces = 4;  // unverified
+}
+
+message TextFormat {
+  string color = 1;
+  bool bold = 2;  // unverified
+  bool italic = 3;
+  int32 weight = 4;
+  int32 italic_angle = 5;  // unverified
+  int32 font_size = 6;
+  bool use_heigh_light_color = 7;  // unverified
+  bool use_remote_clor = 8;
+}
+
+message TextPiece {
+  // 11 = user (`user_value`).
+  int32 type = 1;
+  .webcast.data.TextFormat format = 2;
+  string string_value = 11;
+  .webcast.data.TextPieceUser user_value = 21;
+  .webcast.data.TextPieceGift gift_value = 22;
+  .webcast.data.TextPieceHeart heart_value = 23;  // unverified
+  .webcast.data.TextPiecePatternRef pattern_ref_value = 24;  // unverified
+  .webcast.data.TextPieceImage image_value = 25;
+}
+
+message TextPieceGift {
+  int64 gift_id = 1;
+  .webcast.data.PatternRef name_ref = 2;
+  .webcast.data.GiftShowType show_type = 3;
+  int64 color_id = 4;
+}
+
+message TextPieceHeart {
+  string color = 1;  // unverified
+}
+
+message TextPieceImage {
+  .webcast.data.Image image = 1;
+}
+
+message TextPiecePatternRef {
+  string key = 1;  // unverified
+  string default_pattern = 2;  // unverified
+}
+
+message TextPieceUser {
+  .webcast.data.User user = 1;
+  bool with_colon = 2;
+}
+
+message TimerDetail {
+  enum AntidirtStatus {
+    ANTIDIRT_STATUS_Pass = 0;
+    ANTIDIRT_STATUS_Failed = 1;
+  }
+  message AuditInfo {
+    int64 violation_id = 1;  // unverified
+    .webcast.data.TimerDetail.AuditTaskType task_type = 2;  // unverified
+  }
+  enum AuditStatus {
+    AUDIT_STATUS_AuditStatusUnknown = 0;
+    AUDIT_STATUS_AuditStatusPass = 1;
+    AUDIT_STATUS_AuditStatusFailed = 2;
+    AUDIT_STATUS_AuditStatusReviewing = 3;
+    AUDIT_STATUS_AuditStatusForbidden = 4;
+  }
+  enum AuditTaskType {
+    AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT = 0;
+    AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL = 1;
+  }
+  int64 timer_id = 1;  // unverified
+  int64 anchor_id = 2;  // unverified
+  int64 start_timestamp_s = 3;  // unverified
+  int64 start_countdown_time_s = 4;  // unverified
+  string anchor_side_title = 5;  // unverified
+  string user_side_title = 6;  // unverified
+  int64 time_increase_per_sub_s = 7;  // unverified
+  int64 time_increase_cap_s = 8;  // unverified
+  int32 sub_count = 9;  // unverified
+  bool time_increase_reach_cap = 10;  // unverified
+  int64 total_pause_time_s = 11;  // unverified
+  int64 last_pause_timestamp_s = 12;  // unverified
+  int64 total_time_s = 13;  // unverified
+  int64 remaining_time_s = 14;  // unverified
+  int64 timestamp_s = 15;  // unverified
+  int64 sticker_x = 16;  // unverified
+  int64 sticker_y = 17;  // unverified
+  int64 screen_w = 18;  // unverified
+  int64 screen_h = 19;  // unverified
+  .webcast.data.TimerStatus timer_status = 20;  // unverified
+  .webcast.data.TimerDetail.AntidirtStatus antidirt_status = 21;  // unverified
+  .webcast.data.TimerDetail.AuditStatus audit_status = 22;  // unverified
+  .webcast.data.TimerDetail.AuditInfo audit_info = 23;  // unverified
+}
+
+enum TimerStatus {
+  TIMER_STATUS_TimerStatusNotStarted = 0;
+  TIMER_STATUS_TimerStatusRunning = 1;
+  TIMER_STATUS_TimerStatusPaused = 2;
+  TIMER_STATUS_TimerStatusCancelled = 3;
+  TIMER_STATUS_TimerStatusFinished = 4;
+}
+
+message TitleBarDisplayResource {
+  .webcast.data.Image left_icon = 1;  // unverified
+  .webcast.data.Text content_text = 2;  // unverified
+  .webcast.data.Image right_icon = 3;  // unverified
+  string right_icon_schema_url = 4;  // unverified
+  int64 duration_ms = 5;  // unverified
+}
+
+message Top2CardInfo {
+  .webcast.data.CommonCardInfo common = 1;  // unverified
+}
+
+message Top3CardInfo {
+  .webcast.data.CommonCardInfo common = 1;
+}
+
+message TopHostInfo {
+  string rank_type = 1;  // unverified
+  int64 top_index = 2;  // unverified
+}
+
+enum TopicActionType {
+  TOPIC_ACTION_TYPE_TOPIC_ACTION_TYPE_UNKNOWN = 0;
+  TOPIC_ACTION_TYPE_TOPIC_ACTION_TYPE_FOLLOW = 1;
+}
+
+message TransitionConfig {
+  int64 config_id = 1;  // unverified
+  .webcast.data.Image resource_image = 2;  // unverified
+}
+
+// A viewer or host as attached to a room message.
+message User {
+  message ActivityInfo {
+    .webcast.data.Image Badge = 1;  // unverified
+    .webcast.data.Image StoryTag = 2;  // unverified
+  }
+  message AnchorInfo {
+    int64 level = 1;  // unverified
+  }
+  message AnchorLevel {
+    int64 level = 1;  // unverified
+    int64 experience = 2;  // unverified
+    int64 lowest_experience_this_level = 3;  // unverified
+    int64 highest_experience_this_level = 4;  // unverified
+    int64 task_start_experience = 5;  // unverified
+    int64 task_start_time = 6;  // unverified
+    int64 task_decrease_experience = 7;  // unverified
+    int64 task_target_experience = 8;  // unverified
+    int64 task_end_time = 9;  // unverified
+    .webcast.data.Image profile_dialog_bg = 10;  // unverified
+    .webcast.data.Image profile_dialog_bg_back = 11;  // unverified
+    .webcast.data.Image stage_level = 12;  // unverified
+    .webcast.data.Image small_icon = 13;  // unverified
+  }
+  message AuthenticationInfo {
+    string custom_verify = 1;  // unverified
+    string enterprise_verify_reason = 2;  // unverified
+    .webcast.data.Image authentication_badge = 3;  // unverified
+    bool has_cert = 4;  // unverified
+  }
+  message AuthorStats {
+    int64 video_total_count = 1;  // unverified
+    int64 video_total_play_count = 2;  // unverified
+    int64 video_total_share_count = 3;  // unverified
+    int64 video_total_series_count = 4;  // unverified
+    int64 variety_show_play_count = 5;  // unverified
+    int64 video_total_favorite_count = 6;  // unverified
+  }
+  message AvatarHashInfo {
+    enum AvatarHashType {
+      AVATAR_HASH_TYPE_AvatarHashType_Unknown = 0;
+      AVATAR_HASH_TYPE_AvatarHashType_BytePreview = 1;
+      AVATAR_HASH_TYPE_AvatarHashType_ThumbHash = 2;
+    }
+    .webcast.data.User.AvatarHashInfo.AvatarHashType avatar_hash_type = 1;  // unverified
+    string avatar_hash = 2;  // unverified
+  }
+  message Border {
+    .webcast.data.Image icon = 1;
+    int64 level = 2;
+    string source = 3;  // unverified
+    .webcast.data.Image profile_decoration_ribbon = 4;
+    .webcast.data.PrivilegeLogExtra border_privilege_log_extra = 5;
+    .webcast.data.PrivilegeLogExtra profile_privilege_log_extra = 6;
+    string avatar_background_color = 7;
+    string avatar_background_border_color = 8;
+    string name_starling_key = 9;  // unverified
+    string desc_starling_key = 10;  // unverified
+    string name = 11;  // unverified
+    string description = 12;  // unverified
+    bool is_taller_avatar_background = 13;  // unverified
+  }
+  message ComboBadgeInfo {
+    .webcast.data.Image icon = 1;  // unverified
+    int64 combo_count = 2;  // unverified
+  }
+  message CreatorScoreDisplayInfo {
+    .webcast.data.User.CreatorScoreLabelInfo ecommerce_entrance_label = 1;  // unverified
+    .webcast.data.User.CreatorScoreLevelEnum score_level = 2;  // unverified
+  }
+  message CreatorScoreLabelInfo {
+    string label_text = 1;  // unverified
+    string label_text_color_dark = 2;  // unverified
+    string label_text_color_light = 3;  // unverified
+    .webcast.data.Image logo_dark = 4;  // unverified
+    .webcast.data.Image logo_light = 5;  // unverified
+    .webcast.data.User.PopUpInfo pop_up_info = 6;  // unverified
+  }
+  enum CreatorScoreLevelEnum {
+    CREATOR_SCORE_LEVEL_ENUM_UNKNOWN = 0;
+    CREATOR_SCORE_LEVEL_ENUM_LOW = 1;
+    CREATOR_SCORE_LEVEL_ENUM_MEDIUM = 2;
+    CREATOR_SCORE_LEVEL_ENUM_HIGH = 3;
+    CREATOR_SCORE_LEVEL_ENUM_EXCELLENT = 4;
+  }
+  message CreatorScoreProfile {
+    double final_score = 1;  // unverified
+    string country_code = 3;  // unverified
+    .webcast.data.User.CreatorScoreDisplayInfo display_info = 4;  // unverified
+    map<string, string> score_info_extra = 5;  // unverified
+  }
+  message DeprecatedType1 {
+    message DeprecatedType2 {
+      message DeprecatedType3 {
+        string deprecated1 = 1;  // unverified
+        string deprecated2 = 2;  // unverified
+        string deprecated3 = 3;  // unverified
+      }
+      string deprecated1 = 1;  // unverified
+      string deprecated2 = 2;  // unverified
+      .webcast.data.User.DeprecatedType1.DeprecatedType2.DeprecatedType3 deprecated3 = 3;  // unverified
+    }
+    string deprecated1 = 1;  // unverified
+    int64 deprecated2 = 2;  // unverified
+    int64 deprecated3 = 3;  // unverified
+    string deprecated4 = 4;  // unverified
+    string deprecated5 = 5;  // unverified
+    bool deprecated6 = 6;  // unverified
+    .webcast.data.User.DeprecatedType1.DeprecatedType2 deprecated7 = 7;  // unverified
+  }
+  message DeprecatedType4 {
+    .webcast.data.Image deprecated1 = 1;  // unverified
+    int64 deprecated2 = 2;  // unverified
+    .webcast.data.Image deprecated3 = 3;  // unverified
+    string deprecated4 = 4;  // unverified
+    int64 deprecated5 = 5;  // unverified
+    .webcast.data.Image deprecated6 = 6;  // unverified
+    .webcast.data.Image deprecated7 = 7;  // unverified
+    .webcast.data.Image deprecated8 = 8;  // unverified
+    repeated string deprecated9 = 9;  // unverified
+  }
+  message DeprecatedType5 {
+    string deprecated1 = 1;  // unverified
+    int64 deprecated2 = 2;  // unverified
+    .webcast.data.Image deprecated3 = 3;  // unverified
+    string deprecated4 = 4;  // unverified
+  }
+  message DeprecatedType6 {
+    bool deprecated1 = 1;  // unverified
+    int64 deprecated2 = 2;  // unverified
+    string deprecated3 = 3;  // unverified
+    string deprecated4 = 4;  // unverified
+  }
+  message EcommerceEntrance {
+    enum CreatorType {
+      CREATOR_TYPE_Undefined = 0;
+      CREATOR_TYPE_Official = 1;
+      CREATOR_TYPE_Market = 2;
+      CREATOR_TYPE_Normal = 3;
+    }
+    enum EntranceType {
+      ENTRANCE_TYPE_Profile = 0;
+      ENTRANCE_TYPE_Showcase = 1;
+      ENTRANCE_TYPE_Shop = 2;
+    }
+    message SellingPoint {
+      enum LiveSellingPointType {
+        LIVE_SELLING_POINT_TYPE_UNDEFINED = 0;
+        LIVE_SELLING_POINT_TYPE_QUALITY = 1;
+        LIVE_SELLING_POINT_TYPE_SOLD = 2;
+        LIVE_SELLING_POINT_TYPE_TRUST_BETTER_THAN_OTHER_SHOP = 3;
+        LIVE_SELLING_POINT_TYPE_TRUST_REPLY_IN_TIME = 4;
+        LIVE_SELLING_POINT_TYPE_TRUST_CREATE_SHIP_IN_TIME = 5;
+        LIVE_SELLING_POINT_TYPE_TRUST_POSITIVE_REVIEW_RATE = 6;
+      }
+      string show_text = 1;  // unverified
+      .webcast.data.User.EcommerceEntrance.SellingPoint.LiveSellingPointType selling_point_type = 2;  // unverified
+    }
+    message ShopEntranceInfo {
+      message StoreLabel {
+        enum ShopIdentityLabelType {
+          SHOP_IDENTITY_LABEL_TYPE_Unknown = 0;
+          SHOP_IDENTITY_LABEL_TYPE_TopBrand = 1;
+          SHOP_IDENTITY_LABEL_TYPE_OfficialShop = 2;
+          SHOP_IDENTITY_LABEL_TYPE_AuthorizedShop = 3;
+          SHOP_IDENTITY_LABEL_TYPE_GoldenShop = 4;
+          SHOP_IDENTITY_LABEL_TYPE_SilverShop = 5;
+          SHOP_IDENTITY_LABEL_TYPE_GBTopBrand = 51;
+          SHOP_IDENTITY_LABEL_TYPE_Mall = 101;
+          SHOP_IDENTITY_LABEL_TYPE_TopChoice = 102;
+          SHOP_IDENTITY_LABEL_TYPE_NormalBlueV = 1000;
+        }
+        enum StoreBrandLabelType {
+          STORE_BRAND_LABEL_TYPE_None = 0;
+          STORE_BRAND_LABEL_TYPE_Official = 1;
+          STORE_BRAND_LABEL_TYPE_Authorized = 2;
+          STORE_BRAND_LABEL_TYPE_STORE_BRAND_LABEL_TYPE_BLUE_V = 3;
+          STORE_BRAND_LABEL_TYPE_STORE_BRAND_LABEL_TYPE_TOP_CHOICE = 4;
+          STORE_BRAND_LABEL_TYPE_STORE_BRAND_LABEL_TYPE_MALL = 5;
+        }
+        message StoreIdentityLabel {
+          message ShopLabelImage {
+            int32 height = 1;  // unverified
+            int32 width = 2;  // unverified
+            string minetype = 3;  // unverified
+            string thumb_uri = 4;  // unverified
+            repeated string thumb_uri_list = 5;  // unverified
+            string uri = 6;  // unverified
+            repeated string url_list = 7;  // unverified
+            string color = 8;  // unverified
+          }
+          message ShopThemedImage {
+            .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel.ShopLabelImage light = 1;  // unverified
+            .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel.ShopLabelImage dark = 2;  // unverified
+          }
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.ShopIdentityLabelType label_type = 1;  // unverified
+          string identity_label_text = 2;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel.ShopLabelImage identity_logo_light = 3;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel.ShopLabelImage identity_logo_dark = 4;  // unverified
+          string identity_label_bg_color_light = 5;  // unverified
+          string identity_label_bg_color_dark = 6;  // unverified
+          string identity_label_text_color_light = 7;  // unverified
+          string identity_label_text_color_dark = 8;  // unverified
+          string shop_explanation_page_schema = 9;  // unverified
+          string shop_identity_label_key = 10;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel.ShopThemedImage identity_image_logo = 11;  // unverified
+        }
+        message StoreOfficialLabel {
+          message ShopLabelImage {
+            int32 height = 1;  // unverified
+            int32 width = 2;  // unverified
+            string minetype = 3;  // unverified
+            string thumb_uri = 4;  // unverified
+            repeated string thumb_uri_list = 5;  // unverified
+            string uri = 6;  // unverified
+            repeated string url_list = 7;  // unverified
+            string color = 8;  // unverified
+          }
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreOfficialLabel.ShopLabelImage label_image_light = 1;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreOfficialLabel.ShopLabelImage label_image_dark = 2;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreBrandLabelType label_type = 3;  // unverified
+          string label_type_str = 4;  // unverified
+        }
+        .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreOfficialLabel official_label = 1;  // unverified
+        bool is_bytemall = 2;  // unverified
+        .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel.StoreIdentityLabel shop_identity_label = 3;  // unverified
+      }
+      message TopRatedInfo {
+        message ShopThemeColor {
+          string light = 1;  // unverified
+          string dark = 2;  // unverified
+        }
+        message TopRatedStyle {
+          string text = 1;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo.ShopThemeColor text_color = 2;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo.ShopThemeColor background_color = 3;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo.ShopThemeColor overlay_text_color = 4;  // unverified
+          .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo.ShopThemeColor overlay_background_color = 5;  // unverified
+          string long_text = 6;  // unverified
+        }
+        bool is_top_rated = 1;  // unverified
+        .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo.TopRatedStyle top_rated_style = 2;  // unverified
+        string schema = 3;  // unverified
+      }
+      string shop_id = 1;  // unverified
+      string shop_name = 2;  // unverified
+      string shop_rating = 3;  // unverified
+      .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.StoreLabel store_label = 4;  // unverified
+      string format_sold_count = 5;  // unverified
+      int64 sold_count = 6;  // unverified
+      int32 exp_rate_percentile = 7;  // unverified
+      string exp_rate_top_display = 8;  // unverified
+      int32 rate_display_style = 9;  // unverified
+      bool show_rate_not_applicable = 10;  // unverified
+      repeated .webcast.data.User.EcommerceEntrance.SellingPoint selling_point = 11;  // unverified
+      .webcast.data.User.EcommerceEntrance.ShopEntranceInfo.TopRatedInfo top_rated_info = 12;  // unverified
+    }
+    message ShowcaseEntranceInfo {
+      string format_sold_count = 1;  // unverified
+      int64 sold_count = 2;  // unverified
+      string showcase_name = 3;  // unverified
+      repeated .webcast.data.User.EcommerceEntrance.SellingPoint selling_point = 11;  // unverified
+      .webcast.data.User.CreatorScoreProfile creator_score_profile = 12;  // unverified
+    }
+    enum ViewVersion {
+      VIEW_VERSION_VIEW_VERSION_UNKNOWN = 0;
+      VIEW_VERSION_VIEW_VERSION_STAR_SHOP = 1;
+    }
+    .webcast.data.User.EcommerceEntrance.EntranceType entrance_type = 1;  // unverified
+    .webcast.data.User.EcommerceEntrance.CreatorType creator_type = 2;  // unverified
+    string schema = 3;  // unverified
+    .webcast.data.User.EcommerceEntrance.ShopEntranceInfo shop_entrance_info = 4;  // unverified
+    .webcast.data.User.EcommerceEntrance.ShowcaseEntranceInfo showcase_entrance_info = 5;  // unverified
+    .webcast.data.User.EcommerceEntrance.ViewVersion view_version = 6;  // unverified
+    string avatar_background_color = 7;  // unverified
+    int32 avatar_style_version = 8;  // unverified
+  }
+  message EnigmaInfo {
+    bool is_enigma_mask_on = 1;  // unverified
+  }
+  message FansClub {
+    message FansClubData {
+      message UserBadge {
+        map<int32, .webcast.data.Image> icons = 1;  // unverified
+        string title = 2;  // unverified
+      }
+      enum UserFansClubStatus {
+        USER_FANS_CLUB_STATUS_NotJoined = 0;
+        USER_FANS_CLUB_STATUS_Active = 1;
+        USER_FANS_CLUB_STATUS_Inactive = 2;
+      }
+      string club_name = 1;  // unverified
+      int32 level = 2;  // unverified
+      .webcast.data.User.FansClub.FansClubData.UserFansClubStatus user_fans_club_status = 3;  // unverified
+      .webcast.data.User.FansClub.FansClubData.UserBadge badge = 4;  // unverified
+      repeated int64 available_gift_ids = 5;  // unverified
+      int64 anchor_id = 6;  // unverified
+    }
+    .webcast.data.User.FansClub.FansClubData data = 1;  // unverified
+    map<int32, .webcast.data.User.FansClub.FansClubData> prefer_data = 2;  // unverified
+  }
+  message FansClubInfo {
+    bool is_sleeping = 1;  // unverified
+    int64 fans_level = 2;  // unverified
+    int64 fans_score = 3;  // unverified
+    .webcast.data.Image badge = 4;  // unverified
+    int64 fans_count = 5;  // unverified
+    string fans_club_name = 6;  // unverified
+  }
+  message FollowInfo {
+    int64 following_count = 1;
+    int64 follower_count = 2;
+    // 1 = follows the host, 2 = follows each other.
+    int64 follow_status = 3;
+    int64 push_status = 4;  // unverified
+  }
+  message OwnRoom {
+    repeated int64 room_ids = 1;  // unverified
+    repeated string room_ids_str = 2;  // unverified
+  }
+  message PayGrade {
+    message GradeIcon {
+      .webcast.data.Image icon = 1;  // unverified
+      int64 icon_diamond = 2;  // unverified
+      int64 level = 3;  // unverified
+      string level_str = 4;  // unverified
+    }
+    int64 deprecated20 = 1;  // unverified
+    .webcast.data.Image diamond_icon = 2;  // unverified
+    string name = 3;  // unverified
+    .webcast.data.Image icon = 4;  // unverified
+    string next_name = 5;  // unverified
+    int64 level = 6;  // unverified
+    .webcast.data.Image next_icon = 7;  // unverified
+    int64 deprecated22 = 8;  // unverified
+    int64 deprecated23 = 9;  // unverified
+    int64 deprecated24 = 10;  // unverified
+    int64 deprecated25 = 11;  // unverified
+    int64 deprecated26 = 12;  // unverified
+    string grade_describe = 13;  // unverified
+    repeated .webcast.data.User.PayGrade.GradeIcon grade_icon_list = 14;  // unverified
+    int64 screen_chat_type = 15;  // unverified
+    .webcast.data.Image im_icon = 16;  // unverified
+    .webcast.data.Image im_icon_with_level = 17;  // unverified
+    .webcast.data.Image live_icon = 18;  // unverified
+    .webcast.data.Image new_im_icon_with_level = 19;  // unverified
+    .webcast.data.Image new_live_icon = 20;  // unverified
+    int64 upgrade_need_consume = 21;  // unverified
+    string next_privileges = 22;  // unverified
+    .webcast.data.Image background = 23;  // unverified
+    .webcast.data.Image background_back = 24;  // unverified
+    int64 score = 25;  // unverified
+    string grade_banner = 1001;  // unverified
+    .webcast.data.Image profile_dialog_bg = 1002;  // unverified
+    .webcast.data.Image profile_dialog_bg_back = 1003;  // unverified
+  }
+  message PopUpInfo {
+    string title = 1;  // unverified
+    string description = 2;  // unverified
+  }
+  message SubscribeBadge {
+    .webcast.data.Image origin_img = 3;  // unverified
+    .webcast.data.Image preview_img = 4;  // unverified
+    bool is_customized = 5;  // unverified
+  }
+  message SubscribeInfo {
+    enum PayStatus {
+      PAY_STATUS_SubStatus_Unknown = 0;
+      PAY_STATUS_SubStatus_OneTime = 1;
+      PAY_STATUS_SubStatus_AutoDeduction = 2;
+      PAY_STATUS_SubStatus_AutoDeductionCanceled = 3;
+      PAY_STATUS_SubStatus_Revoke = 4;
+    }
+    bool qualification = 1;  // unverified
+    bool is_subscribe = 2;  // unverified
+    .webcast.data.User.SubscribeBadge badge = 3;  // unverified
+    bool enable_subscription = 4;  // unverified
+    int64 subscriber_count = 5;  // unverified
+    bool is_in_grace_period = 6;  // unverified
+    bool is_subscribed_to_anchor = 7;  // unverified
+    .webcast.data.TimerDetail timer_detail = 8;  // unverified
+    bool user_gift_sub_auth = 9;  // unverified
+    bool anchor_gift_sub_auth = 10;  // unverified
+    .webcast.data.User.SubscribeInfo.PayStatus status = 11;  // unverified
+    int64 sub_end_time = 12;  // unverified
+    string package_id = 13;  // unverified
+    string sol_room_display_text = 14;  // unverified
+    bool is_sol_eligible = 15;  // unverified
+    .webcast.data.SubSplitStatus sub_split_status = 101;  // unverified
+  }
+  message UserAttr {
+    bool is_muted = 1;  // unverified
+    bool is_admin = 2;
+    bool is_super_admin = 3;  // unverified
+    int64 mute_duration = 4;  // unverified
+    map<int32, int32> admin_permissions = 5;  // unverified
+    bool has_voting_function = 6;  // unverified
+    bool is_channel_admin = 7;  // unverified
+  }
+  message UserStats {
+    int64 id = 1;  // unverified
+    string id_str = 2;  // unverified
+    int64 following_count = 3;  // unverified
+    int64 follower_count = 4;  // unverified
+    int64 record_count = 5;  // unverified
+    int64 total_duration = 6;  // unverified
+    int64 daily_fan_ticket_count = 7;  // unverified
+    int64 daily_income = 8;  // unverified
+    int64 item_count = 9;  // unverified
+    int64 favorite_item_count = 10;  // unverified
+    int64 deprecated27 = 11;  // unverified
+    int64 diamond_consumed_count = 12;  // unverified
+    int64 tuwen_item_count = 13;  // unverified
+  }
+  int64 id = 1;
+  int64 deprecated1 = 2;  // unverified
+  string nickname = 3;
+  int32 deprecated2 = 4;  // unverified
+  string bio_description = 5;  // unverified
+  int32 deprecated3 = 6;  // unverified
+  int64 deprecated4 = 7;  // unverified
+  string deprecated5 = 8;  // unverified
+  // Small avatar.
+  .webcast.data.Image avatar_thumb = 9;
+  .webcast.data.Image avatar_medium = 10;  // unverified
+  .webcast.data.Image avatar_large = 11;  // unverified
+  bool verified = 12;  // unverified
+  int32 deprecated6 = 13;  // unverified
+  string deprecated7 = 14;  // unverified
+  int32 status = 15;  // unverified
+  int64 create_time = 16;  // unverified
+  int64 modify_time = 17;  // unverified
+  int32 secret = 18;  // unverified
+  string share_qrcode_uri = 19;  // unverified
+  int32 deprecated8 = 20;  // unverified
+  repeated .webcast.data.Image badge_image_list = 21;
+  .webcast.data.User.FollowInfo follow_info = 22;
+  .webcast.data.User.PayGrade pay_grade = 23;
+  .webcast.data.User.FansClub fans_club = 24;  // unverified
+  .webcast.data.User.Border border = 25;
+  string special_id = 26;  // unverified
+  .webcast.data.Image avatar_border = 27;  // unverified
+  .webcast.data.Image medal = 28;  // unverified
+  repeated .webcast.data.Image real_time_icons = 29;  // unverified
+  repeated .webcast.data.Image new_real_time_icons = 30;  // unverified
+  int64 top_vip_no = 31;  // unverified
+  .webcast.data.User.UserAttr user_attr = 32;
+  .webcast.data.User.OwnRoom own_room = 33;  // unverified
+  int64 pay_score = 34;  // unverified
+  int64 ticket_count = 35;  // unverified
+  .webcast.data.User.AnchorInfo anchor_info = 36;  // unverified
+  .webcast.data.LinkmicStatus link_mic_stats = 37;  // unverified
+  // The @handle, without the @.
+  string display_id = 38;
+  bool with_commerce_permission = 39;  // unverified
+  bool with_fusion_shop_entry = 40;  // unverified
+  int64 deprecated21 = 41;  // unverified
+  .webcast.data.User.AnchorLevel webcast_anchor_level = 42;  // unverified
+  string verified_content = 43;  // unverified
+  .webcast.data.User.AuthorStats author_stats = 44;  // unverified
+  repeated .webcast.data.User top_fans = 45;  // unverified
+  string sec_uid = 46;
+  int32 user_role = 47;  // unverified
+  .webcast.data.User.DeprecatedType1 deprecated9 = 48;  // unverified
+  .webcast.data.User.ActivityInfo activity_reward = 49;  // unverified
+  .webcast.data.User.DeprecatedType4 deprecated10 = 50;  // unverified
+  .webcast.data.User.DeprecatedType5 deprecated11 = 51;  // unverified
+  .webcast.data.Image personal_card = 52;  // unverified
+  .webcast.data.User.AuthenticationInfo authentication_info = 53;  // unverified
+  int32 deprecated12 = 54;  // unverified
+  int32 deprecated13 = 55;  // unverified
+  .webcast.data.User.DeprecatedType6 deprecated14 = 56;  // unverified
+  repeated .webcast.data.Image media_badge_image_list = 57;  // unverified
+  int32 deprecated15 = 58;  // unverified
+  .webcast.data.UserVIPInfo user_vip_info = 59;  // unverified
+  repeated int64 commerce_webcast_config_ids = 60;  // unverified
+  repeated .webcast.data.User.Border border_list = 61;
+  .webcast.data.User.ComboBadgeInfo combo_badge_info = 62;  // unverified
+  .webcast.data.User.SubscribeInfo subscribe_info = 63;  // unverified
+  // Badges shown next to the name.
+  repeated .webcast.data.BadgeStruct badge_list = 64;
+  repeated int64 mint_type_label = 65;  // unverified
+  .webcast.data.User.FansClubInfo fans_club_info = 66;  // unverified
+  .webcast.data.User.AvatarHashInfo avatar_hash_info = 67;  // unverified
+  bool deprecated19 = 1001;  // unverified
+  bool allow_find_by_contacts = 1002;  // unverified
+  bool allow_others_download_video = 1003;  // unverified
+  bool allow_others_download_when_sharing_video = 1004;  // unverified
+  bool allow_share_show_profile = 1005;  // unverified
+  bool allow_show_in_gossip = 1006;  // unverified
+  bool allow_show_my_action = 1007;  // unverified
+  bool allow_strange_comment = 1008;  // unverified
+  bool allow_unfollower_comment = 1009;  // unverified
+  bool allow_use_linkmic = 1010;  // unverified
+  .webcast.data.User.AnchorLevel anchor_level = 1011;  // unverified
+  .webcast.data.Image avatar_jpg = 1012;  // unverified
+  string bg_img_url = 1013;  // unverified
+  string deprecated18 = 1014;  // unverified
+  bool deprecated16 = 1015;  // unverified
+  int32 block_status = 1016;  // unverified
+  int32 comment_restrict = 1017;  // unverified
+  string constellation = 1018;  // unverified
+  int32 disable_ichat = 1019;  // unverified
+  int64 enable_ichat_img = 1020;  // unverified
+  int32 exp = 1021;  // unverified
+  int64 fan_ticket_count = 1022;  // unverified
+  bool fold_stranger_chat = 1023;  // unverified
+  int64 follow_status = 1024;  // unverified
+  bool deprecated28 = 1025;  // unverified
+  string deprecated29 = 1026;  // unverified
+  int32 ichat_restrict_type = 1027;  // unverified
+  string id_str = 1028;
+  bool is_follower = 1029;  // unverified
+  bool is_following = 1030;  // unverified
+  bool need_profile_guide = 1031;  // unverified
+  int64 pay_scores = 1032;  // unverified
+  bool push_comment_status = 1033;  // unverified
+  bool push_digg = 1034;  // unverified
+  bool push_follow = 1035;  // unverified
+  bool push_friend_action = 1036;  // unverified
+  bool push_ichat = 1037;  // unverified
+  bool push_status = 1038;  // unverified
+  bool push_video_post = 1039;  // unverified
+  bool push_video_recommend = 1040;  // unverified
+  .webcast.data.User.UserStats stats = 1041;  // unverified
+  bool deprecated17 = 1042;  // unverified
+  string verified_reason = 1043;  // unverified
+  bool with_car_management_permission = 1044;  // unverified
+  repeated .webcast.data.LiveEventInfo upcoming_event_list = 1045;  // unverified
+  string scm_label = 1046;  // unverified
+  .webcast.data.User.EcommerceEntrance ecommerce_entrance = 1047;  // unverified
+  bool is_block = 1048;  // unverified
+  bool is_subscribe = 1090;
+  bool is_anchor_marked = 1091;  // unverified
+  .webcast.data.User.EnigmaInfo enigma_info = 1092;
+}
+
+message UserArmies {
+  message UserArmy {
+    int64 user_id = 1;
+    int64 score = 2;
+    string nickname = 3;
+    .webcast.data.Image avatar_thumb = 4;
+    int64 diamond_score = 5;  // unverified
+    string user_id_str = 6;
+    int64 enigma_score = 7;  // unverified
+    bool is_enigma = 8;  // unverified
+  }
+  repeated .webcast.data.UserArmies.UserArmy user_armies = 1;
+  int64 hostScore = 2;
+  string anchor_id_str = 3;
+  int64 host_enigma_score = 4;  // unverified
+  int64 host_enigma_uv = 5;  // unverified
+}
+
+// The sender's relation to the host, sent with chat, gift and emote messages.
+message UserIdentity {
+  bool is_gift_giver_of_anchor = 1;
+  bool is_subscriber_of_anchor = 2;
+  bool is_mutual_following_with_anchor = 3;
+  bool is_follower_of_anchor = 4;
+  bool is_moderator_of_anchor = 5;
+  bool is_anchor = 6;  // unverified
+}
+
+message UserSuggestionInfo {
+  message UserInfo {
+    int64 user_id = 1;  // unverified
+    string nick_name = 2;  // unverified
+    .webcast.data.Image avatar_thumb = 3;  // unverified
+  }
+  int64 vote_count = 1;  // unverified
+  repeated .webcast.data.UserSuggestionInfo.UserInfo voter_info_list = 2;  // unverified
+  string detail_page_lynx = 3;  // unverified
+}
+
+message UserVIPInfo {
+  int64 vip_level = 1;  // unverified
+  string vip_level_name = 2;  // unverified
+  .webcast.data.VIPStatus status = 3;  // unverified
+  int64 start_time = 4;  // unverified
+  int64 end_time = 5;  // unverified
+  int64 remaining_days = 6;  // unverified
+  int64 total_consume = 7;  // unverified
+  int64 target_consume = 8;  // unverified
+  .webcast.data.VIPBadge badge = 9;  // unverified
+  map<int64, bool> privileges = 10;  // unverified
+}
+
+message VIPBadge {
+  map<int64, .webcast.data.Image> icons = 1;  // unverified
+}
+
+enum VIPStatus {
+  VIPSTATUS_VIPStatus_Unknown = 0;
+  VIPSTATUS_Renewing = 1;
+  VIPSTATUS_RenewSuccess = 2;
+  VIPSTATUS_Protective = 3;
+}
+
+message VaultGloveCardInfo {
+  .webcast.data.CommonCardInfo common = 1;
+  string gift_name_key = 2;  // unverified
+  int64 multiple = 3;
+  int64 multiple_other = 4;
+  int64 critical_strike_rate_low = 5;  // unverified
+  int64 critical_strike_rate_high = 6;  // unverified
+}
+
+enum VerticalPaddingRule {
+  VERTICAL_PADDING_RULE_VerticalPaddingRuleUseDefault = 0;
+  VERTICAL_PADDING_RULE_VerticalPaddingRuleUseTopAndBottom = 1;
+}
+
+message VideoResource {
+  string video_type_name = 1;
+  .webcast.data.Image video_url = 2;
+  string video_md5 = 3;
+}
+
+message VirtualWaitingUser {
+  int64 send_user_id = 1;  // unverified
+  int64 send_timestamp = 2;  // unverified
+  repeated .webcast.data.Image avatars = 3;  // unverified
+}
+
+message WaveCardInfo {
+  string card_name_key = 1;  // unverified
+  .webcast.data.Image card_image = 2;  // unverified
+  int64 send_time_sec = 3;  // unverified
+  .webcast.data.BattleUserInfo send_user = 4;  // unverified
+  int64 effect_last_duration = 5;  // unverified
+  string rule_url = 6;  // unverified
+  int64 effect_time_sec = 7;  // unverified
+  int64 to_anchor_id = 8;  // unverified
+}
