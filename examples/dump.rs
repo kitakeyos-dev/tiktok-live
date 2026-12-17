@@ -1,5 +1,5 @@
-//! Save raw room messages for schema work: `cargo run --example dump -- <channel> <dir> [seconds]`
-//! Writes `<dir>/<method>/<n>.bin` (at most 40 per type).
+//! Save raw room messages, for extending the schema in `proto/`: `cargo run --example dump -- <channel> <dir> [seconds]`.
+//! Writes `<dir>/<method>/<n>.bin` (at most 40 per type); not needed for using the crate.
 
 use std::time::Duration;
 

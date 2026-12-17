@@ -28,7 +28,12 @@ async fn main() {
 - **JSON-ready.** Every `Event` serializes to `{ "type": "chat", "data": { ... } }` with TikTok's field names; 64-bit ids as strings.
 - **No OpenSSL.** TLS via rustls.
 
-Run the example: `cargo run --example listen -- <channel> [seconds]`.
+Examples:
+
+- [`listen`](examples/listen.rs): a commented tour: connection events, reconnecting, proxy, chat with levels,
+  gift streaks, follows, joins, viewer counts, Super Fans, PK scores. `cargo run --example listen -- <channel>`
+- [`json`](examples/json.rs): every event as one line of JSON, to pipe into another program.
+- [`dump`](examples/dump.rs): save raw messages, for extending `proto/`.
 
 ## How it works
 

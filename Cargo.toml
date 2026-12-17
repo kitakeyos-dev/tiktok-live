@@ -23,5 +23,9 @@ flate2 = "1"
 percent-encoding = "2"
 url = "2"
 
+[dev-dependencies]
+# What an application usually enables; the examples and README use `#[tokio::main]`.
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
 [lints.clippy]
 all = { level = "warn", priority = -1 }
