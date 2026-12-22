@@ -79,20 +79,17 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `QuestionNewMessage`,
-`SubNotifyMessage`) and everything they reference: about 580 messages, 3,300 fields, 210 enums. Fields that never
+`SubNotifyMessage`) and everything they reference: about 580 messages, 3,300 fields, 220 enums. Fields that never
 occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,426 messages of 39 methods from four
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,441 messages of 39 methods from four
 channels, no mismatch. (The extraction and check scripts read TikTok's bundles and are not part of this repository.)
-
-Gaps filled from traffic (`overrides.json`): `webcast.data.Emote` is not in the bundles: 1 emote_id (string),
-2 image; it also carries 8 (string: an id or `fansclub`) and 13 (varint, 2), meaning unknown. The enum
-`GiftSource` is not in the bundles either; its fields are plain `i32` like every enum.
 
 Meanings checked against real messages:
 
+- `Emote.package_id`: an id or `fansclub`; `Emote.emote_scene` was 2 (fan club) in every capture that had it.
 - `User.follow_info.follow_status`: 1 follows the host, 2 follows each other.
 - `BadgeStruct.scene_type`: 1 moderator, 6 top gifter, 8 TikTok level, 10 fan club; the level is
   `privilege_log_extra.level` (text).

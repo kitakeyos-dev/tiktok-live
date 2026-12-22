@@ -179,8 +179,7 @@ message BarrageTypeGiftGalleryParam {
 message BarrageTypeSubscribeGiftParam {
   int64 gift_sub_count = 1;  // unverified
   bool show_gift_sub_count = 2;  // unverified
-  // enum GiftSource is not in the web bundles
-  int32 gift_source = 3;  // unverified
+  .webcast.im.GiftSource gift_source = 3;  // unverified
 }
 
 message BarrageTypeUserGradeParam {
@@ -917,6 +916,13 @@ message GiftPanelUpdateMessage {
   .webcast.im.GoalData goal_data = 11;
   .webcast.im.RoomBasedGiftData room_based_gift_data = 12;
   string strategy_context = 100;  // unverified
+}
+
+enum GiftSource {
+  GIFT_SOURCE_GiftSource_Unknown = 0;
+  GIFT_SOURCE_GiftSource_Platform = 1;
+  GIFT_SOURCE_GiftSource_UserBuyRandom = 2;
+  GIFT_SOURCE_GiftSource_UserBuySpecific = 3;
 }
 
 message GoalData {
@@ -2385,8 +2391,7 @@ message SubNotifyMessage {
   .webcast.im.SubscribingStatus subscribing_status = 8;  // unverified
   bool is_send = 9;  // unverified
   bool is_custom = 10;  // unverified
-  // enum GiftSource is not in the web bundles
-  int32 gift_source = 11;  // unverified
+  .webcast.im.GiftSource gift_source = 11;  // unverified
   .webcast.im.MessageDisplayStyle message_display_style = 12;  // unverified
   .webcast.im.PublicAreaMessageCommon public_area_message_common = 13;  // unverified
   string package_id = 14;  // unverified

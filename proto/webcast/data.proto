@@ -134,6 +134,24 @@ message AssetStruct {
   repeated .webcast.data.DistributionStrategy distribution_strategy = 39;
 }
 
+message AuditInfo {
+  int64 violation_id = 1;  // unverified
+  .webcast.data.AuditTaskType task_type = 2;  // unverified
+}
+
+enum AuditStatus {
+  AUDIT_STATUS_AuditStatusUnknown = 0;
+  AUDIT_STATUS_AuditStatusPass = 1;
+  AUDIT_STATUS_AuditStatusFailed = 2;
+  AUDIT_STATUS_AuditStatusReviewing = 3;
+  AUDIT_STATUS_AuditStatusForbidden = 4;
+}
+
+enum AuditTaskType {
+  AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT = 0;
+  AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL = 1;
+}
+
 enum BadgeDisplayType {
   BADGE_DISPLAY_TYPE_BadgeDisplayType_Unknown = 0;
   BADGE_DISPLAY_TYPE_BadgeDisplayType_Image = 1;
@@ -751,6 +769,12 @@ enum CommunitySlotType {
   COMMUNITY_SLOT_TYPE_SLOT_SKIN = 5;
 }
 
+enum ContentSource {
+  CONTENT_SOURCE_ContentSourceUnknown = 0;
+  CONTENT_SOURCE_ContentSourceNormal = 1;
+  CONTENT_SOURCE_ContentSourceCamera = 2;
+}
+
 message CriticalStrikeCardInfo {
   string card_name_key = 1;
   .webcast.data.Image card_image = 2;
@@ -927,6 +951,44 @@ message EmojiResource {
 message Emote {
   string emote_id = 1;
   .webcast.data.Image image = 2;
+  .webcast.data.AuditStatus audit_status = 3;  // unverified
+  string uuid = 4;  // unverified
+  .webcast.data.EmoteType emote_type = 5;  // unverified
+  .webcast.data.ContentSource content_source = 6;  // unverified
+  .webcast.data.EmotePrivateType emote_private_type = 7;  // unverified
+  string package_id = 8;
+  .webcast.data.AuditInfo audit_info = 9;  // unverified
+  .webcast.data.RewardCondition reward_condition = 10;  // unverified
+  .webcast.data.EmoteUploadInfo emote_upload_info = 11;  // unverified
+  int64 create_time = 12;  // unverified
+  .webcast.data.EmoteScene emote_scene = 13;
+}
+
+enum EmotePrivateType {
+  EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_NORMAL = 0;
+  EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_SUB_WAVE = 1;
+  EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_GUESSING = 101;
+}
+
+enum EmoteScene {
+  EMOTE_SCENE_EMOTE_SCENE_SUBSCRIPTION = 0;
+  EMOTE_SCENE_EMOTE_SCENE_GAME = 1;
+  EMOTE_SCENE_EMOTE_SCENE_FANS_CLUB = 2;
+  EMOTE_SCENE_EMOTE_SCENE_SUPER_FAN = 3;
+}
+
+enum EmoteType {
+  EMOTE_TYPE_EmoteTypeNormal = 0;
+  EMOTE_TYPE_EmoteTypeWithSticker = 1;
+  EMOTE_TYPE_EmoteTypeFans = 2;
+  EMOTE_TYPE_EmoteTypeSuperFan = 3;
+}
+
+message EmoteUploadInfo {
+  int64 user_id = 1;  // unverified
+  .webcast.data.UserEmoteUploadSource emote_upload_source = 2;  // unverified
+  .webcast.data.User user_info = 3;  // unverified
+  string user_id_str = 4;  // unverified
 }
 
 message EnigmaBattleExtraInfo {
@@ -2564,6 +2626,13 @@ enum ReserveReplyStatus {
   RESERVE_REPLY_STATUS_ReserveReplyStatusWaitForMe = 1;
 }
 
+enum RewardCondition {
+  REWARD_CONDITION_REWARD_CONDITION_SUBSCRIPTION = 0;
+  REWARD_CONDITION_REWARD_CONDITION_SUB_WAVE_CUSTOM = 1;
+  REWARD_CONDITION_REWARD_CONDITION_FANS_CLUB = 2;
+  REWARD_CONDITION_REWARD_CONDITION_SUPER_FAN = 3;
+}
+
 message RivalExtraInfo {
   enum AnchorLayer {
     ANCHOR_LAYER_AnchorLayerUnknown = 0;
@@ -3646,6 +3715,13 @@ message UserArmies {
   string anchor_id_str = 3;
   int64 host_enigma_score = 4;  // unverified
   int64 host_enigma_uv = 5;  // unverified
+}
+
+enum UserEmoteUploadSource {
+  USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_ANCHOR = 0;
+  USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_SUBSCRIBER = 1;
+  USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_MODERATOR = 2;
+  USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_AI = 3;
 }
 
 // The sender's relation to the host, sent with chat, gift and emote messages.

@@ -592,10 +592,8 @@ pub struct BarrageTypeSubscribeGiftParam {
     #[prost(bool, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub show_gift_sub_count: bool,
-    /// enum GiftSource is not in the web bundles
-    ///
     /// unverified
-    #[prost(int32, tag = "3")]
+    #[prost(enumeration = "GiftSource", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_source: i32,
 }
@@ -1308,7 +1306,7 @@ pub struct ChatMessage {
 pub mod chat_message {
     #[derive(::serde::Serialize)]
     #[non_exhaustive]
-    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+    #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct EmoteWithIndex {
         /// Character position in `content`.
         #[prost(int64, tag = "1")]
@@ -7782,10 +7780,8 @@ pub struct SubNotifyMessage {
     #[prost(bool, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub is_custom: bool,
-    /// enum GiftSource is not in the web bundles
-    ///
     /// unverified
-    #[prost(int32, tag = "11")]
+    #[prost(enumeration = "GiftSource", tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_source: i32,
     /// unverified
@@ -9037,6 +9033,41 @@ impl GiftMessageVersion {
             }
             "GIFT_MESSAGE_VERSION_GIFT_MESSAGE_VERSION_1" => {
                 Some(Self::GiftMessageVersion1)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum GiftSource {
+    GiftSourceUnknown = 0,
+    GiftSourcePlatform = 1,
+    GiftSourceUserBuyRandom = 2,
+    GiftSourceUserBuySpecific = 3,
+}
+impl GiftSource {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::GiftSourceUnknown => "GIFT_SOURCE_GiftSource_Unknown",
+            Self::GiftSourcePlatform => "GIFT_SOURCE_GiftSource_Platform",
+            Self::GiftSourceUserBuyRandom => "GIFT_SOURCE_GiftSource_UserBuyRandom",
+            Self::GiftSourceUserBuySpecific => "GIFT_SOURCE_GiftSource_UserBuySpecific",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "GIFT_SOURCE_GiftSource_Unknown" => Some(Self::GiftSourceUnknown),
+            "GIFT_SOURCE_GiftSource_Platform" => Some(Self::GiftSourcePlatform),
+            "GIFT_SOURCE_GiftSource_UserBuyRandom" => Some(Self::GiftSourceUserBuyRandom),
+            "GIFT_SOURCE_GiftSource_UserBuySpecific" => {
+                Some(Self::GiftSourceUserBuySpecific)
             }
             _ => None,
         }

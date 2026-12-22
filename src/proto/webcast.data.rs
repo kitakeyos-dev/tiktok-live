@@ -299,6 +299,20 @@ pub struct AssetStruct {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct AuditInfo {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub violation_id: i64,
+    /// unverified
+    #[prost(enumeration = "AuditTaskType", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub task_type: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BadgeStruct {
     #[prost(enumeration = "BadgeDisplayType", tag = "1")]
@@ -2135,7 +2149,7 @@ pub struct EmojiResource {
 /// A sticker emote. Not in TikTok's web bundles: read from captured messages.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
-#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Emote {
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
@@ -2143,6 +2157,72 @@ pub struct Emote {
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub image: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
+    /// unverified
+    #[prost(enumeration = "AuditStatus", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub audit_status: i32,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub uuid: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(enumeration = "EmoteType", tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub emote_type: i32,
+    /// unverified
+    #[prost(enumeration = "ContentSource", tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub content_source: i32,
+    /// unverified
+    #[prost(enumeration = "EmotePrivateType", tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub emote_private_type: i32,
+    #[prost(string, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub package_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub audit_info: ::core::option::Option<::prost::alloc::boxed::Box<AuditInfo>>,
+    /// unverified
+    #[prost(enumeration = "RewardCondition", tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reward_condition: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "11")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub emote_upload_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<EmoteUploadInfo>,
+    >,
+    /// unverified
+    #[prost(int64, tag = "12")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub create_time: i64,
+    #[prost(enumeration = "EmoteScene", tag = "13")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub emote_scene: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EmoteUploadInfo {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    /// unverified
+    #[prost(enumeration = "UserEmoteUploadSource", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub emote_upload_source: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user_info: ::core::option::Option<::prost::alloc::boxed::Box<User>>,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user_id_str: ::prost::alloc::string::String,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -10252,6 +10332,69 @@ impl AnchorDecision {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum AuditStatus {
+    AuditStatusUnknown = 0,
+    AuditStatusPass = 1,
+    AuditStatusFailed = 2,
+    AuditStatusReviewing = 3,
+    AuditStatusForbidden = 4,
+}
+impl AuditStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::AuditStatusUnknown => "AUDIT_STATUS_AuditStatusUnknown",
+            Self::AuditStatusPass => "AUDIT_STATUS_AuditStatusPass",
+            Self::AuditStatusFailed => "AUDIT_STATUS_AuditStatusFailed",
+            Self::AuditStatusReviewing => "AUDIT_STATUS_AuditStatusReviewing",
+            Self::AuditStatusForbidden => "AUDIT_STATUS_AuditStatusForbidden",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "AUDIT_STATUS_AuditStatusUnknown" => Some(Self::AuditStatusUnknown),
+            "AUDIT_STATUS_AuditStatusPass" => Some(Self::AuditStatusPass),
+            "AUDIT_STATUS_AuditStatusFailed" => Some(Self::AuditStatusFailed),
+            "AUDIT_STATUS_AuditStatusReviewing" => Some(Self::AuditStatusReviewing),
+            "AUDIT_STATUS_AuditStatusForbidden" => Some(Self::AuditStatusForbidden),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum AuditTaskType {
+    AuditTaskTypeDefault = 0,
+    AuditTaskTypeAppeal = 1,
+}
+impl AuditTaskType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::AuditTaskTypeDefault => "AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT",
+            Self::AuditTaskTypeAppeal => "AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_DEFAULT" => Some(Self::AuditTaskTypeDefault),
+            "AUDIT_TASK_TYPE_AUDIT_TASK_TYPE_APPEAL" => Some(Self::AuditTaskTypeAppeal),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum BadgeDisplayType {
     BadgeDisplayTypeUnknown = 0,
     BadgeDisplayTypeImage = 1,
@@ -11461,6 +11604,36 @@ impl CommunitySlotType {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum ContentSource {
+    ContentSourceUnknown = 0,
+    ContentSourceNormal = 1,
+    ContentSourceCamera = 2,
+}
+impl ContentSource {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::ContentSourceUnknown => "CONTENT_SOURCE_ContentSourceUnknown",
+            Self::ContentSourceNormal => "CONTENT_SOURCE_ContentSourceNormal",
+            Self::ContentSourceCamera => "CONTENT_SOURCE_ContentSourceCamera",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "CONTENT_SOURCE_ContentSourceUnknown" => Some(Self::ContentSourceUnknown),
+            "CONTENT_SOURCE_ContentSourceNormal" => Some(Self::ContentSourceNormal),
+            "CONTENT_SOURCE_ContentSourceCamera" => Some(Self::ContentSourceCamera),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum CycleType {
     CycleTypeUnknown = 0,
     CycleTypeFixedTime = 1,
@@ -11859,6 +12032,114 @@ impl DisplayStatus {
         match value {
             "DISPLAY_STATUS_DisplayStatusNormal" => Some(Self::DisplayStatusNormal),
             "DISPLAY_STATUS_DisplayStatusShadow" => Some(Self::DisplayStatusShadow),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum EmotePrivateType {
+    EmotePrivateTypeNormal = 0,
+    EmotePrivateTypeSubWave = 1,
+    EmotePrivateTypeGuessing = 101,
+}
+impl EmotePrivateType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::EmotePrivateTypeNormal => {
+                "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_NORMAL"
+            }
+            Self::EmotePrivateTypeSubWave => {
+                "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_SUB_WAVE"
+            }
+            Self::EmotePrivateTypeGuessing => {
+                "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_GUESSING"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_NORMAL" => {
+                Some(Self::EmotePrivateTypeNormal)
+            }
+            "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_SUB_WAVE" => {
+                Some(Self::EmotePrivateTypeSubWave)
+            }
+            "EMOTE_PRIVATE_TYPE_EMOTE_PRIVATE_TYPE_GUESSING" => {
+                Some(Self::EmotePrivateTypeGuessing)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum EmoteScene {
+    EmoteSceneSubscription = 0,
+    EmoteSceneGame = 1,
+    EmoteSceneFansClub = 2,
+    EmoteSceneSuperFan = 3,
+}
+impl EmoteScene {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::EmoteSceneSubscription => "EMOTE_SCENE_EMOTE_SCENE_SUBSCRIPTION",
+            Self::EmoteSceneGame => "EMOTE_SCENE_EMOTE_SCENE_GAME",
+            Self::EmoteSceneFansClub => "EMOTE_SCENE_EMOTE_SCENE_FANS_CLUB",
+            Self::EmoteSceneSuperFan => "EMOTE_SCENE_EMOTE_SCENE_SUPER_FAN",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "EMOTE_SCENE_EMOTE_SCENE_SUBSCRIPTION" => Some(Self::EmoteSceneSubscription),
+            "EMOTE_SCENE_EMOTE_SCENE_GAME" => Some(Self::EmoteSceneGame),
+            "EMOTE_SCENE_EMOTE_SCENE_FANS_CLUB" => Some(Self::EmoteSceneFansClub),
+            "EMOTE_SCENE_EMOTE_SCENE_SUPER_FAN" => Some(Self::EmoteSceneSuperFan),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum EmoteType {
+    EmoteTypeNormal = 0,
+    EmoteTypeWithSticker = 1,
+    EmoteTypeFans = 2,
+    EmoteTypeSuperFan = 3,
+}
+impl EmoteType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::EmoteTypeNormal => "EMOTE_TYPE_EmoteTypeNormal",
+            Self::EmoteTypeWithSticker => "EMOTE_TYPE_EmoteTypeWithSticker",
+            Self::EmoteTypeFans => "EMOTE_TYPE_EmoteTypeFans",
+            Self::EmoteTypeSuperFan => "EMOTE_TYPE_EmoteTypeSuperFan",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "EMOTE_TYPE_EmoteTypeNormal" => Some(Self::EmoteTypeNormal),
+            "EMOTE_TYPE_EmoteTypeWithSticker" => Some(Self::EmoteTypeWithSticker),
+            "EMOTE_TYPE_EmoteTypeFans" => Some(Self::EmoteTypeFans),
+            "EMOTE_TYPE_EmoteTypeSuperFan" => Some(Self::EmoteTypeSuperFan),
             _ => None,
         }
     }
@@ -15129,6 +15410,55 @@ impl ReserveReplyStatus {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum RewardCondition {
+    RewardConditionSubscription = 0,
+    RewardConditionSubWaveCustom = 1,
+    RewardConditionFansClub = 2,
+    RewardConditionSuperFan = 3,
+}
+impl RewardCondition {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::RewardConditionSubscription => {
+                "REWARD_CONDITION_REWARD_CONDITION_SUBSCRIPTION"
+            }
+            Self::RewardConditionSubWaveCustom => {
+                "REWARD_CONDITION_REWARD_CONDITION_SUB_WAVE_CUSTOM"
+            }
+            Self::RewardConditionFansClub => {
+                "REWARD_CONDITION_REWARD_CONDITION_FANS_CLUB"
+            }
+            Self::RewardConditionSuperFan => {
+                "REWARD_CONDITION_REWARD_CONDITION_SUPER_FAN"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "REWARD_CONDITION_REWARD_CONDITION_SUBSCRIPTION" => {
+                Some(Self::RewardConditionSubscription)
+            }
+            "REWARD_CONDITION_REWARD_CONDITION_SUB_WAVE_CUSTOM" => {
+                Some(Self::RewardConditionSubWaveCustom)
+            }
+            "REWARD_CONDITION_REWARD_CONDITION_FANS_CLUB" => {
+                Some(Self::RewardConditionFansClub)
+            }
+            "REWARD_CONDITION_REWARD_CONDITION_SUPER_FAN" => {
+                Some(Self::RewardConditionSuperFan)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum StickerAssetVariant {
     StickerAssetVariantUnknown = 0,
     StickerAssetVariantNormal = 1,
@@ -15972,6 +16302,55 @@ impl TopicActionType {
             }
             "TOPIC_ACTION_TYPE_TOPIC_ACTION_TYPE_FOLLOW" => {
                 Some(Self::TopicActionTypeFollow)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum UserEmoteUploadSource {
+    EmoteUploadSourceAnchor = 0,
+    EmoteUploadSourceSubscriber = 1,
+    EmoteUploadSourceModerator = 2,
+    EmoteUploadSourceAi = 3,
+}
+impl UserEmoteUploadSource {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::EmoteUploadSourceAnchor => {
+                "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_ANCHOR"
+            }
+            Self::EmoteUploadSourceSubscriber => {
+                "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_SUBSCRIBER"
+            }
+            Self::EmoteUploadSourceModerator => {
+                "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_MODERATOR"
+            }
+            Self::EmoteUploadSourceAi => {
+                "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_AI"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_ANCHOR" => {
+                Some(Self::EmoteUploadSourceAnchor)
+            }
+            "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_SUBSCRIBER" => {
+                Some(Self::EmoteUploadSourceSubscriber)
+            }
+            "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_MODERATOR" => {
+                Some(Self::EmoteUploadSourceModerator)
+            }
+            "USER_EMOTE_UPLOAD_SOURCE_EMOTE_UPLOAD_SOURCE_AI" => {
+                Some(Self::EmoteUploadSourceAi)
             }
             _ => None,
         }

@@ -1,6 +1,6 @@
 [package]
 name = "tiktok-live"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Listen to TikTok LIVE events (chat, gifts, likes, joins, follows...) over the webcast WebSocket"
