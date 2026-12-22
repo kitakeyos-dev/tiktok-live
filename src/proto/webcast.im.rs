@@ -3719,6 +3719,28 @@ pub struct LeaveJoinGroupContent {
         >,
     >,
 }
+/// Level change of a user; meaning inferred from the names, never seen in captures.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LevelUpMessage {
+    /// unverified
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    /// unverified
+    #[prost(message, required, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user: super::data::User,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pre_level: i32,
+    /// unverified
+    #[prost(int32, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub current_level: i32,
+}
 /// Likes from one viewer.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]

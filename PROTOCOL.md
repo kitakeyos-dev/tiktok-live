@@ -78,9 +78,9 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 **Schema.** TikTok's web client ships its protobuf schema as protobufjs JSON descriptors inside the tiktok.com/live
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
-message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `QuestionNewMessage`,
-`SubNotifyMessage`) and everything they reference: about 580 messages, 3,300 fields, 220 enums. Fields that never
-occurred in the captures are marked `// unverified`; known meanings are written as comments.
+message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 580 messages, 3,300 fields, 220 enums.
+Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside

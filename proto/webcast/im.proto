@@ -1190,6 +1190,14 @@ message LeaveJoinGroupContent {
   .tikcast.linkmic.common.MigrationDetails migration_details = 7;  // unverified
 }
 
+// Level change of a user; meaning inferred from the names, never seen in captures.
+message LevelUpMessage {
+  .webcast.im.Common common = 1;  // unverified
+  .webcast.data.User user = 2;  // unverified
+  int32 pre_level = 3;  // unverified
+  int32 current_level = 4;  // unverified
+}
+
 // Likes from one viewer.
 message LikeMessage {
   .webcast.im.Common common = 1;

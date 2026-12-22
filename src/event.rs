@@ -121,6 +121,8 @@ events! {
     GoalUpdate(GoalUpdateMessage) = "goalUpdate",
     ImDelete(ImDeleteMessage) = "imDelete",
     InRoomBanner(InRoomBannerMessage) = "inRoomBanner",
+    /// Level change of a user; meaning inferred from the names, never seen in captures. See also [`Event::Barrage`].
+    LevelUp(LevelUpMessage) = "levelUp",
     Like(LikeMessage) = "like",
     LinkLayer(LinkLayerMessage) = "linkLayer",
     Link(LinkMessage) = "link",
