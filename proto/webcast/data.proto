@@ -1834,7 +1834,7 @@ message Image {
   string avg_color = 5;
   int32 image_type = 6;
   string open_web_url = 7;
-  .webcast.data.Image.Content content = 8;  // unverified
+  .webcast.data.Image.Content content = 8;
   bool is_animated = 9;  // unverified
 }
 
@@ -2325,6 +2325,21 @@ enum MatchTitleBarTriggerType {
   MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_TITLE_BAR_TRIGGER_TYPE_MATCH_PUNISH_ONGOING = 4;
 }
 
+message MemberRankInfo {
+  enum MemberRankState {
+    MEMBER_RANK_STATE_MEMBER_RANK_STATE_UNKNOWN = 0;
+    MEMBER_RANK_STATE_MEMBER_RANK_STATE_NORMAL = 1;
+    MEMBER_RANK_STATE_MEMBER_RANK_STATE_PERFORM = 2;
+    MEMBER_RANK_STATE_MEMBER_RANK_STATE_HIDDEN = 3;
+  }
+  int64 user_id = 1;
+  // PERFORM (2) moves from member to member: whose turn it is.
+  .webcast.data.MemberRankInfo.MemberRankState state = 2;
+  int64 rank = 3;
+  int64 points = 4;
+  string user_id_str = 5;  // unverified
+}
+
 message MsgFilter {
   bool is_gifter = 1;  // unverified
   bool is_subscribed_to_anchor = 2;  // unverified
@@ -2461,6 +2476,13 @@ message PerceptionDialogInfo {
 message PerceptionFeedbackOption {
   int64 id = 1;  // unverified
   string content_key = 2;  // unverified
+}
+
+message PerformCountdown {
+  int64 user_id = 1;  // unverified
+  int64 start = 2;  // unverified
+  int64 end = 3;  // unverified
+  bool auto_unperform = 4;  // unverified
 }
 
 enum Position {
@@ -3218,11 +3240,11 @@ message User {
     .webcast.data.PrivilegeLogExtra profile_privilege_log_extra = 6;
     string avatar_background_color = 7;
     string avatar_background_border_color = 8;
-    string name_starling_key = 9;  // unverified
+    string name_starling_key = 9;
     string desc_starling_key = 10;  // unverified
     string name = 11;  // unverified
     string description = 12;  // unverified
-    bool is_taller_avatar_background = 13;  // unverified
+    bool is_taller_avatar_background = 13;
   }
   message ComboBadgeInfo {
     .webcast.data.Image icon = 1;  // unverified

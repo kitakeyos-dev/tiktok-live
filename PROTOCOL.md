@@ -79,13 +79,14 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 580 messages, 3,300 fields, 220 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 600 messages, 3,400 fields, 220 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,441 messages of 39 methods from four
-channels, no mismatch. (The extraction and check scripts read TikTok's bundles and are not part of this repository.)
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,807 messages of 43 methods from five
+channels, no wrong type and one unknown number (`EnvelopeMessage.EnvelopeInfo` 19). (The extraction
+and check scripts read TikTok's bundles and are not part of this repository.)
 
 Meanings checked against real messages:
 
@@ -98,6 +99,13 @@ Meanings checked against real messages:
   `repeat_end` is 1 on the streak's last message; `group_id` is the same for the whole streak.
 - `SocialMessage.common.display_text.key` tells follow (`..._follow_...`), share (`..._share`) and repost apart.
 - `ControlMessage.action` 3: the LIVE ended.
+- Method `WebcastRoomPinMessage` carries type `PinMessage`, the only method whose type has another name.
+  `pin_msg_id` equals its own `common.msg_id`, not the id of the pinned message; `display_duration` was always 60.
+- `UnauthorizedMemberMessage`: a viewer who is not logged in joined; the name is `nick_name_prefix` (`Viewer%s`)
+  filled with `nick_name` (digits).
+- Group LIVE: `GiftMessage.to_member_id` / `to_member_nickname` name the member a gift is for;
+  `GroupLiveMemberNotifyMessage` lists the members; `CompetitionRankListMessage` ranks them (`competition_type` 54,
+  `GroupRankList`), and the entry with `state` 2 (perform) moves from member to member.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

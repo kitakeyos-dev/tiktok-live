@@ -83,6 +83,8 @@ macro_rules! events {
                 let m = im::ControlMessage::decode(b).ok()?;
                 return Some(if m.action == 3 { Event::Ended } else { Event::Control(Box::new(m)) });
             }
+            // The one method whose type has another name.
+            let name = if name == "RoomPinMessage" { "PinMessage" } else { name };
             // prost spells some names differently ("AISummaryMessage" -> AiSummaryMessage).
             $(if name.eq_ignore_ascii_case(stringify!($ty)) {
                 return Some(Event::$variant(Box::new(im::$ty::decode(b).ok()?)));
@@ -103,6 +105,8 @@ events! {
     Barrage(BarrageMessage) = "barrage",
     BattleGameplay(BattleGameplayMessage) = "battleGameplay",
     Chat(ChatMessage) = "chat",
+    /// Ranking of a competition between the members of a group LIVE.
+    CompetitionRankList(CompetitionRankListMessage) = "competitionRankList",
     /// Room control other than the end of the LIVE (which is [`Event::Ended`]).
     Control(ControlMessage) = "control",
     EmoteChat(EmoteChatMessage) = "emoteChat",
@@ -119,6 +123,8 @@ events! {
     Gift(GiftMessage) = "gift",
     GiftPanelUpdate(GiftPanelUpdateMessage) = "giftPanelUpdate",
     GoalUpdate(GoalUpdateMessage) = "goalUpdate",
+    /// Members of a group LIVE.
+    GroupLiveMemberNotify(GroupLiveMemberNotifyMessage) = "groupLiveMemberNotify",
     ImDelete(ImDeleteMessage) = "imDelete",
     InRoomBanner(InRoomBannerMessage) = "inRoomBanner",
     /// Level change of a user; meaning inferred from the names, never seen in captures. See also [`Event::Barrage`].
@@ -143,12 +149,16 @@ events! {
     PrivilegeAdvance(PrivilegeAdvanceMessage) = "privilegeAdvance",
     QuestionNew(QuestionNewMessage) = "questionNew",
     Room(RoomMessage) = "room",
+    /// A message was pinned in the chat, or unpinned: see `action`.
+    RoomPin(PinMessage) = "roomPin",
     /// Periodic audience update: viewers now, total, top gifters.
     RoomUserSeq(RoomUserSeqMessage) = "roomUserSeq",
     /// Follow, share, repost: see [`SocialMessage::is_follow`](crate::SocialMessage::is_follow).
     Social(SocialMessage) = "social",
     /// Someone subscribed (Super Fan).
     SubNotify(SubNotifyMessage) = "subNotify",
+    /// A viewer who is not logged in joined; logged-in viewers arrive as [`Event::Member`].
+    UnauthorizedMember(UnauthorizedMemberMessage) = "unauthorizedMember",
     UpdateShareRevenueNotice(UpdateShareRevenueNoticeMessage) = "updateShareRevenueNotice",
 }
 
@@ -268,6 +278,12 @@ mod tests {
         let Event::Unknown { method, fields } = &ev else { panic!() };
         assert_eq!(method, "WebcastSomethingNew");
         assert_eq!(*fields, json!({ "1": 150, "2": "hi", "3": { "1": 7 }, "4": [1, 2] }));
+    }
+
+    #[test]
+    fn room_pin_is_typed() {
+        let b = im::PinMessage { pin_msg_id: 7, ..Default::default() }.encode_to_vec();
+        assert!(matches!(Event::from_message("WebcastRoomPinMessage", &b), Event::RoomPin(m) if m.pin_msg_id == 7));
     }
 
     #[test]

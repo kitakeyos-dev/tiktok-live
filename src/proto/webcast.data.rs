@@ -4315,7 +4315,6 @@ pub struct Image {
     #[prost(string, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub open_web_url: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub content: ::core::option::Option<::prost::alloc::boxed::Box<image::Content>>,
@@ -5302,6 +5301,91 @@ pub struct MatchTitleBarTrigger {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct MemberRankInfo {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    /// PERFORM (2) moves from member to member: whose turn it is.
+    #[prost(enumeration = "member_rank_info::MemberRankState", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub state: i32,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub rank: i64,
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub points: i64,
+    /// unverified
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user_id_str: ::prost::alloc::string::String,
+}
+/// Nested message and enum types in `MemberRankInfo`.
+pub mod member_rank_info {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum MemberRankState {
+        MemberRankStateUnknown = 0,
+        MemberRankStateNormal = 1,
+        MemberRankStatePerform = 2,
+        MemberRankStateHidden = 3,
+    }
+    impl MemberRankState {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::MemberRankStateUnknown => {
+                    "MEMBER_RANK_STATE_MEMBER_RANK_STATE_UNKNOWN"
+                }
+                Self::MemberRankStateNormal => {
+                    "MEMBER_RANK_STATE_MEMBER_RANK_STATE_NORMAL"
+                }
+                Self::MemberRankStatePerform => {
+                    "MEMBER_RANK_STATE_MEMBER_RANK_STATE_PERFORM"
+                }
+                Self::MemberRankStateHidden => {
+                    "MEMBER_RANK_STATE_MEMBER_RANK_STATE_HIDDEN"
+                }
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "MEMBER_RANK_STATE_MEMBER_RANK_STATE_UNKNOWN" => {
+                    Some(Self::MemberRankStateUnknown)
+                }
+                "MEMBER_RANK_STATE_MEMBER_RANK_STATE_NORMAL" => {
+                    Some(Self::MemberRankStateNormal)
+                }
+                "MEMBER_RANK_STATE_MEMBER_RANK_STATE_PERFORM" => {
+                    Some(Self::MemberRankStatePerform)
+                }
+                "MEMBER_RANK_STATE_MEMBER_RANK_STATE_HIDDEN" => {
+                    Some(Self::MemberRankStateHidden)
+                }
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MsgFilter {
     /// unverified
@@ -5564,6 +5648,28 @@ pub struct PerceptionFeedbackOption {
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub content_key: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PerformCountdown {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub start: i64,
+    /// unverified
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end: i64,
+    /// unverified
+    #[prost(bool, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub auto_unperform: bool,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -8151,7 +8257,6 @@ pub mod user {
         #[prost(string, tag = "8")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub avatar_background_border_color: ::prost::alloc::string::String,
-        /// unverified
         #[prost(string, tag = "9")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub name_starling_key: ::prost::alloc::string::String,
@@ -8167,7 +8272,6 @@ pub mod user {
         #[prost(string, tag = "12")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub description: ::prost::alloc::string::String,
-        /// unverified
         #[prost(bool, tag = "13")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub is_taller_avatar_background: bool,

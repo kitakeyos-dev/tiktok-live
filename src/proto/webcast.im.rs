@@ -89,6 +89,90 @@ pub struct AnimationData {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct AnnouncementEvent {
+    /// unverified
+    #[prost(enumeration = "announcement_event::AnnouncementType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub announcement_type: i32,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    /// unverified
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub start: i64,
+    /// unverified
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end: i64,
+}
+/// Nested message and enum types in `AnnouncementEvent`.
+pub mod announcement_event {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum AnnouncementType {
+        AnnouncementTypeUnknown = 0,
+        AnnouncementTypeEliminate = 1,
+        AnnouncementTypeEndgame = 2,
+        AnnouncementTypeResurrect = 3,
+    }
+    impl AnnouncementType {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::AnnouncementTypeUnknown => {
+                    "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_UNKNOWN"
+                }
+                Self::AnnouncementTypeEliminate => {
+                    "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ELIMINATE"
+                }
+                Self::AnnouncementTypeEndgame => {
+                    "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ENDGAME"
+                }
+                Self::AnnouncementTypeResurrect => {
+                    "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_RESURRECT"
+                }
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_UNKNOWN" => {
+                    Some(Self::AnnouncementTypeUnknown)
+                }
+                "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ELIMINATE" => {
+                    Some(Self::AnnouncementTypeEliminate)
+                }
+                "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ENDGAME" => {
+                    Some(Self::AnnouncementTypeEndgame)
+                }
+                "ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_RESURRECT" => {
+                    Some(Self::AnnouncementTypeResurrect)
+                }
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ApplyBizContent {
     /// unverified
@@ -1507,6 +1591,45 @@ pub struct Common {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub dispatch_strategy: i32,
 }
+/// Ranking of a competition between the members of a group LIVE.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionRankListMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub host_user_id: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub data_version: i64,
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub competition_id: i64,
+    #[prost(message, repeated, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub member_rank_info: ::prost::alloc::vec::Vec<super::data::MemberRankInfo>,
+    /// unverified
+    #[prost(message, repeated, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub annonuncement_events: ::prost::alloc::vec::Vec<AnnouncementEvent>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub perform_countdown: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::PerformCountdown>,
+    >,
+    #[prost(enumeration = "super::data::BattleType", tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub competition_type: i32,
+    #[prost(int32, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub max_display_count: i32,
+}
 /// Room control.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -2424,15 +2547,13 @@ pub struct GiftMessage {
     #[prost(bool, tag = "44")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub multi_generate_message: bool,
-    /// unverified
+    /// In a group LIVE: the member the gift is for.
     #[prost(string, tag = "45")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub to_member_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int64, tag = "46")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub to_member_id_int: i64,
-    /// unverified
     #[prost(string, tag = "47")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub to_member_nickname: ::prost::alloc::string::String,
@@ -2863,6 +2984,22 @@ pub struct GroupChangeContent {
     pub linked_user_ui_positions: ::prost::alloc::vec::Vec<
         ::prost::alloc::string::String,
     >,
+}
+/// Members of a group LIVE (several streamers sharing one channel).
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GroupLiveMemberNotifyMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub host_user_id: i64,
+    #[prost(message, repeated, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub member_info: ::prost::alloc::vec::Vec<MemberInfo>,
 }
 /// Chat messages to take down.
 #[derive(::serde::Serialize)]
@@ -5841,6 +5978,24 @@ pub mod marquee_announcement_message {
         >,
     }
 }
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct MemberInfo {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    #[prost(bool, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub is_staged: bool,
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub nickname: ::prost::alloc::string::String,
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub avatar: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Image>>,
+}
 /// A viewer joined.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -5856,7 +6011,6 @@ pub struct MemberMessage {
     #[prost(int64, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub member_count: i64,
-    /// unverified
     #[prost(message, optional, boxed, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub operator: ::core::option::Option<::prost::alloc::boxed::Box<super::data::User>>,
@@ -6647,6 +6801,97 @@ pub struct PermitJoinGroupContent {
         ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::LayoutData>,
     >,
 }
+/// A message pinned in the chat; arrives as method "WebcastRoomPinMessage".
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PinMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub chat_message: ::core::option::Option<::prost::alloc::boxed::Box<ChatMessage>>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub social_message: ::core::option::Option<
+        ::prost::alloc::boxed::Box<SocialMessage>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub gift_message: ::core::option::Option<::prost::alloc::boxed::Box<GiftMessage>>,
+    #[prost(string, tag = "30")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub method: ::prost::alloc::string::String,
+    /// Milliseconds since the Unix epoch.
+    #[prost(int64, tag = "31")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pin_time: i64,
+    /// Who pinned it.
+    #[prost(message, optional, boxed, tag = "32")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub operator: ::core::option::Option<::prost::alloc::boxed::Box<super::data::User>>,
+    #[prost(enumeration = "pin_message::ActionType", tag = "33")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub action: i32,
+    #[prost(int64, tag = "34")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub display_duration: i64,
+    /// Same as this message's `common.msg_id`, not the id of the pinned message.
+    #[prost(int64, tag = "35")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub pin_msg_id: i64,
+    /// unverified
+    #[prost(string, tag = "36")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub ec_streamer_key: ::prost::alloc::string::String,
+}
+/// Nested message and enum types in `PinMessage`.
+pub mod pin_message {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum ActionType {
+        Unkown = 0,
+        Pin = 1,
+        PinCancel = 2,
+    }
+    impl ActionType {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::Unkown => "ACTION_TYPE_Unkown",
+                Self::Pin => "ACTION_TYPE_Pin",
+                Self::PinCancel => "ACTION_TYPE_PinCancel",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "ACTION_TYPE_Unkown" => Some(Self::Unkown),
+                "ACTION_TYPE_Pin" => Some(Self::Pin),
+                "ACTION_TYPE_PinCancel" => Some(Self::PinCancel),
+                _ => None,
+            }
+        }
+    }
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -7256,7 +7501,6 @@ pub mod public_area_message_common {
         #[prost(int64, tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub comment_cnt: i64,
-        /// unverified
         #[prost(int64, tag = "3")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub share_cnt: i64,
@@ -7839,6 +8083,39 @@ pub struct SupportedActionsWrapper {
     #[prost(bool, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub value: bool,
+}
+/// A viewer who is not logged in joined.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct UnauthorizedMemberMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int32, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub action: i32,
+    /// Template for the name shown: "Viewer%s", filled with `nick_name`.
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub nick_name_prefix: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::Text>,
+    >,
+    /// Digits, e.g. "889982".
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub nick_name: ::prost::alloc::string::String,
+    #[prost(message, optional, boxed, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enter_text: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::Text>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub public_area_common: ::core::option::Option<
+        ::prost::alloc::boxed::Box<PublicAreaMessageCommon>,
+    >,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]

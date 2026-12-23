@@ -49,6 +49,19 @@ message AnimationData {
   int64 right_offset = 5;
 }
 
+message AnnouncementEvent {
+  enum AnnouncementType {
+    ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_UNKNOWN = 0;
+    ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ELIMINATE = 1;
+    ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ENDGAME = 2;
+    ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_RESURRECT = 3;
+  }
+  .webcast.im.AnnouncementEvent.AnnouncementType announcement_type = 1;  // unverified
+  int64 user_id = 2;  // unverified
+  int64 start = 3;  // unverified
+  int64 end = 4;  // unverified
+}
+
 message ApplyBizContent {
   .webcast.data.User user = 1;  // unverified
 }
@@ -498,6 +511,19 @@ message Common {
   .webcast.im.IMDispatchStrategy dispatch_strategy = 26;
 }
 
+// Ranking of a competition between the members of a group LIVE.
+message CompetitionRankListMessage {
+  .webcast.im.Common common = 1;
+  int64 host_user_id = 2;
+  int64 data_version = 3;
+  int64 competition_id = 4;
+  repeated .webcast.data.MemberRankInfo member_rank_info = 5;
+  repeated .webcast.im.AnnouncementEvent annonuncement_events = 6;  // unverified
+  .webcast.data.PerformCountdown perform_countdown = 7;  // unverified
+  .webcast.data.BattleType competition_type = 8;
+  int32 max_display_count = 9;
+}
+
 enum ContentInviteSource {
   CONTENT_INVITE_SOURCE_INVITE_SOURCE_UNKNOWN = 0;
   CONTENT_INVITE_SOURCE_INVITE_SOURCE_PANEL_GOLIVE = 1;
@@ -867,9 +893,10 @@ message GiftMessage {
   string signature = 42;
   string signature_version = 43;
   bool multi_generate_message = 44;  // unverified
-  string to_member_id = 45;  // unverified
-  int64 to_member_id_int = 46;  // unverified
-  string to_member_nickname = 47;  // unverified
+  // In a group LIVE: the member the gift is for.
+  string to_member_id = 45;
+  int64 to_member_id_int = 46;
+  string to_member_nickname = 47;
   .webcast.im.GiftMessage.InteractiveGiftInfo interactive_gift_info = 48;  // unverified
   int64 display_duration_ms = 49;  // unverified
   .webcast.data.Text display_text_for_sender = 50;  // unverified
@@ -963,6 +990,13 @@ message GoalUpdateMessage {
 message GroupChangeContent {
   .tikcast.linkmic.common.GroupChannelAllUser group_user = 1;
   repeated string linked_user_ui_positions = 2;  // unverified
+}
+
+// Members of a group LIVE (several streamers sharing one channel).
+message GroupLiveMemberNotifyMessage {
+  .webcast.im.Common common = 1;
+  int64 host_user_id = 2;
+  repeated .webcast.im.MemberInfo member_info = 3;
 }
 
 enum HitABStatus {
@@ -1834,6 +1868,13 @@ message MarqueeAnnouncementMessage {
   repeated .webcast.im.MarqueeAnnouncementMessage.MessageEntity message_entity = 3;
 }
 
+message MemberInfo {
+  int64 user_id = 1;
+  bool is_staged = 2;
+  string nickname = 3;
+  .webcast.data.Image avatar = 4;
+}
+
 // A viewer joined.
 message MemberMessage {
   message EffectConfig {
@@ -1851,7 +1892,7 @@ message MemberMessage {
   .webcast.data.User user = 2;
   // Viewers in the room now.
   int64 member_count = 3;
-  .webcast.data.User operator = 4;  // unverified
+  .webcast.data.User operator = 4;
   bool is_set_to_admin = 5;  // unverified
   bool is_top_user = 6;  // unverified
   int64 rank_score = 7;  // unverified
@@ -2091,6 +2132,29 @@ message PermitJoinGroupContent {
   .tikcast.linkmic.common.LayoutData cross_room_layout = 9;  // unverified
 }
 
+// A message pinned in the chat; arrives as method "WebcastRoomPinMessage".
+message PinMessage {
+  enum actionType {
+    ACTION_TYPE_Unkown = 0;
+    ACTION_TYPE_Pin = 1;
+    ACTION_TYPE_PinCancel = 2;
+  }
+  .webcast.im.Common common = 1;
+  .webcast.im.ChatMessage chat_message = 2;
+  .webcast.im.SocialMessage social_message = 3;  // unverified
+  .webcast.im.GiftMessage gift_message = 4;  // unverified
+  string method = 30;
+  // Milliseconds since the Unix epoch.
+  int64 pin_time = 31;
+  // Who pinned it.
+  .webcast.data.User operator = 32;
+  .webcast.im.PinMessage.actionType action = 33;
+  int64 display_duration = 34;
+  // Same as this message's `common.msg_id`, not the id of the pinned message.
+  int64 pin_msg_id = 35;
+  string ec_streamer_key = 36;  // unverified
+}
+
 message PrivilegeAdvanceMessage {
   .webcast.im.Common common = 1;
   .webcast.im.NotifyMessage notify = 2;
@@ -2206,7 +2270,7 @@ message PublicAreaMessageCommon {
   message UserInteractionInfo {
     int64 like_cnt = 1;
     int64 comment_cnt = 2;
-    int64 share_cnt = 3;  // unverified
+    int64 share_cnt = 3;
   }
   int64 scroll_gap_count = 1;
   int64 anchor_scroll_gap_count = 2;  // unverified
@@ -2425,6 +2489,18 @@ enum SubscribingStatus {
 message SupportedActionsWrapper {
   int64 key = 1;  // unverified
   bool value = 2;  // unverified
+}
+
+// A viewer who is not logged in joined.
+message UnauthorizedMemberMessage {
+  .webcast.im.Common common = 1;
+  int32 action = 2;
+  // Template for the name shown: "Viewer%s", filled with `nick_name`.
+  .webcast.data.Text nick_name_prefix = 3;
+  // Digits, e.g. "889982".
+  string nick_name = 4;
+  .webcast.data.Text enter_text = 5;
+  .webcast.im.PublicAreaMessageCommon public_area_common = 6;  // unverified
 }
 
 message UpdateShareRevenueContent {
