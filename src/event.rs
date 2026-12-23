@@ -150,6 +150,8 @@ events! {
     MarqueeAnnouncement(MarqueeAnnouncementMessage) = "marqueeAnnouncement",
     /// A viewer joined.
     Member(MemberMessage) = "member",
+    /// TikTok Shop in the LIVE: `action_type` 1 shows a product card, 4 is a stock change.
+    OecLiveShopping(OecLiveShoppingMessage) = "oecLiveShopping",
     PrivilegeAdvance(PrivilegeAdvanceMessage) = "privilegeAdvance",
     QuestionNew(QuestionNewMessage) = "questionNew",
     Room(RoomMessage) = "room",

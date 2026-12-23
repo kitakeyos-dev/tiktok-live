@@ -46,6 +46,18 @@ pub struct AiSummaryMessage {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct AddToCartButton {
+    #[prost(enumeration = "AddToCartButtonStatus", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub status: i32,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub click_hint_starling: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AnchorLeftCardRefundNotice {
     /// unverified
@@ -91,7 +103,6 @@ pub struct AnimationData {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AnnouncementEvent {
-    /// unverified
     #[prost(enumeration = "announcement_event::AnnouncementType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub announcement_type: i32,
@@ -100,11 +111,9 @@ pub struct AnnouncementEvent {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub user_id: i64,
-    /// unverified
     #[prost(int64, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub start: i64,
-    /// unverified
     #[prost(int64, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub end: i64,
@@ -198,6 +207,23 @@ pub struct ApplyContent {
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub applier_linker_session_id: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct AtmosphereTagInfo {
+    /// unverified
+    #[prost(enumeration = "AtmosphereTagType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub tag_type: i32,
+    /// unverified
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub atmosphere_tags: ::prost::alloc::vec::Vec<ProductAtmosphereTag>,
+    /// unverified
+    #[prost(message, repeated, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pin_atmosphere_tags: ::prost::alloc::vec::Vec<ProductAtmosphereTag>,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -1089,6 +1115,55 @@ pub struct BattleUserInfoWrapper {
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct BillboardDisplayResult {
+    /// unverified
+    #[prost(enumeration = "BillboardType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_type: i32,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(enumeration = "DisplayResult", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub display_result: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BillboardInfo {
+    /// unverified
+    #[prost(enumeration = "BillboardType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_type: i32,
+    /// unverified
+    #[prost(string, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub source_from: i32,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub born_time_ms: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(enumeration = "BillboardVersion", tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_version: i32,
+    /// unverified
+    #[prost(map = "string, string", tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub da_info: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        ::prost::alloc::string::String,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BizLayoutExtra {
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
@@ -1171,6 +1246,47 @@ pub mod business_content {
         #[prost(message, tag = "200")]
         CohostContent(super::CohostContent),
     }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CampaignBannerDisplay {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub image_url: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(bool, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub campaign_banner_is_display: bool,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub source_from: i32,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub born_time_ms: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(enumeration = "BillboardVersion", tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_version: i32,
+    /// unverified
+    #[prost(map = "string, string", tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub da_info: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        ::prost::alloc::string::String,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CampaignBannerDisplayResult {
+    /// unverified
+    #[prost(enumeration = "DisplayResult", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub campaign_banner_display_result: i32,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -1630,7 +1746,6 @@ pub struct CompetitionRankListMessage {
     #[prost(message, repeated, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub member_rank_info: ::prost::alloc::vec::Vec<super::data::MemberRankInfo>,
-    /// unverified
     #[prost(message, repeated, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub annonuncement_events: ::prost::alloc::vec::Vec<AnnouncementEvent>,
@@ -1765,6 +1880,28 @@ pub struct CreateChannelContent {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub owner_linker_session_id: ::prost::alloc::string::String,
 }
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DelayParam {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub min_delay_ms: i64,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub max_delay_ms: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct DispersionInfo {
+    #[prost(enumeration = "DispersionPath", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub dispersion_path: i32,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub delay_param: ::core::option::Option<::prost::alloc::boxed::Box<DelayParam>>,
+}
 /// Emotes sent on their own (Super Fan stickers).
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -1794,6 +1931,28 @@ pub struct EmoteChatMessage {
     pub user_identity: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::UserIdentity>,
     >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EnhancementText {
+    /// unverified
+    #[prost(enumeration = "FlashSaleEnhancementTextType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub r#type: i32,
+    /// unverified
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub placeholder_info: ::prost::alloc::vec::Vec<PlaceholderInfo>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EnhancementTextInfo {
+    /// unverified
+    #[prost(message, repeated, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enhancement_texts: ::prost::alloc::vec::Vec<EnhancementText>,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -2257,6 +2416,115 @@ pub struct FinishChannelContent {
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub finish_reason: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct FlashSaleAtmosphere {
+    /// unverified
+    #[prost(enumeration = "LiveFlashSaleStatus", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub status: i32,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub start_time: i64,
+    /// unverified
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end_time: i64,
+    /// unverified
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub preheat_time: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enhancement_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<FlashSaleEnhancementInfo>,
+    >,
+    /// unverified
+    #[prost(int32, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pdp_viewer_count: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct FlashSaleAtmosphereInfo {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub activity_id: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub flash_sale_atmosphere: ::core::option::Option<
+        ::prost::alloc::boxed::Box<FlashSaleAtmosphere>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub flash_sale_stock: ::core::option::Option<
+        ::prost::alloc::boxed::Box<FlashSaleStock>,
+    >,
+    /// unverified
+    #[prost(bool, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pinned_product: bool,
+    /// unverified
+    #[prost(bool, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub live_only_channel: bool,
+    /// unverified
+    #[prost(enumeration = "CreatorLimitType", tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub creator_limit_type: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct FlashSaleEnhancementInfo {
+    /// unverified
+    #[prost(enumeration = "FlashSaleActivityStockShowStatus", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub stock_show_status: i32,
+    /// unverified
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub buyer_infos: ::prost::alloc::vec::Vec<UserInfo>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enhancement_text_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<EnhancementTextInfo>,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct FlashSaleStock {
+    /// unverified
+    #[prost(enumeration = "LiveFlashSaleActivityStockStatus", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub activity_stock_status: i32,
+    /// unverified
+    #[prost(int32, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub activity_stock: i32,
+    /// unverified
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub activity_stock_text: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int32, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub total_stock: i32,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -3034,6 +3302,27 @@ pub struct ImDeleteMessage {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::ids_as_strings")]
     pub delete_user_ids: ::prost::alloc::vec::Vec<i64>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct Img {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub key: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int32, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub width: i32,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub height: i32,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub url: ::prost::alloc::string::String,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -6032,6 +6321,19 @@ pub struct LiveIntroMessage {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct LivePermissionInfo {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end_time: i64,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reason: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MarqueeAnnouncementMessage {
     #[prost(message, optional, boxed, tag = "1")]
@@ -6177,7 +6479,6 @@ pub struct MemberMessage {
     #[prost(string, tag = "23")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub user_share_type: ::prost::alloc::string::String,
-    /// unverified
     #[prost(enumeration = "DisplayStyle", tag = "24")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub display_style: i32,
@@ -6572,6 +6873,263 @@ pub mod notify_message {
         pub content_list: ::core::option::Option<
             ::prost::alloc::boxed::Box<ContentList>,
         >,
+    }
+}
+/// TikTok Shop in the LIVE: a product card shown, stock or price changed, ... `action_type` tells which.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct OecLiveShoppingMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(enumeration = "oec_live_shopping_message::ActionType", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub action_type: i32,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub live_product_number: i32,
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pop_product: ::core::option::Option<::prost::alloc::boxed::Box<PopProduct>>,
+    #[prost(message, optional, boxed, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub trace_info: ::core::option::Option<::prost::alloc::boxed::Box<TraceInfo>>,
+    /// unverified
+    #[prost(message, repeated, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub hot_tags: ::prost::alloc::vec::Vec<ProductHotTag>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub atmosphere_tag_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<AtmosphereTagInfo>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub live_permission_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<LivePermissionInfo>,
+    >,
+    #[prost(message, optional, boxed, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_snap_shot: ::core::option::Option<
+        ::prost::alloc::boxed::Box<ProductSnapShot>,
+    >,
+    /// unverified
+    #[prost(int64, tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pin_card_delay_time: i64,
+    /// unverified
+    #[prost(message, repeated, tag = "11")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub flash_sale_atmosphere_info: ::prost::alloc::vec::Vec<FlashSaleAtmosphereInfo>,
+    #[prost(enumeration = "CardType", tag = "12")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub card_type: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "13")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<BillboardInfo>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "14")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub billboard_display_result: ::core::option::Option<
+        ::prost::alloc::boxed::Box<BillboardDisplayResult>,
+    >,
+    #[prost(message, repeated, tag = "15")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub dispersion_info: ::prost::alloc::vec::Vec<DispersionInfo>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "16")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub promotion_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<PromotionInfo>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "17")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub campaign_banner_display_result: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CampaignBannerDisplayResult>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "18")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub campaign_banner_display: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CampaignBannerDisplay>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "19")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub refresh_live_bag_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<RefreshLiveBagInfo>,
+    >,
+    /// unverified
+    #[prost(enumeration = "AnchorPinCardResetType", tag = "20")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub anchor_pin_card_reset_type: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "21")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub voucher: ::core::option::Option<::prost::alloc::boxed::Box<Voucher>>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "100")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub oec_live_shopping_message_v2: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::oec_msg::OecLiveShoppingMessageV2>,
+    >,
+    /// unverified
+    #[prost(string, tag = "200")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub message_info: ::prost::alloc::string::String,
+}
+/// Nested message and enum types in `OecLiveShoppingMessage`.
+pub mod oec_live_shopping_message {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum ActionType {
+        LiveProductNumberChange = 0,
+        SetPopProduct = 1,
+        CancelPinProduct = 2,
+        ChangeBagProductOrder = 3,
+        BagProductStockChange = 4,
+        BagProductMetaInfoChange = 5,
+        SetProductHotTag = 6,
+        SetProductAtmosphereTag = 7,
+        BannedLivePermission = 8,
+        UnBannedLivePermission = 9,
+        FlashSaleAtmosphereStatusChange = 10,
+        FlashSaleAtmosphereStockChange = 11,
+        RefreshPinProduct = 12,
+        PinProductList = 13,
+        CancelPinProductList = 14,
+        BillboardDisplay = 15,
+        BillboardChange = 16,
+        BillboardDisplayResult = 17,
+        PromotionStatusChange = 18,
+        CampaignBannerDisplay = 19,
+        CampaignBannerDisplayResult = 20,
+        RefreshLiveBag = 21,
+        PromotionCycleStatusWithFailed = 22,
+        AnchorResetPinCard = 23,
+        RefreshLiveBagSpecificProducts = 24,
+        GeneralOecLiveShoppingMsgV2 = 200,
+    }
+    impl ActionType {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::LiveProductNumberChange => "ACTION_TYPE_LiveProductNumberChange",
+                Self::SetPopProduct => "ACTION_TYPE_SetPopProduct",
+                Self::CancelPinProduct => "ACTION_TYPE_CancelPinProduct",
+                Self::ChangeBagProductOrder => "ACTION_TYPE_ChangeBagProductOrder",
+                Self::BagProductStockChange => "ACTION_TYPE_BagProductStockChange",
+                Self::BagProductMetaInfoChange => "ACTION_TYPE_BagProductMetaInfoChange",
+                Self::SetProductHotTag => "ACTION_TYPE_SetProductHotTag",
+                Self::SetProductAtmosphereTag => "ACTION_TYPE_SetProductAtmosphereTag",
+                Self::BannedLivePermission => "ACTION_TYPE_BannedLivePermission",
+                Self::UnBannedLivePermission => "ACTION_TYPE_UnBannedLivePermission",
+                Self::FlashSaleAtmosphereStatusChange => {
+                    "ACTION_TYPE_FlashSaleAtmosphereStatusChange"
+                }
+                Self::FlashSaleAtmosphereStockChange => {
+                    "ACTION_TYPE_FlashSaleAtmosphereStockChange"
+                }
+                Self::RefreshPinProduct => "ACTION_TYPE_RefreshPinProduct",
+                Self::PinProductList => "ACTION_TYPE_PinProductList",
+                Self::CancelPinProductList => "ACTION_TYPE_CancelPinProductList",
+                Self::BillboardDisplay => "ACTION_TYPE_BillboardDisplay",
+                Self::BillboardChange => "ACTION_TYPE_BillboardChange",
+                Self::BillboardDisplayResult => "ACTION_TYPE_BillboardDisplayResult",
+                Self::PromotionStatusChange => "ACTION_TYPE_PromotionStatusChange",
+                Self::CampaignBannerDisplay => "ACTION_TYPE_CampaignBannerDisplay",
+                Self::CampaignBannerDisplayResult => {
+                    "ACTION_TYPE_CampaignBannerDisplayResult"
+                }
+                Self::RefreshLiveBag => "ACTION_TYPE_RefreshLiveBag",
+                Self::PromotionCycleStatusWithFailed => {
+                    "ACTION_TYPE_PromotionCycleStatusWithFailed"
+                }
+                Self::AnchorResetPinCard => "ACTION_TYPE_AnchorResetPinCard",
+                Self::RefreshLiveBagSpecificProducts => {
+                    "ACTION_TYPE_RefreshLiveBagSpecificProducts"
+                }
+                Self::GeneralOecLiveShoppingMsgV2 => {
+                    "ACTION_TYPE_GeneralOecLiveShoppingMsgV2"
+                }
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "ACTION_TYPE_LiveProductNumberChange" => {
+                    Some(Self::LiveProductNumberChange)
+                }
+                "ACTION_TYPE_SetPopProduct" => Some(Self::SetPopProduct),
+                "ACTION_TYPE_CancelPinProduct" => Some(Self::CancelPinProduct),
+                "ACTION_TYPE_ChangeBagProductOrder" => Some(Self::ChangeBagProductOrder),
+                "ACTION_TYPE_BagProductStockChange" => Some(Self::BagProductStockChange),
+                "ACTION_TYPE_BagProductMetaInfoChange" => {
+                    Some(Self::BagProductMetaInfoChange)
+                }
+                "ACTION_TYPE_SetProductHotTag" => Some(Self::SetProductHotTag),
+                "ACTION_TYPE_SetProductAtmosphereTag" => {
+                    Some(Self::SetProductAtmosphereTag)
+                }
+                "ACTION_TYPE_BannedLivePermission" => Some(Self::BannedLivePermission),
+                "ACTION_TYPE_UnBannedLivePermission" => {
+                    Some(Self::UnBannedLivePermission)
+                }
+                "ACTION_TYPE_FlashSaleAtmosphereStatusChange" => {
+                    Some(Self::FlashSaleAtmosphereStatusChange)
+                }
+                "ACTION_TYPE_FlashSaleAtmosphereStockChange" => {
+                    Some(Self::FlashSaleAtmosphereStockChange)
+                }
+                "ACTION_TYPE_RefreshPinProduct" => Some(Self::RefreshPinProduct),
+                "ACTION_TYPE_PinProductList" => Some(Self::PinProductList),
+                "ACTION_TYPE_CancelPinProductList" => Some(Self::CancelPinProductList),
+                "ACTION_TYPE_BillboardDisplay" => Some(Self::BillboardDisplay),
+                "ACTION_TYPE_BillboardChange" => Some(Self::BillboardChange),
+                "ACTION_TYPE_BillboardDisplayResult" => {
+                    Some(Self::BillboardDisplayResult)
+                }
+                "ACTION_TYPE_PromotionStatusChange" => Some(Self::PromotionStatusChange),
+                "ACTION_TYPE_CampaignBannerDisplay" => Some(Self::CampaignBannerDisplay),
+                "ACTION_TYPE_CampaignBannerDisplayResult" => {
+                    Some(Self::CampaignBannerDisplayResult)
+                }
+                "ACTION_TYPE_RefreshLiveBag" => Some(Self::RefreshLiveBag),
+                "ACTION_TYPE_PromotionCycleStatusWithFailed" => {
+                    Some(Self::PromotionCycleStatusWithFailed)
+                }
+                "ACTION_TYPE_AnchorResetPinCard" => Some(Self::AnchorResetPinCard),
+                "ACTION_TYPE_RefreshLiveBagSpecificProducts" => {
+                    Some(Self::RefreshLiveBagSpecificProducts)
+                }
+                "ACTION_TYPE_GeneralOecLiveShoppingMsgV2" => {
+                    Some(Self::GeneralOecLiveShoppingMsgV2)
+                }
+                _ => None,
+            }
+        }
     }
 }
 #[derive(::serde::Serialize)]
@@ -6974,6 +7532,68 @@ pub mod pin_message {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PlaceholderInfo {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub placeholder: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub value: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PopProduct {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub title: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub price: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub image_url: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub open_url: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_type: ::prost::alloc::string::String,
+    #[prost(int64, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub product_id: i64,
+    /// unverified
+    #[prost(string, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub source: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub source_from: i64,
+    /// unverified
+    #[prost(string, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub schema: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub platform: i64,
+    /// unverified
+    #[prost(int64, tag = "11")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_status: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct PrivilegeAdvanceMessage {
     #[prost(message, optional, boxed, tag = "1")]
@@ -7013,6 +7633,80 @@ pub struct PrivilegeAdvanceMessage {
     pub privilege_log_extra: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::PrivilegeLogExtra>,
     >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ProductAtmosphereTag {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub tag_desc: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub count: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ProductHotTag {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub hot_count: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct ProductSnapShot {
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub title: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub cover: ::core::option::Option<::prost::alloc::boxed::Box<Img>>,
+    #[prost(enumeration = "StockType", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub stock_type: i32,
+    #[prost(int64, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub timestamp: i64,
+    #[prost(message, optional, boxed, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub add_to_cart_button: ::core::option::Option<
+        ::prost::alloc::boxed::Box<AddToCartButton>,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct PromotionInfo {
+    /// unverified
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub promotion_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub failed_message: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, repeated, tag = "100")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub product_ids: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -7659,6 +8353,15 @@ pub struct QuestionNewMessage {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct RefreshLiveBagInfo {
+    /// unverified
+    #[prost(enumeration = "RefreshLiveBagType", repeated, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub refresh_live_bag_types: ::prost::alloc::vec::Vec<i32>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ReplyBizContent {
     /// unverified
@@ -8164,6 +8867,29 @@ pub struct SupportedActionsWrapper {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub value: bool,
 }
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct TraceInfo {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub operate_time: i64,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub arrival_time: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub send_time: i64,
+    #[prost(map = "string, int64", tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub trace_time_map: ::std::collections::HashMap<::prost::alloc::string::String, i64>,
+    #[prost(map = "string, string", tag = "11")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub da_info: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        ::prost::alloc::string::String,
+    >,
+}
 /// A viewer who is not logged in joined.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -8545,6 +9271,20 @@ pub struct UserFanTicket {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct UserInfo {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub avatar: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Image>>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UserPlayInfo {
     /// unverified
@@ -8577,6 +9317,37 @@ pub struct UserPlayInfo {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub play_round_id: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct Voucher {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub voucher_type_id: i64,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub task_id: i64,
+    /// unverified
+    #[prost(enumeration = "InteractiveTaskType", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub task_type: i32,
+    /// unverified
+    #[prost(enumeration = "LiveVoucherType", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub live_voucher_type: i32,
+    /// unverified
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub creator_operation_unique_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub voucher_max_face_value: ::prost::alloc::string::String,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -8626,6 +9397,123 @@ impl ActionType {
         match value {
             "ACTION_TYPE_Default" => Some(Self::Default),
             "ACTION_TYPE_REFRESH_BANNER" => Some(Self::RefreshBanner),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum AddToCartButtonStatus {
+    UnknowType = 0,
+    Enabled = 1,
+    Disabled = 2,
+    Hidden = 3,
+}
+impl AddToCartButtonStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::UnknowType => "ADD_TO_CART_BUTTON_STATUS_UnknowType",
+            Self::Enabled => "ADD_TO_CART_BUTTON_STATUS_Enabled",
+            Self::Disabled => "ADD_TO_CART_BUTTON_STATUS_Disabled",
+            Self::Hidden => "ADD_TO_CART_BUTTON_STATUS_Hidden",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ADD_TO_CART_BUTTON_STATUS_UnknowType" => Some(Self::UnknowType),
+            "ADD_TO_CART_BUTTON_STATUS_Enabled" => Some(Self::Enabled),
+            "ADD_TO_CART_BUTTON_STATUS_Disabled" => Some(Self::Disabled),
+            "ADD_TO_CART_BUTTON_STATUS_Hidden" => Some(Self::Hidden),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum AnchorPinCardResetType {
+    ResetTypeUnknown = 0,
+    ResetToPin = 1,
+    ResetToUnpin = 2,
+}
+impl AnchorPinCardResetType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::ResetTypeUnknown => "ANCHOR_PIN_CARD_RESET_TYPE_ResetTypeUnknown",
+            Self::ResetToPin => "ANCHOR_PIN_CARD_RESET_TYPE_ResetToPin",
+            Self::ResetToUnpin => "ANCHOR_PIN_CARD_RESET_TYPE_ResetToUnpin",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ANCHOR_PIN_CARD_RESET_TYPE_ResetTypeUnknown" => Some(Self::ResetTypeUnknown),
+            "ANCHOR_PIN_CARD_RESET_TYPE_ResetToPin" => Some(Self::ResetToPin),
+            "ANCHOR_PIN_CARD_RESET_TYPE_ResetToUnpin" => Some(Self::ResetToUnpin),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum AtmosphereTagType {
+    AtmosphereTagTypeUnknown = 0,
+    AtmosphereTagTypeHot = 1,
+    AtmosphereTagTypeUnderStock = 2,
+    AtmosphereTagTypeTopSales = 3,
+    AtmosphereTagTypeOrderSold = 4,
+}
+impl AtmosphereTagType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::AtmosphereTagTypeUnknown => {
+                "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Unknown"
+            }
+            Self::AtmosphereTagTypeHot => "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Hot",
+            Self::AtmosphereTagTypeUnderStock => {
+                "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_UnderStock"
+            }
+            Self::AtmosphereTagTypeTopSales => {
+                "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_TopSales"
+            }
+            Self::AtmosphereTagTypeOrderSold => {
+                "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_OrderSold"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Unknown" => {
+                Some(Self::AtmosphereTagTypeUnknown)
+            }
+            "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Hot" => {
+                Some(Self::AtmosphereTagTypeHot)
+            }
+            "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_UnderStock" => {
+                Some(Self::AtmosphereTagTypeUnderStock)
+            }
+            "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_TopSales" => {
+                Some(Self::AtmosphereTagTypeTopSales)
+            }
+            "ATMOSPHERE_TAG_TYPE_AtmosphereTagType_OrderSold" => {
+                Some(Self::AtmosphereTagTypeOrderSold)
+            }
             _ => None,
         }
     }
@@ -8876,6 +9764,98 @@ impl BattleTaskMessageType {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum BillboardType {
+    TemplateType = 0,
+    ImageType = 1,
+}
+impl BillboardType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::TemplateType => "BILLBOARD_TYPE_Template_Type",
+            Self::ImageType => "BILLBOARD_TYPE_Image_Type",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "BILLBOARD_TYPE_Template_Type" => Some(Self::TemplateType),
+            "BILLBOARD_TYPE_Image_Type" => Some(Self::ImageType),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum BillboardVersion {
+    BillboardDefaultVersion = 0,
+    BillboardV1Version = 1,
+}
+impl BillboardVersion {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::BillboardDefaultVersion => "BILLBOARD_VERSION_BillboardDefaultVersion",
+            Self::BillboardV1Version => "BILLBOARD_VERSION_BillboardV1Version",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "BILLBOARD_VERSION_BillboardDefaultVersion" => {
+                Some(Self::BillboardDefaultVersion)
+            }
+            "BILLBOARD_VERSION_BillboardV1Version" => Some(Self::BillboardV1Version),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CardType {
+    CardTypeNotExist = 0,
+    CardTypePopProduct = 1,
+    CardTypeShoppingBagList = 2,
+    CardTypeVoucher = 3,
+    CardTypeAuction = 99,
+}
+impl CardType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CardTypeNotExist => "CARD_TYPE_CardTypeNotExist",
+            Self::CardTypePopProduct => "CARD_TYPE_CardTypePopProduct",
+            Self::CardTypeShoppingBagList => "CARD_TYPE_CardTypeShoppingBagList",
+            Self::CardTypeVoucher => "CARD_TYPE_CardTypeVoucher",
+            Self::CardTypeAuction => "CARD_TYPE_CardTypeAuction",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "CARD_TYPE_CardTypeNotExist" => Some(Self::CardTypeNotExist),
+            "CARD_TYPE_CardTypePopProduct" => Some(Self::CardTypePopProduct),
+            "CARD_TYPE_CardTypeShoppingBagList" => Some(Self::CardTypeShoppingBagList),
+            "CARD_TYPE_CardTypeVoucher" => Some(Self::CardTypeVoucher),
+            "CARD_TYPE_CardTypeAuction" => Some(Self::CardTypeAuction),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum CommentTag {
     CommentTagNormal = 0,
     CommentTagCandidate = 1,
@@ -8951,6 +9931,135 @@ impl ContentInviteSource {
             "CONTENT_INVITE_SOURCE_INVITE_SOURCE_RESERVE" => {
                 Some(Self::InviteSourceReserve)
             }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CreatorLimitType {
+    NotLimit = 0,
+    ShopLimit = 1,
+    ThirdPartyLimit = 2,
+}
+impl CreatorLimitType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::NotLimit => "CREATOR_LIMIT_TYPE_NotLimit",
+            Self::ShopLimit => "CREATOR_LIMIT_TYPE_ShopLimit",
+            Self::ThirdPartyLimit => "CREATOR_LIMIT_TYPE_ThirdPartyLimit",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "CREATOR_LIMIT_TYPE_NotLimit" => Some(Self::NotLimit),
+            "CREATOR_LIMIT_TYPE_ShopLimit" => Some(Self::ShopLimit),
+            "CREATOR_LIMIT_TYPE_ThirdPartyLimit" => Some(Self::ThirdPartyLimit),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum DispersionPath {
+    DispersionPathDefaultUnknowPath = 0,
+    DispersionPathPopProduct = 1,
+    DispersionPathPreviewAssemble = 2,
+    DispersionPathPopRefresh = 3,
+    DispersionPathDiffRefresh = 4,
+    DispersionPathProductNum = 5,
+    DispersionPathProductPromotion = 6,
+    DispersionPathBillboard = 7,
+}
+impl DispersionPath {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::DispersionPathDefaultUnknowPath => {
+                "DISPERSION_PATH_DispersionPathDefaultUnknowPath"
+            }
+            Self::DispersionPathPopProduct => "DISPERSION_PATH_DispersionPathPopProduct",
+            Self::DispersionPathPreviewAssemble => {
+                "DISPERSION_PATH_DispersionPathPreviewAssemble"
+            }
+            Self::DispersionPathPopRefresh => "DISPERSION_PATH_DispersionPathPopRefresh",
+            Self::DispersionPathDiffRefresh => {
+                "DISPERSION_PATH_DispersionPathDiffRefresh"
+            }
+            Self::DispersionPathProductNum => "DISPERSION_PATH_DispersionPathProductNum",
+            Self::DispersionPathProductPromotion => {
+                "DISPERSION_PATH_DispersionPathProductPromotion"
+            }
+            Self::DispersionPathBillboard => "DISPERSION_PATH_DispersionPathBillboard",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "DISPERSION_PATH_DispersionPathDefaultUnknowPath" => {
+                Some(Self::DispersionPathDefaultUnknowPath)
+            }
+            "DISPERSION_PATH_DispersionPathPopProduct" => {
+                Some(Self::DispersionPathPopProduct)
+            }
+            "DISPERSION_PATH_DispersionPathPreviewAssemble" => {
+                Some(Self::DispersionPathPreviewAssemble)
+            }
+            "DISPERSION_PATH_DispersionPathPopRefresh" => {
+                Some(Self::DispersionPathPopRefresh)
+            }
+            "DISPERSION_PATH_DispersionPathDiffRefresh" => {
+                Some(Self::DispersionPathDiffRefresh)
+            }
+            "DISPERSION_PATH_DispersionPathProductNum" => {
+                Some(Self::DispersionPathProductNum)
+            }
+            "DISPERSION_PATH_DispersionPathProductPromotion" => {
+                Some(Self::DispersionPathProductPromotion)
+            }
+            "DISPERSION_PATH_DispersionPathBillboard" => {
+                Some(Self::DispersionPathBillboard)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum DisplayResult {
+    DefaultResult = 0,
+    Success = 1,
+    Fail = 2,
+}
+impl DisplayResult {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::DefaultResult => "DISPLAY_RESULT_DefaultResult",
+            Self::Success => "DISPLAY_RESULT_Success",
+            Self::Fail => "DISPLAY_RESULT_Fail",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "DISPLAY_RESULT_DefaultResult" => Some(Self::DefaultResult),
+            "DISPLAY_RESULT_Success" => Some(Self::Success),
+            "DISPLAY_RESULT_Fail" => Some(Self::Fail),
             _ => None,
         }
     }
@@ -9179,6 +10288,97 @@ impl FansEventType {
             }
             "FANS_EVENT_TYPE_FANS_EVENT_TYPE_REFRESH_TASK_PAGE" => {
                 Some(Self::FansEventTypeRefreshTaskPage)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum FlashSaleActivityStockShowStatus {
+    FlashSaleActivityStockShowStatusDefault = 0,
+    FlashSaleActivityStockShowStatusShowPdpViewer = 1,
+    FlashSaleActivityStockShowStatusShowLowStock = 2,
+}
+impl FlashSaleActivityStockShowStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::FlashSaleActivityStockShowStatusDefault => {
+                "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Default"
+            }
+            Self::FlashSaleActivityStockShowStatusShowPdpViewer => {
+                "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_PDP_Viewer"
+            }
+            Self::FlashSaleActivityStockShowStatusShowLowStock => {
+                "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_Low_Stock"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Default" => {
+                Some(Self::FlashSaleActivityStockShowStatusDefault)
+            }
+            "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_PDP_Viewer" => {
+                Some(Self::FlashSaleActivityStockShowStatusShowPdpViewer)
+            }
+            "FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_Low_Stock" => {
+                Some(Self::FlashSaleActivityStockShowStatusShowLowStock)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum FlashSaleEnhancementTextType {
+    FlashSaleEnhancementTextTypeDefault = 0,
+    FlashSaleEnhancementTextTypePdpView = 1,
+    FlashSaleEnhancementTextTypeStockLeft = 2,
+    FlashSaleEnhancementTextTypeStockOnlyLeft = 3,
+}
+impl FlashSaleEnhancementTextType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::FlashSaleEnhancementTextTypeDefault => {
+                "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_Default"
+            }
+            Self::FlashSaleEnhancementTextTypePdpView => {
+                "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_PdpView"
+            }
+            Self::FlashSaleEnhancementTextTypeStockLeft => {
+                "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockLeft"
+            }
+            Self::FlashSaleEnhancementTextTypeStockOnlyLeft => {
+                "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockOnlyLeft"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_Default" => {
+                Some(Self::FlashSaleEnhancementTextTypeDefault)
+            }
+            "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_PdpView" => {
+                Some(Self::FlashSaleEnhancementTextTypePdpView)
+            }
+            "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockLeft" => {
+                Some(Self::FlashSaleEnhancementTextTypeStockLeft)
+            }
+            "FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockOnlyLeft" => {
+                Some(Self::FlashSaleEnhancementTextTypeStockOnlyLeft)
             }
             _ => None,
         }
@@ -9527,6 +10727,46 @@ impl ImDispatchStrategy {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum InteractiveTaskType {
+    InteractiveTaskTypeUnspecified = 0,
+    NoLimit = 1,
+    WatchingTime = 2,
+    Follow = 3,
+    LiveFanFollow = 4,
+}
+impl InteractiveTaskType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::InteractiveTaskTypeUnspecified => {
+                "INTERACTIVE_TASK_TYPE_INTERACTIVE_TASK_TYPE_UNSPECIFIED"
+            }
+            Self::NoLimit => "INTERACTIVE_TASK_TYPE_NO_LIMIT",
+            Self::WatchingTime => "INTERACTIVE_TASK_TYPE_WATCHING_TIME",
+            Self::Follow => "INTERACTIVE_TASK_TYPE_FOLLOW",
+            Self::LiveFanFollow => "INTERACTIVE_TASK_TYPE_LiveFanFollow",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "INTERACTIVE_TASK_TYPE_INTERACTIVE_TASK_TYPE_UNSPECIFIED" => {
+                Some(Self::InteractiveTaskTypeUnspecified)
+            }
+            "INTERACTIVE_TASK_TYPE_NO_LIMIT" => Some(Self::NoLimit),
+            "INTERACTIVE_TASK_TYPE_WATCHING_TIME" => Some(Self::WatchingTime),
+            "INTERACTIVE_TASK_TYPE_FOLLOW" => Some(Self::Follow),
+            "INTERACTIVE_TASK_TYPE_LiveFanFollow" => Some(Self::LiveFanFollow),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum InviteStateReason {
     InviteStateReasonUnknown = 0,
     InviteStateReasonInviteeCancelled = 2,
@@ -9743,6 +10983,147 @@ impl ListChangeType {
             "LIST_CHANGE_TYPE_LIST_INNER_GROUP_CHANGE_NOTIFY" => {
                 Some(Self::ListInnerGroupChangeNotify)
             }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum LiveFlashSaleActivityStockStatus {
+    LiveFlashSaleActivityStockStatusUnknown = 0,
+    LiveFlashSaleActivityStockStatusSufficient = 1,
+    LiveFlashSaleActivityStockStatusInsufficient = 2,
+    LiveFlashSaleActivityStockStatusSoldout = 3,
+}
+impl LiveFlashSaleActivityStockStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::LiveFlashSaleActivityStockStatusUnknown => {
+                "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Unknown"
+            }
+            Self::LiveFlashSaleActivityStockStatusSufficient => {
+                "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Sufficient"
+            }
+            Self::LiveFlashSaleActivityStockStatusInsufficient => {
+                "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Insufficient"
+            }
+            Self::LiveFlashSaleActivityStockStatusSoldout => {
+                "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Soldout"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Unknown" => {
+                Some(Self::LiveFlashSaleActivityStockStatusUnknown)
+            }
+            "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Sufficient" => {
+                Some(Self::LiveFlashSaleActivityStockStatusSufficient)
+            }
+            "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Insufficient" => {
+                Some(Self::LiveFlashSaleActivityStockStatusInsufficient)
+            }
+            "LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Soldout" => {
+                Some(Self::LiveFlashSaleActivityStockStatusSoldout)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum LiveFlashSaleStatus {
+    LiveFlashSaleStatusUnknown = 0,
+    LiveFlashSaleStatusPreLaunch = 1,
+    LiveFlashSaleStatusPreHeat = 2,
+    LiveFlashSaleStatusLaunch = 3,
+    LiveFlashSaleStatusExpired = 4,
+    LiveFlashSaleStatusDeactivated = 5,
+}
+impl LiveFlashSaleStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::LiveFlashSaleStatusUnknown => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Unknown"
+            }
+            Self::LiveFlashSaleStatusPreLaunch => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreLaunch"
+            }
+            Self::LiveFlashSaleStatusPreHeat => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreHeat"
+            }
+            Self::LiveFlashSaleStatusLaunch => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Launch"
+            }
+            Self::LiveFlashSaleStatusExpired => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Expired"
+            }
+            Self::LiveFlashSaleStatusDeactivated => {
+                "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Deactivated"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Unknown" => {
+                Some(Self::LiveFlashSaleStatusUnknown)
+            }
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreLaunch" => {
+                Some(Self::LiveFlashSaleStatusPreLaunch)
+            }
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreHeat" => {
+                Some(Self::LiveFlashSaleStatusPreHeat)
+            }
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Launch" => {
+                Some(Self::LiveFlashSaleStatusLaunch)
+            }
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Expired" => {
+                Some(Self::LiveFlashSaleStatusExpired)
+            }
+            "LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Deactivated" => {
+                Some(Self::LiveFlashSaleStatusDeactivated)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum LiveVoucherType {
+    LiveVoucherTypeDefault = 0,
+    Surprise = 1,
+}
+impl LiveVoucherType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::LiveVoucherTypeDefault => "LIVE_VOUCHER_TYPE_LIVE_VOUCHER_TYPE_DEFAULT",
+            Self::Surprise => "LIVE_VOUCHER_TYPE_SURPRISE",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LIVE_VOUCHER_TYPE_LIVE_VOUCHER_TYPE_DEFAULT" => {
+                Some(Self::LiveVoucherTypeDefault)
+            }
+            "LIVE_VOUCHER_TYPE_SURPRISE" => Some(Self::Surprise),
             _ => None,
         }
     }
@@ -10063,6 +11444,53 @@ impl PermitGroupType {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum RefreshLiveBagType {
+    RefreshLiveBagTypeUnknown = 0,
+    RefreshLiveBagTypeProductList = 1,
+    RefreshLiveBagTypeTab = 2,
+    RefreshLiveBagTypePromotionHighlight = 3,
+}
+impl RefreshLiveBagType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::RefreshLiveBagTypeUnknown => {
+                "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeUnknown"
+            }
+            Self::RefreshLiveBagTypeProductList => {
+                "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeProductList"
+            }
+            Self::RefreshLiveBagTypeTab => "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeTab",
+            Self::RefreshLiveBagTypePromotionHighlight => {
+                "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypePromotionHighlight"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeUnknown" => {
+                Some(Self::RefreshLiveBagTypeUnknown)
+            }
+            "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeProductList" => {
+                Some(Self::RefreshLiveBagTypeProductList)
+            }
+            "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeTab" => {
+                Some(Self::RefreshLiveBagTypeTab)
+            }
+            "REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypePromotionHighlight" => {
+                Some(Self::RefreshLiveBagTypePromotionHighlight)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum ScoreType {
     ScoreTypeUnknown = 0,
     ScoreTypeAllFanTicket = 1,
@@ -10121,6 +11549,36 @@ impl SpecialEffectType {
             "SPECIAL_EFFECT_TYPE_SPECIAL_EFFECT_COMMUNITY_HEART_ME" => {
                 Some(Self::SpecialEffectCommunityHeartMe)
             }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum StockType {
+    UnknownType = 0,
+    SoldOut = 1,
+    Replenishment = 2,
+}
+impl StockType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::UnknownType => "STOCK_TYPE_UnknownType",
+            Self::SoldOut => "STOCK_TYPE_SoldOut",
+            Self::Replenishment => "STOCK_TYPE_Replenishment",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "STOCK_TYPE_UnknownType" => Some(Self::UnknownType),
+            "STOCK_TYPE_SoldOut" => Some(Self::SoldOut),
+            "STOCK_TYPE_Replenishment" => Some(Self::Replenishment),
             _ => None,
         }
     }

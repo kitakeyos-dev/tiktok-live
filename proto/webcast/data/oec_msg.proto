@@ -1,0 +1,390 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.oec_msg;
+
+import "webcast/data.proto";
+
+message AtmosphereInfo {
+  message Tag {
+    enum Status {
+      STATUS_Status_Unknown = 0;
+      STATUS_Active = 1;
+      STATUS_Deactivated = 2;
+    }
+    enum Type {
+      TYPE_Type_Unknown = 0;
+      TYPE_Hot = 1;
+      TYPE_UnderStock = 2;
+      TYPE_TopSales = 3;
+    }
+    .webcast.data.oec_msg.AtmosphereInfo.Tag.Type type = 1;  // unverified
+    string desc = 2;  // unverified
+    int64 count = 3;  // unverified
+    .webcast.data.oec_msg.AtmosphereInfo.Tag.Status status = 4;  // unverified
+  }
+  repeated .webcast.data.oec_msg.AtmosphereInfo.Tag tags = 1;  // unverified
+}
+
+message AtomAction {
+  .webcast.data.oec_msg.AtomActionType type = 1;  // unverified
+  .webcast.data.oec_msg.ReqItem request_item = 2;  // unverified
+}
+
+enum AtomActionType {
+  ATOM_ACTION_TYPE_AtomActionType_Unknown = 0;
+  ATOM_ACTION_TYPE_PopCardByReq = 1001;
+  ATOM_ACTION_TYPE_CloseCard = 1002;
+  ATOM_ACTION_TYPE_PopRefreshByReq = 1003;
+  ATOM_ACTION_TYPE_PopRefreshByMsg = 1004;
+  ATOM_ACTION_TYPE_ForcePopRefreshByReq = 1005;
+  ATOM_ACTION_TYPE_BagPageRefreshByReq = 3000;
+  ATOM_ACTION_TYPE_BagFullRefreshByReq = 3001;
+  ATOM_ACTION_TYPE_BagRefreshPopProductByReq = 3002;
+  ATOM_ACTION_TYPE_BagRefreshCloseProduct = 3003;
+  ATOM_ACTION_TYPE_BagProductRefreshByReq = 3004;
+  ATOM_ACTION_TYPE_BagProductRefreshByMsg = 3005;
+  ATOM_ACTION_TYPE_BagRefreshPopAuctionByReq = 3101;
+  ATOM_ACTION_TYPE_BagRefreshCloseAuction = 3102;
+  ATOM_ACTION_TYPE_BagAuctionRefreshByReq = 3103;
+  ATOM_ACTION_TYPE_BagAuctionRefreshByMsg = 3104;
+  ATOM_ACTION_TYPE_BagTopBannerRefreshByReq = 3201;
+  ATOM_ACTION_TYPE_BagLynxInfoChangeByMsg = 3301;
+  ATOM_ACTION_TYPE_PopupAuctionWinnerWindow = 4001;
+  ATOM_ACTION_TYPE_PopupAuction = 4002;
+}
+
+message AuctionInfo {
+  int64 auction_id = 1;  // unverified
+  int64 product_id = 2;  // unverified
+  int64 version_time = 3;  // unverified
+  int64 start_time = 4;  // unverified
+  int64 end_time = 5;  // unverified
+  .webcast.data.oec_msg.UserInfo auction_winner = 6;  // unverified
+  .webcast.data.oec_msg.PriceItem winner_bid_price = 7;  // unverified
+  .webcast.data.oec_msg.PriceItem next_bid_price = 8;  // unverified
+  string suffix = 9;  // unverified
+  .webcast.data.oec_msg.ExtendAuctionCfg extend_auction_cfg = 10;  // unverified
+  .webcast.data.oec_msg.AuctionTextType auction_text_type = 11;  // unverified
+  repeated .webcast.data.oec_msg.ScrollElement scroll_element_list = 12;  // unverified
+  .webcast.data.oec_msg.ScrollElement reward_item = 13;  // unverified
+  .webcast.data.oec_msg.AuctionTextType drawing_state_text_type = 14;  // unverified
+  int64 auction_config_id = 15;  // unverified
+  .webcast.data.oec_msg.AuctionType auction_type = 16;  // unverified
+  .webcast.data.oec_msg.AuctionStatus auction_status = 17;  // unverified
+  bool is_carousel = 18;  // unverified
+  .webcast.data.oec_msg.CarouselCfg carousel_cfg = 19;  // unverified
+  int32 auction_text_type_int = 20;  // unverified
+  int32 drawing_state_text_type_int = 21;  // unverified
+  string version_time_str = 22;  // unverified
+  map<string, string> trace_time_map = 23;  // unverified
+  .webcast.data.oec_msg.EasterEgg easter_egg = 24;  // unverified
+  int32 auction_knock_perform_middle_text_type = 25;  // unverified
+  int32 auction_knock_perform_bottom_right_text_type = 26;  // unverified
+  string auction_id_str = 27;  // unverified
+  string auction_config_id_str = 28;  // unverified
+  int32 auction_card_bottom_text_type = 29;  // unverified
+  int32 auction_card_title_text_type = 30;  // unverified
+  int32 surprise_set_remain_item_count = 31;  // unverified
+  int32 auction_event_type_int = 32;  // unverified
+  .webcast.data.oec_msg.BidPanel bid_panel = 33;  // unverified
+  string lynx_card_info = 100;  // unverified
+}
+
+enum AuctionStatus {
+  AUCTION_STATUS_AuctionStatus_Unknown = 0;
+  AUCTION_STATUS_AuctionStatus_Init = 1;
+  AUCTION_STATUS_AuctionStatus_Bidding = 10;
+  AUCTION_STATUS_AuctionStatus_CompleteManually = 16;
+  AUCTION_STATUS_AuctionStatus_Complete = 20;
+  AUCTION_STATUS_AuctionStatus_SurpriseSetSuccess = 30;
+  AUCTION_STATUS_AuctionStatus_SurpriseSetFail = 31;
+  AUCTION_STATUS_AuctionStatus_SurpriseSetLotteryInProgress = 32;
+  AUCTION_STATUS_AuctionStatus_SurpriseSetLotteryResult = 33;
+}
+
+enum AuctionTextType {
+  AUCTION_TEXT_TYPE_AuctionTextType_Unknown = 0;
+  AUCTION_TEXT_TYPE_AuctionTextType_Init = 1;
+  AUCTION_TEXT_TYPE_ExtendAuctionTextType_Init = 2;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetInit = 3;
+  AUCTION_TEXT_TYPE_AuctionTextType_Start = 10;
+  AUCTION_TEXT_TYPE_AuctionTextType_Bidding = 11;
+  AUCTION_TEXT_TYPE_ExtendAuctionTextType_Countdown5s = 12;
+  AUCTION_TEXT_TYPE_ExtendAuctionTextType_Countdown8s = 13;
+  AUCTION_TEXT_TYPE_AuctionTextType_Success = 15;
+  AUCTION_TEXT_TYPE_AuctionTextType_Success_Ordering = 16;
+  AUCTION_TEXT_TYPE_AuctionTextType_Complete = 20;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetOrderFail = 21;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetStartFirst = 22;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetStartSecond = 23;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetSoldOut = 24;
+  AUCTION_TEXT_TYPE_AuctionTextType_SurpriseSetPaymentFail = 25;
+  AUCTION_TEXT_TYPE_SurpriseSet_DrawingSuccess = 100;
+  AUCTION_TEXT_TYPE_SurpriseSet_DrawingOrderFail = 101;
+  AUCTION_TEXT_TYPE_SurpriseSet_DrawingLotteryInProgress = 102;
+  AUCTION_TEXT_TYPE_SurpriseSet_DrawingLotteryResult = 103;
+  AUCTION_TEXT_TYPE_SurpriseSet_DrawingPaymentFail = 104;
+}
+
+enum AuctionType {
+  AUCTION_TYPE_AuctionType_RegularAuction = 0;
+  AUCTION_TYPE_AuctionType_SurpriseSet = 1;
+}
+
+message AuctionWinnerPopup {
+  string auction_id = 1;  // unverified
+  string winner_user_id = 2;  // unverified
+  string product_id = 3;  // unverified
+  int32 notify_type = 4;  // unverified
+  string payment_expire_timestamp = 5;  // unverified
+  .webcast.data.Image product_img = 6;  // unverified
+  string schema = 7;  // unverified
+  .webcast.data.oec_msg.PopupPageStyle popup_page_style = 8;  // unverified
+  string lynx_popup_info = 9;  // unverified
+}
+
+message BagIndex {
+  int32 value = 1;  // unverified
+}
+
+message BidPanel {
+  int32 bid_btn_text_type_int = 1;  // unverified
+}
+
+message CarouselCfg {
+  int64 interval_ms = 1;  // unverified
+  repeated int32 text_status_list = 2;  // unverified
+  int32 times = 3;  // unverified
+}
+
+message CommerceInfo {
+  map<int64, .webcast.data.oec_msg.ProductItem> product_info = 1;  // unverified
+  .webcast.data.oec_msg.PopCardInfo pop_card_info = 2;  // unverified
+  .webcast.data.oec_msg.PopupWindowInfo popup_window_info = 3;  // unverified
+  map<int64, .webcast.data.oec_msg.VoucherItem> voucher_info = 4;  // unverified
+  .webcast.data.oec_msg.AuctionInfo auction_info = 5;  // unverified
+  int32 lynx_type = 6;  // unverified
+  string lynx_info = 7;  // unverified
+}
+
+message DispersionParam {
+  int64 max_delay_ms = 1;  // unverified
+  int64 min_delay_ms = 2;  // unverified
+}
+
+message EasterEgg {
+  int64 winner_rank = 1;  // unverified
+  int32 winner_rank_text_type = 2;  // unverified
+  int64 winner_room_win_cnt = 3;  // unverified
+  int32 winner_room_win_cnt_text_type = 4;  // unverified
+  int32 winner_rank_text_type_tail = 5;  // unverified
+  int32 winner_room_win_cnt_text_type_tail = 6;  // unverified
+}
+
+message EcomLiveElementActions {
+  repeated .webcast.data.oec_msg.AtomAction atom_actions = 1;  // unverified
+  int64 version = 2;  // unverified
+}
+
+message EnhancementText {
+  .webcast.data.oec_msg.FlashSaleEnhancementTextType type = 1;  // unverified
+  repeated .webcast.data.oec_msg.PlaceholderInfo placeholder_info = 2;  // unverified
+}
+
+message EnhancementTextInfo {
+  repeated .webcast.data.oec_msg.EnhancementText enhancement_texts = 1;  // unverified
+}
+
+message ExtendAuctionCfg {
+  bool is_extend_auction_supported = 1;  // unverified
+  bool should_extend = 2;  // unverified
+  int64 extend_auction_time = 3;  // unverified
+}
+
+enum FlashSaleActivityStockShowStatus {
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Default = 0;
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_PDP_Viewer = 1;
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_Low_Stock = 2;
+}
+
+message FlashSaleEnhancementInfo {
+  .webcast.data.oec_msg.FlashSaleActivityStockShowStatus stock_show_status = 1;  // unverified
+  repeated .webcast.data.oec_msg.UserInfo buyer_infos = 2;  // unverified
+  .webcast.data.oec_msg.EnhancementTextInfo enhancement_text_info = 3;  // unverified
+}
+
+enum FlashSaleEnhancementTextType {
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_Default = 0;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_PdpView = 1;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockLeft = 2;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockOnlyLeft = 3;
+}
+
+enum InteractiveTaskType {
+  INTERACTIVE_TASK_TYPE_INTERACTIVE_TASK_TYPE_UNSPECIFIED = 0;
+  INTERACTIVE_TASK_TYPE_NO_LIMIT = 1;
+  INTERACTIVE_TASK_TYPE_WATCHING_TIME = 2;
+  INTERACTIVE_TASK_TYPE_FOLLOW = 3;
+  INTERACTIVE_TASK_TYPE_LiveFanFollow = 4;
+}
+
+message LiveFlashSaleInfo {
+  enum Status {
+    STATUS_Default = 0;
+    STATUS_PreLaunch = 1;
+    STATUS_PreHeat = 2;
+    STATUS_Launch = 3;
+    STATUS_Expired = 4;
+    STATUS_Deactivated = 5;
+  }
+  enum StockStatus {
+    STOCK_STATUS_Unknown = 0;
+    STOCK_STATUS_Sufficient = 1;
+    STOCK_STATUS_Insufficient = 2;
+    STOCK_STATUS_Soldout = 3;
+  }
+  enum Type {
+    TYPE_None = 0;
+    TYPE_Seller = 1;
+    TYPE_Creator = 2;
+    TYPE_CreatorExclusiveStock = 3;
+    TYPE_AllChannel = 5;
+  }
+  int64 activity_id = 1;  // unverified
+  .webcast.data.oec_msg.LiveFlashSaleInfo.Type type = 2;  // unverified
+  .webcast.data.oec_msg.LiveFlashSaleInfo.Status status = 3;  // unverified
+  .webcast.data.oec_msg.LiveFlashSaleInfo.StockStatus stock_status = 4;  // unverified
+  int32 available_stock = 5;  // unverified
+  int32 total_stock = 6;  // unverified
+  .webcast.data.oec_msg.FlashSaleEnhancementInfo enhancement_info = 7;  // unverified
+  int32 pdp_viewer_count = 8;  // unverified
+}
+
+enum LiveVoucherType {
+  LIVE_VOUCHER_TYPE_LIVE_VOUCHER_TYPE_DEFAULT = 0;
+  LIVE_VOUCHER_TYPE_SURPRISE = 1;
+}
+
+message MsgMeta {
+  int64 source_operate_ms = 1;  // unverified
+  int64 server_send_ms = 2;  // unverified
+  repeated string reasons = 3;  // unverified
+}
+
+message OecLiveShoppingMessageV2 {
+  map<int64, .webcast.data.oec_msg.EcomLiveElementActions> actions = 1;  // unverified
+  .webcast.data.oec_msg.CommerceInfo commerce_info = 2;  // unverified
+  .webcast.data.oec_msg.MsgMeta msg_meta = 10;  // unverified
+}
+
+enum PathScene {
+  PATH_SCENE_PathScene_Unknown = 0;
+  PATH_SCENE_PathPopCard = 1001;
+  PATH_SCENE_PathPopRefresh = 1002;
+  PATH_SCENE_PathPopPromotion = 1003;
+  PATH_SCENE_PathBagAssembleRefresh = 3000;
+  PATH_SCENE_PathBagRefresh = 3001;
+  PATH_SCENE_PathBagDiffRefresh = 3002;
+  PATH_SCENE_PathBagDiffPromotion = 3003;
+  PATH_SCENE_PathBagTopBanner = 3201;
+}
+
+message PlaceholderInfo {
+  string placeholder = 1;  // unverified
+  string value = 2;  // unverified
+}
+
+message PopCardInfo {
+  int64 pop_product_id = 1;  // unverified
+  int32 pop_card_type = 2;  // unverified
+  int64 pop_card_id = 3;  // unverified
+}
+
+enum PopupPageStyle {
+  POPUP_PAGE_STYLE_STYLE_UNKNOWN = 0;
+  POPUP_PAGE_STYLE_POPUP_WINDOW = 1;
+  POPUP_PAGE_STYLE_NATIVE_HALF_SCREEN = 2;
+  POPUP_PAGE_STYLE_TOAST = 3;
+}
+
+message PopupWindowInfo {
+  .webcast.data.oec_msg.AuctionWinnerPopup auction_winner_popup = 1;  // unverified
+}
+
+message PriceHideInfo {
+  string display_text = 1;  // unverified
+}
+
+message PriceItem {
+  string currency_name = 2;  // unverified
+  string currency_symbol = 3;  // unverified
+  int32 symbol_position = 4;  // unverified
+  string sale_price_decimal = 5;  // unverified
+  string origin_price_decimal = 6;  // unverified
+  string sale_price_format = 7;  // unverified
+  string origin_price_format = 8;  // unverified
+  string discount_format = 9;  // unverified
+  string discount_decimal = 10;  // unverified
+  string price_prefix = 11;  // unverified
+  string reduce_price_format = 12;  // unverified
+  string single_product_price_format = 13;  // unverified
+  bool show_currency_space = 14;  // unverified
+  int32 currency_show_mode = 15;  // unverified
+  int32 price_display_mode = 16;  // unverified
+  .webcast.data.oec_msg.PriceHideInfo price_hide_info = 17;  // unverified
+}
+
+message ProductItem {
+  int64 product_id = 1;  // unverified
+  .webcast.data.oec_msg.BagIndex bag_index = 2;  // unverified
+  .webcast.data.oec_msg.Title title = 3;  // unverified
+  .webcast.data.Image cover = 4;  // unverified
+  .webcast.data.oec_msg.AtmosphereInfo atmosphere_info = 5;  // unverified
+  .webcast.data.oec_msg.ShopBrandLogo shop_brand_logo = 6;  // unverified
+  .webcast.data.oec_msg.LiveFlashSaleInfo live_flash_sale_info = 7;  // unverified
+  .webcast.data.oec_msg.AuctionInfo auction_info = 8;  // unverified
+}
+
+message ReqItem {
+  .webcast.data.oec_msg.PathScene scene = 1;  // unverified
+  .webcast.data.oec_msg.DispersionParam dispersion_param = 2;  // unverified
+}
+
+message ScrollElement {
+  string product_title = 1;  // unverified
+}
+
+message ShopBrandLogo {
+  string seller_name = 1;  // unverified
+  .webcast.data.Image seller_logo = 2;  // unverified
+  .webcast.data.Image blue_v_image = 3;  // unverified
+  .webcast.data.Image dark_blue_v_image = 4;  // unverified
+  .webcast.data.Image top_brand_image = 5;  // unverified
+  .webcast.data.Image dark_top_brand_image = 6;  // unverified
+}
+
+message Title {
+  string text = 1;  // unverified
+}
+
+message UserInfo {
+  int64 user_id = 1;  // unverified
+  string nick_name = 2;  // unverified
+  .webcast.data.Image avatar = 3;  // unverified
+  bool is_winner = 4;  // unverified
+  string user_id_str = 5;  // unverified
+}
+
+message VoucherItem {
+  int64 voucher_type_id = 1;  // unverified
+  int64 task_id = 2;  // unverified
+  .webcast.data.oec_msg.InteractiveTaskType task_type = 3;  // unverified
+  .webcast.data.oec_msg.LiveVoucherType live_voucher_type = 4;  // unverified
+  string creator_operation_unique_id = 5;  // unverified
+  string voucher_max_face_value = 6;  // unverified
+}

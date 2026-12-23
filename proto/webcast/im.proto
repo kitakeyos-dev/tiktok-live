@@ -11,6 +11,7 @@ import "tikcast/linkmic/common.proto";
 import "webcast/data.proto";
 import "webcast/data/game_highlight_hype.proto";
 import "webcast/data/multi_guest_play.proto";
+import "webcast/data/oec_msg.proto";
 
 message AISummaryMessage {
   .webcast.im.Common common = 1;
@@ -32,6 +33,18 @@ enum ActionType {
   ACTION_TYPE_REFRESH_BANNER = 1;
 }
 
+message AddToCartButton {
+  .webcast.im.AddToCartButtonStatus status = 1;
+  string click_hint_starling = 2;  // unverified
+}
+
+enum AddToCartButtonStatus {
+  ADD_TO_CART_BUTTON_STATUS_UnknowType = 0;
+  ADD_TO_CART_BUTTON_STATUS_Enabled = 1;
+  ADD_TO_CART_BUTTON_STATUS_Disabled = 2;
+  ADD_TO_CART_BUTTON_STATUS_Hidden = 3;
+}
+
 message AnchorLeftCardRefundNotice {
   int64 anchor_id = 1;  // unverified
 }
@@ -39,6 +52,12 @@ message AnchorLeftCardRefundNotice {
 message AnchorPair {
   int64 source_anchor_id = 1;
   int64 target_anchor_id = 2;
+}
+
+enum AnchorPinCardResetType {
+  ANCHOR_PIN_CARD_RESET_TYPE_ResetTypeUnknown = 0;
+  ANCHOR_PIN_CARD_RESET_TYPE_ResetToPin = 1;
+  ANCHOR_PIN_CARD_RESET_TYPE_ResetToUnpin = 2;
 }
 
 message AnimationData {
@@ -56,10 +75,10 @@ message AnnouncementEvent {
     ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_ENDGAME = 2;
     ANNOUNCEMENT_TYPE_ANNOUNCEMENT_TYPE_RESURRECT = 3;
   }
-  .webcast.im.AnnouncementEvent.AnnouncementType announcement_type = 1;  // unverified
+  .webcast.im.AnnouncementEvent.AnnouncementType announcement_type = 1;
   int64 user_id = 2;  // unverified
-  int64 start = 3;  // unverified
-  int64 end = 4;  // unverified
+  int64 start = 3;
+  int64 end = 4;
 }
 
 message ApplyBizContent {
@@ -70,6 +89,20 @@ message ApplyContent {
   .tikcast.linkmic.common.Player applier = 1;  // unverified
   string applier_link_mic_id = 2;  // unverified
   string applier_linker_session_id = 3;  // unverified
+}
+
+message AtmosphereTagInfo {
+  .webcast.im.AtmosphereTagType tag_type = 1;  // unverified
+  repeated .webcast.im.ProductAtmosphereTag atmosphere_tags = 2;  // unverified
+  repeated .webcast.im.ProductAtmosphereTag pin_atmosphere_tags = 3;  // unverified
+}
+
+enum AtmosphereTagType {
+  ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Unknown = 0;
+  ATMOSPHERE_TAG_TYPE_AtmosphereTagType_Hot = 1;
+  ATMOSPHERE_TAG_TYPE_AtmosphereTagType_UnderStock = 2;
+  ATMOSPHERE_TAG_TYPE_AtmosphereTagType_TopSales = 3;
+  ATMOSPHERE_TAG_TYPE_AtmosphereTagType_OrderSold = 4;
 }
 
 enum AuditStatus {
@@ -342,6 +375,31 @@ message BattleUserInfoWrapper {
   .webcast.data.BattleUserInfo value = 2;
 }
 
+message BillboardDisplayResult {
+  .webcast.im.BillboardType billboard_type = 1;  // unverified
+  string billboard_id = 2;  // unverified
+  .webcast.im.DisplayResult display_result = 3;  // unverified
+}
+
+message BillboardInfo {
+  .webcast.im.BillboardType billboard_type = 1;  // unverified
+  repeated string billboard_ids = 2;  // unverified
+  int32 source_from = 3;  // unverified
+  string born_time_ms = 4;  // unverified
+  .webcast.im.BillboardVersion billboard_version = 5;  // unverified
+  map<string, string> da_info = 6;  // unverified
+}
+
+enum BillboardType {
+  BILLBOARD_TYPE_Template_Type = 0;
+  BILLBOARD_TYPE_Image_Type = 1;
+}
+
+enum BillboardVersion {
+  BILLBOARD_VERSION_BillboardDefaultVersion = 0;
+  BILLBOARD_VERSION_BillboardV1Version = 1;
+}
+
 message BizLayoutExtra {
   string layout_key = 1;
 }
@@ -371,6 +429,19 @@ message BusinessContent {
   }
 }
 
+message CampaignBannerDisplay {
+  string image_url = 1;  // unverified
+  bool campaign_banner_is_display = 2;  // unverified
+  int32 source_from = 3;  // unverified
+  string born_time_ms = 4;  // unverified
+  .webcast.im.BillboardVersion billboard_version = 5;  // unverified
+  map<string, string> da_info = 6;  // unverified
+}
+
+message CampaignBannerDisplayResult {
+  .webcast.im.DisplayResult campaign_banner_display_result = 1;  // unverified
+}
+
 message CancelApplyContent {
   .tikcast.linkmic.common.Player applier = 1;  // unverified
   string applier_link_mic_id = 2;  // unverified
@@ -395,6 +466,14 @@ message CancelJoinGroupContent {
 
 message CardObtainGuide {
   int32 not_in_use = 1;  // unverified
+}
+
+enum CardType {
+  CARD_TYPE_CardTypeNotExist = 0;
+  CARD_TYPE_CardTypePopProduct = 1;
+  CARD_TYPE_CardTypeShoppingBagList = 2;
+  CARD_TYPE_CardTypeVoucher = 3;
+  CARD_TYPE_CardTypeAuction = 99;
 }
 
 // A chat message.
@@ -525,7 +604,7 @@ message CompetitionRankListMessage {
   int64 data_version = 3;
   int64 competition_id = 4;
   repeated .webcast.data.MemberRankInfo member_rank_info = 5;
-  repeated .webcast.im.AnnouncementEvent annonuncement_events = 6;  // unverified
+  repeated .webcast.im.AnnouncementEvent annonuncement_events = 6;
   .webcast.data.PerformCountdown perform_countdown = 7;  // unverified
   .webcast.data.BattleType competition_type = 8;
   int32 max_display_count = 9;
@@ -569,6 +648,39 @@ message CreateChannelContent {
   string owner_linker_session_id = 3;  // unverified
 }
 
+enum CreatorLimitType {
+  CREATOR_LIMIT_TYPE_NotLimit = 0;
+  CREATOR_LIMIT_TYPE_ShopLimit = 1;
+  CREATOR_LIMIT_TYPE_ThirdPartyLimit = 2;
+}
+
+message DelayParam {
+  int64 min_delay_ms = 1;
+  int64 max_delay_ms = 2;
+}
+
+message DispersionInfo {
+  .webcast.im.DispersionPath dispersion_path = 1;
+  .webcast.im.DelayParam delay_param = 2;
+}
+
+enum DispersionPath {
+  DISPERSION_PATH_DispersionPathDefaultUnknowPath = 0;
+  DISPERSION_PATH_DispersionPathPopProduct = 1;
+  DISPERSION_PATH_DispersionPathPreviewAssemble = 2;
+  DISPERSION_PATH_DispersionPathPopRefresh = 3;
+  DISPERSION_PATH_DispersionPathDiffRefresh = 4;
+  DISPERSION_PATH_DispersionPathProductNum = 5;
+  DISPERSION_PATH_DispersionPathProductPromotion = 6;
+  DISPERSION_PATH_DispersionPathBillboard = 7;
+}
+
+enum DisplayResult {
+  DISPLAY_RESULT_DefaultResult = 0;
+  DISPLAY_RESULT_Success = 1;
+  DISPLAY_RESULT_Fail = 2;
+}
+
 enum DisplayStyle {
   DISPLAY_STYLE_DisplayStyleNormal = 0;
   DISPLAY_STYLE_DisplayStyleStay = 1;
@@ -582,6 +694,15 @@ message EmoteChatMessage {
   repeated .webcast.data.Emote emote_list = 3;  // unverified
   .webcast.data.MsgFilter msg_filter = 4;  // unverified
   .webcast.data.UserIdentity user_identity = 5;  // unverified
+}
+
+message EnhancementText {
+  .webcast.im.FlashSaleEnhancementTextType type = 1;  // unverified
+  repeated .webcast.im.PlaceholderInfo placeholder_info = 2;  // unverified
+}
+
+message EnhancementTextInfo {
+  repeated .webcast.im.EnhancementText enhancement_texts = 1;  // unverified
 }
 
 message EntranceGuidanceContainer {
@@ -745,6 +866,51 @@ message FansclubMessage {
 message FinishChannelContent {
   .tikcast.linkmic.common.Player owner = 1;
   int64 finish_reason = 2;
+}
+
+enum FlashSaleActivityStockShowStatus {
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Default = 0;
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_PDP_Viewer = 1;
+  FLASH_SALE_ACTIVITY_STOCK_SHOW_STATUS_FlashSaleActivityStockShowStatus_Show_Low_Stock = 2;
+}
+
+message FlashSaleAtmosphere {
+  .webcast.im.LiveFlashSaleStatus status = 1;  // unverified
+  int64 start_time = 2;  // unverified
+  int64 end_time = 3;  // unverified
+  int64 preheat_time = 4;  // unverified
+  .webcast.im.FlashSaleEnhancementInfo enhancement_info = 5;  // unverified
+  int32 pdp_viewer_count = 6;  // unverified
+}
+
+message FlashSaleAtmosphereInfo {
+  string product_id = 1;  // unverified
+  int64 activity_id = 2;  // unverified
+  .webcast.im.FlashSaleAtmosphere flash_sale_atmosphere = 3;  // unverified
+  .webcast.im.FlashSaleStock flash_sale_stock = 4;  // unverified
+  bool pinned_product = 5;  // unverified
+  bool live_only_channel = 6;  // unverified
+  .webcast.im.CreatorLimitType creator_limit_type = 7;  // unverified
+}
+
+message FlashSaleEnhancementInfo {
+  .webcast.im.FlashSaleActivityStockShowStatus stock_show_status = 1;  // unverified
+  repeated .webcast.im.UserInfo buyer_infos = 2;  // unverified
+  .webcast.im.EnhancementTextInfo enhancement_text_info = 3;  // unverified
+}
+
+enum FlashSaleEnhancementTextType {
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_Default = 0;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_PdpView = 1;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockLeft = 2;
+  FLASH_SALE_ENHANCEMENT_TEXT_TYPE_FlashSaleEnhancementTextType_StockOnlyLeft = 3;
+}
+
+message FlashSaleStock {
+  .webcast.im.LiveFlashSaleActivityStockStatus activity_stock_status = 1;  // unverified
+  int32 activity_stock = 2;  // unverified
+  string activity_stock_text = 3;  // unverified
+  int32 total_stock = 4;  // unverified
 }
 
 enum FollowType {
@@ -1024,6 +1190,13 @@ message ImDeleteMessage {
   repeated int64 delete_user_ids = 3;
 }
 
+message Img {
+  string key = 1;  // unverified
+  int32 width = 2;  // unverified
+  int32 height = 3;  // unverified
+  string url = 4;  // unverified
+}
+
 message InRoomBannerMessage {
   enum PositionType {
     POSITION_TYPE_Undefined = 0;
@@ -1037,6 +1210,14 @@ message InRoomBannerMessage {
   string extra = 2;
   .webcast.im.InRoomBannerMessage.PositionType position = 3;  // unverified
   .webcast.im.ActionType action_type = 4;  // unverified
+}
+
+enum InteractiveTaskType {
+  INTERACTIVE_TASK_TYPE_INTERACTIVE_TASK_TYPE_UNSPECIFIED = 0;
+  INTERACTIVE_TASK_TYPE_NO_LIMIT = 1;
+  INTERACTIVE_TASK_TYPE_WATCHING_TIME = 2;
+  INTERACTIVE_TASK_TYPE_FOLLOW = 3;
+  INTERACTIVE_TASK_TYPE_LiveFanFollow = 4;
 }
 
 message InviteBizContent {
@@ -1865,6 +2046,22 @@ message ListUser {
   .webcast.data.Image blurred_avatar = 10;
 }
 
+enum LiveFlashSaleActivityStockStatus {
+  LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Unknown = 0;
+  LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Sufficient = 1;
+  LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Insufficient = 2;
+  LIVE_FLASH_SALE_ACTIVITY_STOCK_STATUS_LiveFlashSaleActivityStockStatus_Soldout = 3;
+}
+
+enum LiveFlashSaleStatus {
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Unknown = 0;
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreLaunch = 1;
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_PreHeat = 2;
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Launch = 3;
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Expired = 4;
+  LIVE_FLASH_SALE_STATUS_LiveFlashSaleStatus_Deactivated = 5;
+}
+
 message LiveGameIntroMessage {
   .webcast.im.Common common = 1;
   .webcast.data.Text content = 2;
@@ -1880,6 +2077,16 @@ message LiveIntroMessage {
   int32 intro_mode = 6;
   repeated .webcast.data.BadgeStruct badges = 7;
   string content_language = 8;
+}
+
+message LivePermissionInfo {
+  int64 end_time = 1;  // unverified
+  string reason = 2;  // unverified
+}
+
+enum LiveVoucherType {
+  LIVE_VOUCHER_TYPE_LIVE_VOUCHER_TYPE_DEFAULT = 0;
+  LIVE_VOUCHER_TYPE_SURPRISE = 1;
 }
 
 message MarqueeAnnouncementMessage {
@@ -1936,7 +2143,7 @@ message MemberMessage {
   string client_live_reason = 21;
   int64 action_duration = 22;  // unverified
   string user_share_type = 23;
-  .webcast.im.DisplayStyle display_style = 24;  // unverified
+  .webcast.im.DisplayStyle display_style = 24;
   map<int32, int32> admin_permissions = 25;  // unverified
   int32 kick_source = 26;  // unverified
   int64 allow_preview_time = 27;  // unverified
@@ -2075,6 +2282,61 @@ message NotifyMessage {
   .webcast.im.EventTracking event_tracking = 13;  // unverified
 }
 
+// TikTok Shop in the LIVE: a product card shown, stock or price changed, ... `action_type` tells which.
+message OecLiveShoppingMessage {
+  enum ActionType {
+    ACTION_TYPE_LiveProductNumberChange = 0;
+    ACTION_TYPE_SetPopProduct = 1;
+    ACTION_TYPE_CancelPinProduct = 2;
+    ACTION_TYPE_ChangeBagProductOrder = 3;
+    ACTION_TYPE_BagProductStockChange = 4;
+    ACTION_TYPE_BagProductMetaInfoChange = 5;
+    ACTION_TYPE_SetProductHotTag = 6;
+    ACTION_TYPE_SetProductAtmosphereTag = 7;
+    ACTION_TYPE_BannedLivePermission = 8;
+    ACTION_TYPE_UnBannedLivePermission = 9;
+    ACTION_TYPE_FlashSaleAtmosphereStatusChange = 10;
+    ACTION_TYPE_FlashSaleAtmosphereStockChange = 11;
+    ACTION_TYPE_RefreshPinProduct = 12;
+    ACTION_TYPE_PinProductList = 13;
+    ACTION_TYPE_CancelPinProductList = 14;
+    ACTION_TYPE_BillboardDisplay = 15;
+    ACTION_TYPE_BillboardChange = 16;
+    ACTION_TYPE_BillboardDisplayResult = 17;
+    ACTION_TYPE_PromotionStatusChange = 18;
+    ACTION_TYPE_CampaignBannerDisplay = 19;
+    ACTION_TYPE_CampaignBannerDisplayResult = 20;
+    ACTION_TYPE_RefreshLiveBag = 21;
+    ACTION_TYPE_PromotionCycleStatusWithFailed = 22;
+    ACTION_TYPE_AnchorResetPinCard = 23;
+    ACTION_TYPE_RefreshLiveBagSpecificProducts = 24;
+    ACTION_TYPE_GeneralOecLiveShoppingMsgV2 = 200;
+  }
+  .webcast.im.Common common = 1;
+  .webcast.im.OecLiveShoppingMessage.ActionType action_type = 2;
+  int32 live_product_number = 3;  // unverified
+  .webcast.im.PopProduct pop_product = 4;
+  .webcast.im.TraceInfo trace_info = 5;
+  repeated .webcast.im.ProductHotTag hot_tags = 6;  // unverified
+  .webcast.im.AtmosphereTagInfo atmosphere_tag_info = 7;  // unverified
+  .webcast.im.LivePermissionInfo live_permission_info = 8;  // unverified
+  .webcast.im.ProductSnapShot product_snap_shot = 9;
+  int64 pin_card_delay_time = 10;  // unverified
+  repeated .webcast.im.FlashSaleAtmosphereInfo flash_sale_atmosphere_info = 11;  // unverified
+  .webcast.im.CardType card_type = 12;
+  .webcast.im.BillboardInfo billboard_info = 13;  // unverified
+  .webcast.im.BillboardDisplayResult billboard_display_result = 14;  // unverified
+  repeated .webcast.im.DispersionInfo dispersion_info = 15;
+  .webcast.im.PromotionInfo promotion_info = 16;  // unverified
+  .webcast.im.CampaignBannerDisplayResult campaign_banner_display_result = 17;  // unverified
+  .webcast.im.CampaignBannerDisplay campaign_banner_display = 18;  // unverified
+  .webcast.im.RefreshLiveBagInfo refresh_live_bag_info = 19;  // unverified
+  .webcast.im.AnchorPinCardResetType anchor_pin_card_reset_type = 20;  // unverified
+  .webcast.im.Voucher voucher = 21;  // unverified
+  .webcast.data.oec_msg.OecLiveShoppingMessageV2 oec_live_shopping_message_v2 = 100;  // unverified
+  string message_info = 200;  // unverified
+}
+
 enum OldSubscribeStatus {
   OLD_SUBSCRIBE_STATUS_OldSubscribeStatus_First = 0;
   OLD_SUBSCRIBE_STATUS_OldSubscribeStatus_Resub = 1;
@@ -2178,6 +2440,25 @@ message PinMessage {
   string ec_streamer_key = 36;  // unverified
 }
 
+message PlaceholderInfo {
+  string placeholder = 1;  // unverified
+  string value = 2;  // unverified
+}
+
+message PopProduct {
+  string title = 1;  // unverified
+  string price = 2;  // unverified
+  string image_url = 3;  // unverified
+  string open_url = 4;  // unverified
+  string product_type = 5;  // unverified
+  int64 product_id = 6;
+  string source = 7;  // unverified
+  int64 source_from = 8;  // unverified
+  string schema = 9;  // unverified
+  int64 platform = 10;  // unverified
+  int64 product_status = 11;  // unverified
+}
+
 message PrivilegeAdvanceMessage {
   .webcast.im.Common common = 1;
   .webcast.im.NotifyMessage notify = 2;
@@ -2188,6 +2469,32 @@ message PrivilegeAdvanceMessage {
   .webcast.data.Image background = 7;
   string sub_type = 8;
   .webcast.data.PrivilegeLogExtra privilege_log_extra = 100;
+}
+
+message ProductAtmosphereTag {
+  string product_id = 1;  // unverified
+  string tag_desc = 2;  // unverified
+  int64 count = 3;  // unverified
+}
+
+message ProductHotTag {
+  string product_id = 1;  // unverified
+  int64 hot_count = 2;  // unverified
+}
+
+message ProductSnapShot {
+  string product_id = 1;
+  string title = 2;  // unverified
+  .webcast.im.Img cover = 3;  // unverified
+  .webcast.im.StockType stock_type = 4;
+  int64 timestamp = 5;
+  .webcast.im.AddToCartButton add_to_cart_button = 6;
+}
+
+message PromotionInfo {
+  string promotion_id = 1;  // unverified
+  string failed_message = 2;  // unverified
+  repeated string product_ids = 100;  // unverified
 }
 
 message PublicAreaCommon {
@@ -2335,6 +2642,17 @@ message QuestionNewMessage {
   .webcast.data.InteractionQuestion data = 2;  // unverified
 }
 
+message RefreshLiveBagInfo {
+  repeated .webcast.im.RefreshLiveBagType refresh_live_bag_types = 1;  // unverified
+}
+
+enum RefreshLiveBagType {
+  REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeUnknown = 0;
+  REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeProductList = 1;
+  REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypeTab = 2;
+  REFRESH_LIVE_BAG_TYPE_RefreshLiveBagTypePromotionHighlight = 3;
+}
+
 message ReplyBizContent {
   int32 link_type = 1;  // unverified
   int32 is_turn_off_invitation = 2;  // unverified
@@ -2474,6 +2792,12 @@ message SpecifiedDisplayText {
   .webcast.data.Text display_text = 2;
 }
 
+enum StockType {
+  STOCK_TYPE_UnknownType = 0;
+  STOCK_TYPE_SoldOut = 1;
+  STOCK_TYPE_Replenishment = 2;
+}
+
 // Someone subscribed (Super Fan).
 message SubNotifyMessage {
   .webcast.im.Common common = 1;  // unverified
@@ -2512,6 +2836,14 @@ enum SubscribingStatus {
 message SupportedActionsWrapper {
   int64 key = 1;  // unverified
   bool value = 2;  // unverified
+}
+
+message TraceInfo {
+  int64 operate_time = 1;
+  int64 arrival_time = 2;
+  int64 send_time = 3;
+  map<string, int64> trace_time_map = 10;
+  map<string, string> da_info = 11;
 }
 
 // A viewer who is not logged in joined.
@@ -2635,6 +2967,11 @@ message UserFanTicket {
   string ticket_ui_style_v2 = 12;
 }
 
+message UserInfo {
+  int64 user_id = 1;  // unverified
+  .webcast.data.Image avatar = 2;  // unverified
+}
+
 message UserPlayInfo {
   int64 play_id = 1;  // unverified
   .webcast.data.multi_guest_play.PlayScene play_scene = 2;  // unverified
@@ -2643,6 +2980,15 @@ message UserPlayInfo {
   int64 target_score = 5;  // unverified
   .webcast.data.multi_guest_play.PlayUserTag user_tag = 6;  // unverified
   int64 play_round_id = 7;  // unverified
+}
+
+message Voucher {
+  int64 voucher_type_id = 1;  // unverified
+  int64 task_id = 2;  // unverified
+  .webcast.im.InteractiveTaskType task_type = 3;  // unverified
+  .webcast.im.LiveVoucherType live_voucher_type = 4;  // unverified
+  string creator_operation_unique_id = 5;  // unverified
+  string voucher_max_face_value = 6;  // unverified
 }
 
 message WaveAlgorithmData {

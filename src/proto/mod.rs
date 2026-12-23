@@ -18,6 +18,9 @@ pub mod webcast {
         pub mod multi_guest_play {
             include!("webcast.data.multi_guest_play.rs");
         }
+        pub mod oec_msg {
+            include!("webcast.data.oec_msg.rs");
+        }
     }
     pub mod im {
         include!("webcast.im.rs");
