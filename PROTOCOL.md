@@ -79,12 +79,12 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 730 messages, 4,000 fields, 280 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 760 messages, 4,100 fields, 290 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,011 messages of 54 methods from over
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,056 messages of 56 methods from over
 ten channels, no wrong type and three unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
 
@@ -121,6 +121,11 @@ Meanings checked against real messages:
 - `RankTextMessage.scene` 1: `cur_user_id` went from place `owner_idx_before_update` to `owner_idx_after_update` among
   the top viewers.
 - `GiftTrayInfo` 17 held the text `goal_reached` and 18 an image address; the schema has no name for either.
+- `CompetitionMessage`, a match inside one LIVE (`biz_common.type` 52, `GroupShow`): `type` 3 `start`, 6 `score_change`
+  after gifts, 5 `settle_end` a few seconds after `end_timestamp`, with `result` 1 won, 2 lost. Each team lists at most
+  its three top `contributors`.
+- `CaptionMessage`: one message per language for the same `sentence_id`; the translations of a sentence can be split
+  over several messages.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

@@ -104,6 +104,8 @@ events! {
     /// Animated banner over the chat (high-level viewer joined, fan club level up, ...).
     Barrage(BarrageMessage) = "barrage",
     BattleGameplay(BattleGameplayMessage) = "battleGameplay",
+    /// Live captions of what is being said, one message per language, TikTok's translations included.
+    Caption(CaptionMessage) = "caption",
     /// A small prompt with a button over the chat, such as a reminder to pin something: see `scene` and `desc`.
     Capsule(CapsuleMessage) = "capsule",
     Chat(ChatMessage) = "chat",
@@ -111,6 +113,9 @@ events! {
     CohostLayoutUpdate(CohostLayoutUpdateMessage) = "cohostLayoutUpdate",
     /// Many viewers posting the same comment, counted; the comments themselves still arrive as [`Event::Chat`].
     CommentTray(CommentTrayMessage) = "commentTray",
+    /// A match inside one LIVE, such as between two members of a group LIVE: `type` says which part is filled in (3 `start`,
+    /// 6 `score_change`, 5 `settle_end`). PK battles between rooms are [`Event::LinkMicBattle`].
+    Competition(CompetitionMessage) = "competition",
     /// Ranking of a competition between the members of a group LIVE.
     CompetitionRankList(CompetitionRankListMessage) = "competitionRankList",
     /// Room control other than the end of the LIVE (which is [`Event::Ended`]).

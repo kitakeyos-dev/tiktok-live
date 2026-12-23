@@ -1111,6 +1111,83 @@ pub struct BattleUserInfoWrapper {
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct BeansAvatar {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub gift_id: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub contributor: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::CompetitionContributorInfo>,
+    >,
+    /// unverified
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub incremental_avatar_count: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct BeansBomb {
+    /// unverified
+    #[prost(enumeration = "beans_bomb::BombType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub bomb_type: i32,
+    /// unverified
+    #[prost(int64, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::ids_as_strings")]
+    pub target_anchor_ids: ::prost::alloc::vec::Vec<i64>,
+}
+/// Nested message and enum types in `BeansBomb`.
+pub mod beans_bomb {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum BombType {
+        BombTypeUnknown = 0,
+        BombTypeSystem = 1,
+        BombTypeCombo = 2,
+    }
+    impl BombType {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::BombTypeUnknown => "BOMB_TYPE_BOMB_TYPE_UNKNOWN",
+                Self::BombTypeSystem => "BOMB_TYPE_BOMB_TYPE_SYSTEM",
+                Self::BombTypeCombo => "BOMB_TYPE_BOMB_TYPE_COMBO",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "BOMB_TYPE_BOMB_TYPE_UNKNOWN" => Some(Self::BombTypeUnknown),
+                "BOMB_TYPE_BOMB_TYPE_SYSTEM" => Some(Self::BombTypeSystem),
+                "BOMB_TYPE_BOMB_TYPE_COMBO" => Some(Self::BombTypeCombo),
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BillboardDisplayResult {
     /// unverified
     #[prost(enumeration = "BillboardType", tag = "1")]
@@ -1826,6 +1903,60 @@ pub struct CapsuleMessage {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CaptionContent {
+    #[prost(string, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub lang: ::prost::alloc::string::String,
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub content: ::prost::alloc::string::String,
+}
+/// Live captions, one message per language.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CaptionMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub timestamp_ms: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub duration_ms: i64,
+    #[prost(message, repeated, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub content: ::prost::alloc::vec::Vec<CaptionContent>,
+    #[prost(int64, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub sentence_id: i64,
+    #[prost(int64, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub sequence_id: i64,
+    #[prost(bool, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub definite: bool,
+    /// unverified
+    #[prost(int64, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub speaker_user_id: i64,
+    /// unverified
+    #[prost(string, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub speaker_user_name: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub round_id: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct CardObtainGuide {
     /// unverified
@@ -2203,6 +2334,73 @@ pub struct Common {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub dispatch_strategy: i32,
 }
+/// A match inside one LIVE, such as between two members of a group LIVE; `type` says which part is filled in.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub biz_common: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::CompetitionCommon>,
+    >,
+    #[prost(enumeration = "CompetitionMessageType", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub r#type: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "200")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub cross_room_layout: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::LayoutData>,
+    >,
+    #[prost(
+        oneof = "competition_message::Content",
+        tags = "100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110"
+    )]
+    pub content: ::core::option::Option<competition_message::Content>,
+}
+/// Nested message and enum types in `CompetitionMessage`.
+pub mod competition_message {
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Content {
+        /// unverified
+        #[prost(message, tag = "100")]
+        Initiate(super::super::data::CompetitionInitiate),
+        /// unverified
+        #[prost(message, tag = "101")]
+        Reply(super::super::data::CompetitionReply),
+        #[prost(message, tag = "102")]
+        Start(super::CompetitionStart),
+        /// unverified
+        #[prost(message, tag = "103")]
+        SettleStart(super::super::data::CompetitionSettleStart),
+        #[prost(message, tag = "104")]
+        SettleEnd(super::super::data::CompetitionSettleEnd),
+        #[prost(message, tag = "105")]
+        ScoreChange(super::CompetitionScoreChange),
+        /// unverified
+        #[prost(message, tag = "106")]
+        Finish(super::super::data::CompetitionFinish),
+        /// unverified
+        #[prost(message, tag = "107")]
+        SwitchTurn(super::super::data::CompetitionSwitchTurn),
+        /// unverified
+        #[prost(message, tag = "108")]
+        BeansBomb(super::BeansBomb),
+        /// enum BeansArtifacts is not in the web bundles
+        ///
+        /// unverified
+        #[prost(int32, tag = "109")]
+        BeansArtifacts(i32),
+        /// unverified
+        #[prost(message, tag = "110")]
+        BeansAvatar(super::BeansAvatar),
+    }
+}
 /// Ranking of a competition between the members of a group LIVE.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -2240,6 +2438,173 @@ pub struct CompetitionRankListMessage {
     #[prost(int32, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub max_display_count: i32,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionScoreChange {
+    #[prost(message, repeated, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub team_infos: ::prost::alloc::vec::Vec<super::data::CompetitionResultsTeamInfo>,
+    /// unverified
+    #[prost(enumeration = "competition_score_change::TriggerReason", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub trigger_reason: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "50")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub effect_infos: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::BattleEffectInfos>,
+    >,
+    #[prost(oneof = "competition_score_change::BizInfo", tags = "100")]
+    pub biz_info: ::core::option::Option<competition_score_change::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionScoreChange`.
+pub mod competition_score_change {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(enumeration = "super::super::data::TakeTheStageStatus", tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub status: i32,
+        /// unverified
+        #[prost(int64, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub performance_start_time: i64,
+        /// unverified
+        #[prost(message, optional, boxed, tag = "3")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub order_info: ::core::option::Option<
+            ::prost::alloc::boxed::Box<super::super::data::TakeTheStageOrderInfo>,
+        >,
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum TriggerReason {
+        TriggerReasonUnknown = 0,
+        TriggerReasonScoreUpdate = 1,
+        TriggerReasonOptOutUpdate = 2,
+    }
+    impl TriggerReason {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::TriggerReasonUnknown => "TRIGGER_REASON_TRIGGER_REASON_UNKNOWN",
+                Self::TriggerReasonScoreUpdate => {
+                    "TRIGGER_REASON_TRIGGER_REASON_SCORE_UPDATE"
+                }
+                Self::TriggerReasonOptOutUpdate => {
+                    "TRIGGER_REASON_TRIGGER_REASON_OPT_OUT_UPDATE"
+                }
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "TRIGGER_REASON_TRIGGER_REASON_UNKNOWN" => {
+                    Some(Self::TriggerReasonUnknown)
+                }
+                "TRIGGER_REASON_TRIGGER_REASON_SCORE_UPDATE" => {
+                    Some(Self::TriggerReasonScoreUpdate)
+                }
+                "TRIGGER_REASON_TRIGGER_REASON_OPT_OUT_UPDATE" => {
+                    Some(Self::TriggerReasonOptOutUpdate)
+                }
+                _ => None,
+            }
+        }
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        TakeTheStageBiz(TakeTheStageBiz),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionStart {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub competition_start_time: i64,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiate_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::CompetitionInitiateInfo>,
+    >,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end_timestamp: i64,
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub actual_end_timestamp: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "50")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub effect_infos: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::BattleEffectInfos>,
+    >,
+    /// unverified
+    #[prost(enumeration = "super::data::MatchGameplayOption", tag = "51")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub gameplay_option: i32,
+    #[prost(map = "string, message", tag = "52")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub combo_info_map: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        super::data::BattleComboInfoV2,
+    >,
+    #[prost(oneof = "competition_start::BizInfo", tags = "100, 101")]
+    pub biz_info: ::core::option::Option<competition_start::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionStart`.
+pub mod competition_start {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct BeansBiz {
+        /// unverified
+        #[prost(int64, repeated, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub system_bomb_intervals: ::prost::alloc::vec::Vec<i64>,
+    }
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(int64, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub planned_performance_end_time: i64,
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, Eq, Hash, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        BeansBiz(BeansBiz),
+        /// unverified
+        #[prost(message, tag = "101")]
+        TakeTheStageBiz(TakeTheStageBiz),
+    }
 }
 /// Room control.
 #[derive(::serde::Serialize)]
@@ -6948,7 +7313,6 @@ pub struct ListChangeBizContent {
     #[prost(map = "int64, message", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub ab_infos: ::std::collections::HashMap<i64, super::data::CohostAbInfo>,
-    /// unverified
     #[prost(map = "int64, message", tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub guest_user_infos: ::std::collections::HashMap<
@@ -11032,6 +11396,111 @@ impl CommentTag {
             "COMMENT_TAG_COMMENT_TAG_NORMAL" => Some(Self::CommentTagNormal),
             "COMMENT_TAG_COMMENT_TAG_CANDIDATE" => Some(Self::CommentTagCandidate),
             "COMMENT_TAG_COMMENT_TAG_OVERAGE" => Some(Self::CommentTagOverage),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionMessageType {
+    CompetitionMessageTypeUnknown = 0,
+    CompetitionMessageTypeInitiate = 1,
+    CompetitionMessageTypeReply = 2,
+    CompetitionMessageTypeStart = 3,
+    CompetitionMessageTypeSettleStart = 4,
+    CompetitionMessageTypeSettleEnd = 5,
+    CompetitionMessageTypeScoreChange = 6,
+    CompetitionMessageTypeFinish = 7,
+    CompetitionMessageTypeSwitchTurn = 8,
+    CompetitionMessageTypeBeansBomb = 9,
+    CompetitionMessageTypeBeansArtifacts = 10,
+    CompetitionMessageTypeBeansAvatar = 11,
+}
+impl CompetitionMessageType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionMessageTypeUnknown => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_UNKNOWN"
+            }
+            Self::CompetitionMessageTypeInitiate => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_INITIATE"
+            }
+            Self::CompetitionMessageTypeReply => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_REPLY"
+            }
+            Self::CompetitionMessageTypeStart => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_START"
+            }
+            Self::CompetitionMessageTypeSettleStart => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_START"
+            }
+            Self::CompetitionMessageTypeSettleEnd => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_END"
+            }
+            Self::CompetitionMessageTypeScoreChange => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SCORE_CHANGE"
+            }
+            Self::CompetitionMessageTypeFinish => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_FINISH"
+            }
+            Self::CompetitionMessageTypeSwitchTurn => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SWITCH_TURN"
+            }
+            Self::CompetitionMessageTypeBeansBomb => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_BOMB"
+            }
+            Self::CompetitionMessageTypeBeansArtifacts => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_ARTIFACTS"
+            }
+            Self::CompetitionMessageTypeBeansAvatar => {
+                "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_AVATAR"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_UNKNOWN" => {
+                Some(Self::CompetitionMessageTypeUnknown)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_INITIATE" => {
+                Some(Self::CompetitionMessageTypeInitiate)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_REPLY" => {
+                Some(Self::CompetitionMessageTypeReply)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_START" => {
+                Some(Self::CompetitionMessageTypeStart)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_START" => {
+                Some(Self::CompetitionMessageTypeSettleStart)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_END" => {
+                Some(Self::CompetitionMessageTypeSettleEnd)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SCORE_CHANGE" => {
+                Some(Self::CompetitionMessageTypeScoreChange)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_FINISH" => {
+                Some(Self::CompetitionMessageTypeFinish)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SWITCH_TURN" => {
+                Some(Self::CompetitionMessageTypeSwitchTurn)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_BOMB" => {
+                Some(Self::CompetitionMessageTypeBeansBomb)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_ARTIFACTS" => {
+                Some(Self::CompetitionMessageTypeBeansArtifacts)
+            }
+            "COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_AVATAR" => {
+                Some(Self::CompetitionMessageTypeBeansAvatar)
+            }
             _ => None,
         }
     }

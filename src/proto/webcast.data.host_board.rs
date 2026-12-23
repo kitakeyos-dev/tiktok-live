@@ -210,7 +210,6 @@ pub struct MultiHostBoard {
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub position: ::core::option::Option<::prost::alloc::boxed::Box<DisplayPosition>>,
-    /// unverified
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cur_board_id: ::prost::alloc::string::String,

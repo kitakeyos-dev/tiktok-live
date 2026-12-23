@@ -177,7 +177,6 @@ pub struct AssetBundle {
     pub prefab_bundle: ::core::option::Option<
         ::prost::alloc::boxed::Box<asset_bundle::PrefabBundle>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub stream_effect_spec: ::core::option::Option<
@@ -481,15 +480,12 @@ pub struct BattleComboInfoV2 {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BattleEffect {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub r#type: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub uid_list: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    /// unverified
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_extra: ::prost::alloc::string::String,
@@ -498,11 +494,9 @@ pub struct BattleEffect {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BattleEffectInfos {
-    /// unverified
     #[prost(message, repeated, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_info_list: ::prost::alloc::vec::Vec<BattleEffect>,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_list_version: i64,
@@ -1802,6 +1796,528 @@ pub struct CommunityHeartMeInfo {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionAbInfo {
+    /// unverified
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub tts: ::core::option::Option<
+        ::prost::alloc::boxed::Box<competition_ab_info::TakeTheStageAbInfo>,
+    >,
+}
+/// Nested message and enum types in `CompetitionABInfo`.
+pub mod competition_ab_info {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct TakeTheStageAbInfo {
+        /// unverified
+        #[prost(bool, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub atmosphere_animation: bool,
+        /// unverified
+        #[prost(bool, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub atmosphere_duration: bool,
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionCommon {
+    #[prost(enumeration = "BattleType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub r#type: i32,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub channel_id: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub competition_id: i64,
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub room_id: i64,
+    /// unverified
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub competition_id_str: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub room_id_str: ::prost::alloc::string::String,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionContributorInfo {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user: ::core::option::Option<::prost::alloc::boxed::Box<CompetitionUserBase>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub score: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub avatar: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionFinish {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub competition_finish_time: i64,
+    /// unverified
+    #[prost(enumeration = "CompetitionEndReason", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reason: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub leave_user: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionUserBase>,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionInitiate {
+    /// unverified
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiate_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionInitiateInfo>,
+    >,
+    /// unverified
+    #[prost(map = "int64, enumeration(GiftPermissionType)", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub gift_permissions: ::std::collections::HashMap<i64, i32>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionInitiateInfo {
+    /// unverified
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiator: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionUserBase>,
+    >,
+    /// unverified
+    #[prost(enumeration = "CompetitionInitiateType", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiate_type: i32,
+    #[prost(message, repeated, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub teams: ::prost::alloc::vec::Vec<CompetitionTeamBase>,
+    /// unverified
+    #[prost(map = "int64, message", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub ab_infos: ::std::collections::HashMap<i64, CompetitionAbInfo>,
+    #[prost(oneof = "competition_initiate_info::BizInfo", tags = "100, 101")]
+    pub biz_info: ::core::option::Option<competition_initiate_info::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionInitiateInfo`.
+pub mod competition_initiate_info {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct BeansBiz {
+        /// unverified
+        #[prost(int64, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub game_version: i64,
+    }
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(message, repeated, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub anchors: ::prost::alloc::vec::Vec<take_the_stage_biz::AnchorInfo>,
+        /// unverified
+        #[prost(int64, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub take_the_stage_version: i64,
+        /// unverified
+        #[prost(int64, tag = "3")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub performance_duration: i64,
+    }
+    /// Nested message and enum types in `TakeTheStageBiz`.
+    pub mod take_the_stage_biz {
+        #[derive(::serde::Serialize)]
+        #[non_exhaustive]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+        pub struct AnchorInfo {
+            /// unverified
+            #[prost(int64, tag = "1")]
+            #[serde(skip_serializing_if = "crate::ext::is_default")]
+            #[serde(serialize_with = "crate::ext::as_string")]
+            pub user_id: i64,
+            /// unverified
+            #[prost(int64, tag = "2")]
+            #[serde(skip_serializing_if = "crate::ext::is_default")]
+            pub default_order: i64,
+        }
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        TakeTheStageBiz(TakeTheStageBiz),
+        /// unverified
+        #[prost(message, tag = "101")]
+        BeansBiz(BeansBiz),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionReply {
+    /// unverified
+    #[prost(enumeration = "CompetitionReplyType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reply_type: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub replier: ::core::option::Option<::prost::alloc::boxed::Box<CompetitionUserBase>>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiate: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionInitiate>,
+    >,
+    /// unverified
+    #[prost(map = "int64, message", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub ab_info: ::std::collections::HashMap<i64, CompetitionAbInfo>,
+    /// unverified
+    #[prost(enumeration = "CompetitionTriggerSource", tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reply_source: i32,
+    #[prost(oneof = "competition_reply::BizInfo", tags = "100, 101")]
+    pub biz_info: ::core::option::Option<competition_reply::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionReply`.
+pub mod competition_reply {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct BeansBiz {
+        /// unverified
+        #[prost(enumeration = "super::BeansRejectReason", tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub reject_reason: i32,
+    }
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(enumeration = "super::TakeTheStageStatus", tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub take_the_stage_status: i32,
+        /// unverified
+        #[prost(int64, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub performance_start_time: i64,
+        /// unverified
+        #[prost(message, repeated, tag = "3")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub anchors: ::prost::alloc::vec::Vec<take_the_stage_biz::AnchorInfo>,
+        /// unverified
+        #[prost(int64, tag = "4")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub planned_performance_end_time: i64,
+    }
+    /// Nested message and enum types in `TakeTheStageBiz`.
+    pub mod take_the_stage_biz {
+        #[derive(::serde::Serialize)]
+        #[non_exhaustive]
+        #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+        pub struct AnchorInfo {
+            /// unverified
+            #[prost(int64, tag = "1")]
+            #[serde(skip_serializing_if = "crate::ext::is_default")]
+            #[serde(serialize_with = "crate::ext::as_string")]
+            pub user_id: i64,
+            /// unverified
+            #[prost(int64, tag = "2")]
+            #[serde(skip_serializing_if = "crate::ext::is_default")]
+            pub default_order: i64,
+        }
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        TakeTheStageBiz(TakeTheStageBiz),
+        /// unverified
+        #[prost(message, tag = "101")]
+        BeansBiz(BeansBiz),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionResultsTeamInfo {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub team_id: i64,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub rank: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub score: i64,
+    #[prost(enumeration = "competition_results_team_info::Result", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub result: i32,
+    #[prost(message, repeated, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub contributors: ::prost::alloc::vec::Vec<CompetitionContributorInfo>,
+    #[prost(message, repeated, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub members: ::prost::alloc::vec::Vec<CompetitionTeamMemberInfo>,
+    /// unverified
+    #[prost(string, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub team_id_str: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub self_contributor: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionContributorInfo>,
+    >,
+    #[prost(string, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub formatted_score: ::prost::alloc::string::String,
+}
+/// Nested message and enum types in `CompetitionResultsTeamInfo`.
+pub mod competition_results_team_info {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Result {
+        ResultUnknown = 0,
+        ResultWin = 1,
+        ResultLose = 2,
+        ResultDraw = 3,
+    }
+    impl Result {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::ResultUnknown => "RESULT_RESULT_UNKNOWN",
+                Self::ResultWin => "RESULT_RESULT_WIN",
+                Self::ResultLose => "RESULT_RESULT_LOSE",
+                Self::ResultDraw => "RESULT_RESULT_DRAW",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "RESULT_RESULT_UNKNOWN" => Some(Self::ResultUnknown),
+                "RESULT_RESULT_WIN" => Some(Self::ResultWin),
+                "RESULT_RESULT_LOSE" => Some(Self::ResultLose),
+                "RESULT_RESULT_DRAW" => Some(Self::ResultDraw),
+                _ => None,
+            }
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionSettleEnd {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub planned_finish_time: i64,
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub team_infos: ::prost::alloc::vec::Vec<CompetitionResultsTeamInfo>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub leave_user: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionUserBase>,
+    >,
+    #[prost(enumeration = "CompetitionEndReason", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reason: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub match_punish_extra_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<MatchPunishExtraInfo>,
+    >,
+    #[prost(string, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub mvp_user_id: ::prost::alloc::string::String,
+    #[prost(map = "string, message", tag = "52")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub combo_info_map: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        BattleComboInfoV2,
+    >,
+    #[prost(oneof = "competition_settle_end::BizInfo", tags = "100")]
+    pub biz_info: ::core::option::Option<competition_settle_end::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionSettleEnd`.
+pub mod competition_settle_end {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(enumeration = "super::TakeTheStageStatus", tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub take_the_stage_status: i32,
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        TakeTheStageBiz(TakeTheStageBiz),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionSettleStart {
+    /// unverified
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub planned_settlement_end_time: i64,
+    /// unverified
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub extra_time_interval: i64,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiator: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionUserBase>,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionSwitchTurn {
+    #[prost(oneof = "competition_switch_turn::BizInfo", tags = "100")]
+    pub biz_info: ::core::option::Option<competition_switch_turn::BizInfo>,
+}
+/// Nested message and enum types in `CompetitionSwitchTurn`.
+pub mod competition_switch_turn {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct TakeTheStageBiz {
+        /// unverified
+        #[prost(int64, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub performance_start_time: i64,
+        /// unverified
+        #[prost(message, optional, boxed, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub order_info: ::core::option::Option<
+            ::prost::alloc::boxed::Box<super::TakeTheStageOrderInfo>,
+        >,
+        /// unverified
+        #[prost(int64, tag = "3")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub planned_performance_end_time: i64,
+        /// unverified
+        #[prost(bool, tag = "4")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub initiate_auto_final_call: bool,
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum BizInfo {
+        /// unverified
+        #[prost(message, tag = "100")]
+        TakeTheStageBiz(TakeTheStageBiz),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CompetitionTeamBase {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub team_id: i64,
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub users: ::prost::alloc::vec::Vec<CompetitionUserBase>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionTeamMemberInfo {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user: ::core::option::Option<::prost::alloc::boxed::Box<CompetitionUserBase>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub score: i64,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct CompetitionUserBase {
+    #[prost(int64, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub user_id: i64,
+    #[prost(enumeration = "CompetitionRoleType", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub role: i32,
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub nickname: ::prost::alloc::string::String,
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub avatar: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub user_id_str: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(bool, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub is_enigma: bool,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CriticalStrikeCardInfo {
     #[prost(string, tag = "1")]
@@ -2779,7 +3295,6 @@ pub struct GiftEffectSpecs {
     pub serial_spec: ::core::option::Option<
         ::prost::alloc::boxed::Box<GiftEffectSerialSpec>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub stream_effect_spec: ::core::option::Option<
@@ -2802,12 +3317,10 @@ pub struct GiftEffectSpecs {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GiftEffectStreamSpec {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub basic_asset_id: i64,
-    /// unverified
     #[prost(int64, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::ids_as_strings")]
@@ -3140,7 +3653,6 @@ pub struct GiftStruct {
     #[prost(bool, tag = "50")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub is_effect_befview: bool,
-    /// unverified
     #[prost(bool, tag = "51")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub is_random_gift: bool,
@@ -3857,7 +4369,6 @@ pub struct GiftTrayInfo {
     #[prost(bool, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub can_mirror: bool,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub tray_normal_bg_img: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
@@ -3873,7 +4384,6 @@ pub struct GiftTrayInfo {
     #[prost(string, repeated, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub tray_small_bg_color: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub right_tag_text: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
@@ -3881,19 +4391,15 @@ pub struct GiftTrayInfo {
     #[prost(message, optional, boxed, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub right_tag_bg_img: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
-    /// unverified
     #[prost(string, repeated, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub right_tag_bg_color: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    /// unverified
     #[prost(string, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub tray_name_text_color: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub tray_desc_text_color: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "12")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub right_tag_jump_schema: ::prost::alloc::string::String,
@@ -4156,11 +4662,9 @@ pub struct GoalPinInfo {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GoalReward {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reward_content: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub top_n: i32,
@@ -4168,7 +4672,6 @@ pub struct GoalReward {
     #[prost(bool, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub has_sticker: bool,
-    /// unverified
     #[prost(int32, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub audit_status: i32,
@@ -4184,7 +4687,6 @@ pub struct GoalReward {
     #[prost(enumeration = "GoalRewardSource", tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reward_source: i32,
-    /// unverified
     #[prost(bool, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub is_hit_opt_ab: bool,
@@ -5078,7 +5580,6 @@ pub struct LynxGiftExtra {
     #[prost(string, repeated, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub params: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
-    /// unverified
     #[prost(string, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub extra: ::prost::alloc::string::String,
@@ -6897,6 +7398,101 @@ pub mod tag_v2 {
         /// unverified
         #[prost(int64, tag = "11")]
         CohostHistoryDay(i64),
+    }
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct TakeTheStageOrderInfo {
+    /// unverified
+    #[prost(message, repeated, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub anchors: ::prost::alloc::vec::Vec<take_the_stage_order_info::AnchorInfo>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub initiator: ::core::option::Option<
+        ::prost::alloc::boxed::Box<CompetitionUserBase>,
+    >,
+    /// unverified
+    #[prost(enumeration = "take_the_stage_order_info::SwitchTurnReason", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub switch_turn_reason: i32,
+}
+/// Nested message and enum types in `TakeTheStageOrderInfo`.
+pub mod take_the_stage_order_info {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
+    pub struct AnchorInfo {
+        /// unverified
+        #[prost(int64, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        #[serde(serialize_with = "crate::ext::as_string")]
+        pub user_id: i64,
+        /// unverified
+        #[prost(int64, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub default_order: i64,
+    }
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum SwitchTurnReason {
+        SwitchTurnReasonUnknown = 0,
+        SwitchTurnReasonUserClick = 1,
+        SwitchTurnReasonUserLeft = 2,
+        SwitchTurnReasonCountdownEnd = 3,
+    }
+    impl SwitchTurnReason {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::SwitchTurnReasonUnknown => {
+                    "SWITCH_TURN_REASON_SWITCH_TURN_REASON_UNKNOWN"
+                }
+                Self::SwitchTurnReasonUserClick => {
+                    "SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_CLICK"
+                }
+                Self::SwitchTurnReasonUserLeft => {
+                    "SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_LEFT"
+                }
+                Self::SwitchTurnReasonCountdownEnd => {
+                    "SWITCH_TURN_REASON_SWITCH_TURN_REASON_COUNTDOWN_END"
+                }
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "SWITCH_TURN_REASON_SWITCH_TURN_REASON_UNKNOWN" => {
+                    Some(Self::SwitchTurnReasonUnknown)
+                }
+                "SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_CLICK" => {
+                    Some(Self::SwitchTurnReasonUserClick)
+                }
+                "SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_LEFT" => {
+                    Some(Self::SwitchTurnReasonUserLeft)
+                }
+                "SWITCH_TURN_REASON_SWITCH_TURN_REASON_COUNTDOWN_END" => {
+                    Some(Self::SwitchTurnReasonCountdownEnd)
+                }
+                _ => None,
+            }
+        }
     }
 }
 #[derive(::serde::Serialize)]
@@ -11523,6 +12119,83 @@ impl BattleType {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum BeansRejectReason {
+    BeansRejectReasonUnknown = 0,
+    BeansRejectReasonNormal = 1,
+    BeansRejectReasonTimeout = 2,
+    BeansRejectReasonUsersNotMatch = 3,
+    BeansRejectReasonLowPerformance = 4,
+    BeansRejectReasonGameNotReady = 5,
+    BeansRejectReasonGameVersionTooLow = 6,
+    BeansRejectReasonInGiftArena = 7,
+}
+impl BeansRejectReason {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::BeansRejectReasonUnknown => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_UNKNOWN"
+            }
+            Self::BeansRejectReasonNormal => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_NORMAL"
+            }
+            Self::BeansRejectReasonTimeout => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_TIMEOUT"
+            }
+            Self::BeansRejectReasonUsersNotMatch => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_USERS_NOT_MATCH"
+            }
+            Self::BeansRejectReasonLowPerformance => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_LOW_PERFORMANCE"
+            }
+            Self::BeansRejectReasonGameNotReady => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_NOT_READY"
+            }
+            Self::BeansRejectReasonGameVersionTooLow => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_VERSION_TOO_LOW"
+            }
+            Self::BeansRejectReasonInGiftArena => {
+                "BEANS_REJECT_REASON_BEANS_REJECT_REASON_IN_GIFT_ARENA"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_UNKNOWN" => {
+                Some(Self::BeansRejectReasonUnknown)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_NORMAL" => {
+                Some(Self::BeansRejectReasonNormal)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_TIMEOUT" => {
+                Some(Self::BeansRejectReasonTimeout)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_USERS_NOT_MATCH" => {
+                Some(Self::BeansRejectReasonUsersNotMatch)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_LOW_PERFORMANCE" => {
+                Some(Self::BeansRejectReasonLowPerformance)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_NOT_READY" => {
+                Some(Self::BeansRejectReasonGameNotReady)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_VERSION_TOO_LOW" => {
+                Some(Self::BeansRejectReasonGameVersionTooLow)
+            }
+            "BEANS_REJECT_REASON_BEANS_REJECT_REASON_IN_GIFT_ARENA" => {
+                Some(Self::BeansRejectReasonInGiftArena)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum CoHostPermissoinType {
     NoPerm = 0,
     CohostPerm = 1,
@@ -11786,6 +12459,216 @@ impl CommunitySlotType {
             "COMMUNITY_SLOT_TYPE_SLOT_HEAD" => Some(Self::SlotHead),
             "COMMUNITY_SLOT_TYPE_SLOT_BACK" => Some(Self::SlotBack),
             "COMMUNITY_SLOT_TYPE_SLOT_SKIN" => Some(Self::SlotSkin),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionEndReason {
+    CompetitionEndReasonUnknown = 0,
+    CompetitionEndReasonNormal = 1,
+    CompetitionEndReasonCutShort = 2,
+}
+impl CompetitionEndReason {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionEndReasonUnknown => {
+                "COMPETITION_END_REASON_COMPETITION_END_REASON_UNKNOWN"
+            }
+            Self::CompetitionEndReasonNormal => {
+                "COMPETITION_END_REASON_COMPETITION_END_REASON_NORMAL"
+            }
+            Self::CompetitionEndReasonCutShort => {
+                "COMPETITION_END_REASON_COMPETITION_END_REASON_CUT_SHORT"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_END_REASON_COMPETITION_END_REASON_UNKNOWN" => {
+                Some(Self::CompetitionEndReasonUnknown)
+            }
+            "COMPETITION_END_REASON_COMPETITION_END_REASON_NORMAL" => {
+                Some(Self::CompetitionEndReasonNormal)
+            }
+            "COMPETITION_END_REASON_COMPETITION_END_REASON_CUT_SHORT" => {
+                Some(Self::CompetitionEndReasonCutShort)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionInitiateType {
+    CompetitionInitiateTypeNormal = 0,
+    CompetitionInitiateTypeRematch = 1,
+    CompetitionInitiateTypeRematchRecommend = 6,
+}
+impl CompetitionInitiateType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionInitiateTypeNormal => {
+                "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_NORMAL"
+            }
+            Self::CompetitionInitiateTypeRematch => {
+                "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH"
+            }
+            Self::CompetitionInitiateTypeRematchRecommend => {
+                "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH_RECOMMEND"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_NORMAL" => {
+                Some(Self::CompetitionInitiateTypeNormal)
+            }
+            "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH" => {
+                Some(Self::CompetitionInitiateTypeRematch)
+            }
+            "COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH_RECOMMEND" => {
+                Some(Self::CompetitionInitiateTypeRematchRecommend)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionReplyType {
+    CompetitionReplyTypeUnknown = 0,
+    CompetitionReplyTypeAccept = 1,
+    CompetitionReplyTypeReject = 2,
+    CompetitionReplyTypeWithdraw = 3,
+}
+impl CompetitionReplyType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionReplyTypeUnknown => {
+                "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_UNKNOWN"
+            }
+            Self::CompetitionReplyTypeAccept => {
+                "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_ACCEPT"
+            }
+            Self::CompetitionReplyTypeReject => {
+                "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_REJECT"
+            }
+            Self::CompetitionReplyTypeWithdraw => {
+                "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_WITHDRAW"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_UNKNOWN" => {
+                Some(Self::CompetitionReplyTypeUnknown)
+            }
+            "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_ACCEPT" => {
+                Some(Self::CompetitionReplyTypeAccept)
+            }
+            "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_REJECT" => {
+                Some(Self::CompetitionReplyTypeReject)
+            }
+            "COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_WITHDRAW" => {
+                Some(Self::CompetitionReplyTypeWithdraw)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionRoleType {
+    CompetitionRoleTypeUnknown = 0,
+    CompetitionRoleTypeAnchor = 1,
+    CompetitionRoleTypeAudience = 2,
+}
+impl CompetitionRoleType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionRoleTypeUnknown => {
+                "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_UNKNOWN"
+            }
+            Self::CompetitionRoleTypeAnchor => {
+                "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_ANCHOR"
+            }
+            Self::CompetitionRoleTypeAudience => {
+                "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_AUDIENCE"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_UNKNOWN" => {
+                Some(Self::CompetitionRoleTypeUnknown)
+            }
+            "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_ANCHOR" => {
+                Some(Self::CompetitionRoleTypeAnchor)
+            }
+            "COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_AUDIENCE" => {
+                Some(Self::CompetitionRoleTypeAudience)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum CompetitionTriggerSource {
+    CompetitionTriggerSourceNormal = 0,
+    CompetitionTriggerSourcePlatform = 1,
+}
+impl CompetitionTriggerSource {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::CompetitionTriggerSourceNormal => {
+                "COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_NORMAL"
+            }
+            Self::CompetitionTriggerSourcePlatform => {
+                "COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_PLATFORM"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_NORMAL" => {
+                Some(Self::CompetitionTriggerSourceNormal)
+            }
+            "COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_PLATFORM" => {
+                Some(Self::CompetitionTriggerSourcePlatform)
+            }
             _ => None,
         }
     }
@@ -16700,6 +17583,76 @@ impl TagType {
             }
             "TAG_TYPE_TAG_TYPE_ECOMMERCE_TAG_SEA_LAT_VIEWER" => {
                 Some(Self::TagTypeEcommerceTagSeaLatViewer)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum TakeTheStageStatus {
+    TakeTheStageStatusUnknown = 0,
+    TakeTheStageStatusNotStarted = 1,
+    TakeTheStageStatusCancelled = 2,
+    TakeTheStageStatusStarted = 3,
+    TakeTheStageStatusFinalCall = 4,
+    TakeTheStageStatusVictoryLap = 5,
+    TakeTheStageStatusFinished = 6,
+}
+impl TakeTheStageStatus {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::TakeTheStageStatusUnknown => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_UNKNOWN"
+            }
+            Self::TakeTheStageStatusNotStarted => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_NOT_STARTED"
+            }
+            Self::TakeTheStageStatusCancelled => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_CANCELLED"
+            }
+            Self::TakeTheStageStatusStarted => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_STARTED"
+            }
+            Self::TakeTheStageStatusFinalCall => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINAL_CALL"
+            }
+            Self::TakeTheStageStatusVictoryLap => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_VICTORY_LAP"
+            }
+            Self::TakeTheStageStatusFinished => {
+                "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINISHED"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_UNKNOWN" => {
+                Some(Self::TakeTheStageStatusUnknown)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_NOT_STARTED" => {
+                Some(Self::TakeTheStageStatusNotStarted)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_CANCELLED" => {
+                Some(Self::TakeTheStageStatusCancelled)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_STARTED" => {
+                Some(Self::TakeTheStageStatusStarted)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINAL_CALL" => {
+                Some(Self::TakeTheStageStatusFinalCall)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_VICTORY_LAP" => {
+                Some(Self::TakeTheStageStatusVictoryLap)
+            }
+            "TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINISHED" => {
+                Some(Self::TakeTheStageStatusFinished)
             }
             _ => None,
         }

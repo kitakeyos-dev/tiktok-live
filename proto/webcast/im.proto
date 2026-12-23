@@ -376,6 +376,22 @@ message BattleUserInfoWrapper {
   .webcast.data.BattleUserInfo value = 2;
 }
 
+message BeansAvatar {
+  int64 gift_id = 1;  // unverified
+  .webcast.data.CompetitionContributorInfo contributor = 2;  // unverified
+  int64 incremental_avatar_count = 3;  // unverified
+}
+
+message BeansBomb {
+  enum BombType {
+    BOMB_TYPE_BOMB_TYPE_UNKNOWN = 0;
+    BOMB_TYPE_BOMB_TYPE_SYSTEM = 1;
+    BOMB_TYPE_BOMB_TYPE_COMBO = 2;
+  }
+  .webcast.im.BeansBomb.BombType bomb_type = 1;  // unverified
+  repeated int64 target_anchor_ids = 2;  // unverified
+}
+
 message BillboardDisplayResult {
   .webcast.im.BillboardType billboard_type = 1;  // unverified
   string billboard_id = 2;  // unverified
@@ -625,6 +641,25 @@ enum CapsuleType {
   CAPSULE_TYPE_MatchPlaybookGuidance = 100;
 }
 
+message CaptionContent {
+  string lang = 1;
+  string content = 2;
+}
+
+// Live captions, one message per language.
+message CaptionMessage {
+  .webcast.im.Common common = 1;
+  int64 timestamp_ms = 2;
+  int64 duration_ms = 3;
+  repeated .webcast.im.CaptionContent content = 4;
+  int64 sentence_id = 5;
+  int64 sequence_id = 6;
+  bool definite = 7;
+  int64 speaker_user_id = 8;  // unverified
+  string speaker_user_name = 9;  // unverified
+  int64 round_id = 10;  // unverified
+}
+
 message CardObtainGuide {
   int32 not_in_use = 1;  // unverified
 }
@@ -770,6 +805,43 @@ message Common {
   .webcast.im.IMDispatchStrategy dispatch_strategy = 26;
 }
 
+// A match inside one LIVE, such as between two members of a group LIVE; `type` says which part is filled in.
+message CompetitionMessage {
+  .webcast.im.Common common = 1;
+  .webcast.data.CompetitionCommon biz_common = 2;
+  .webcast.im.CompetitionMessageType type = 3;
+  .tikcast.linkmic.common.LayoutData cross_room_layout = 200;  // unverified
+  oneof content {
+    .webcast.data.CompetitionInitiate initiate = 100;  // unverified
+    .webcast.data.CompetitionReply reply = 101;  // unverified
+    .webcast.im.CompetitionStart start = 102;
+    .webcast.data.CompetitionSettleStart settle_start = 103;  // unverified
+    .webcast.data.CompetitionSettleEnd settle_end = 104;
+    .webcast.im.CompetitionScoreChange score_change = 105;
+    .webcast.data.CompetitionFinish finish = 106;  // unverified
+    .webcast.data.CompetitionSwitchTurn switch_turn = 107;  // unverified
+    .webcast.im.BeansBomb beans_bomb = 108;  // unverified
+    // enum BeansArtifacts is not in the web bundles
+    int32 beans_artifacts = 109;  // unverified
+    .webcast.im.BeansAvatar beans_avatar = 110;  // unverified
+  }
+}
+
+enum CompetitionMessageType {
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_UNKNOWN = 0;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_INITIATE = 1;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_REPLY = 2;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_START = 3;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_START = 4;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SETTLE_END = 5;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SCORE_CHANGE = 6;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_FINISH = 7;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_SWITCH_TURN = 8;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_BOMB = 9;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_ARTIFACTS = 10;
+  COMPETITION_MESSAGE_TYPE_COMPETITION_MESSAGE_TYPE_BEANS_AVATAR = 11;
+}
+
 // Ranking of a competition between the members of a group LIVE.
 message CompetitionRankListMessage {
   .webcast.im.Common common = 1;
@@ -781,6 +853,45 @@ message CompetitionRankListMessage {
   .webcast.data.PerformCountdown perform_countdown = 7;  // unverified
   .webcast.data.BattleType competition_type = 8;
   int32 max_display_count = 9;
+}
+
+message CompetitionScoreChange {
+  message TakeTheStageBiz {
+    .webcast.data.TakeTheStageStatus status = 1;  // unverified
+    int64 performance_start_time = 2;  // unverified
+    .webcast.data.TakeTheStageOrderInfo order_info = 3;  // unverified
+  }
+  enum TriggerReason {
+    TRIGGER_REASON_TRIGGER_REASON_UNKNOWN = 0;
+    TRIGGER_REASON_TRIGGER_REASON_SCORE_UPDATE = 1;
+    TRIGGER_REASON_TRIGGER_REASON_OPT_OUT_UPDATE = 2;
+  }
+  repeated .webcast.data.CompetitionResultsTeamInfo team_infos = 1;
+  .webcast.im.CompetitionScoreChange.TriggerReason trigger_reason = 2;  // unverified
+  .webcast.data.BattleEffectInfos effect_infos = 50;  // unverified
+  oneof biz_info {
+    .webcast.im.CompetitionScoreChange.TakeTheStageBiz take_the_stage_biz = 100;  // unverified
+  }
+}
+
+message CompetitionStart {
+  message BeansBiz {
+    repeated int64 system_bomb_intervals = 1;  // unverified
+  }
+  message TakeTheStageBiz {
+    int64 planned_performance_end_time = 1;  // unverified
+  }
+  int64 competition_start_time = 1;
+  .webcast.data.CompetitionInitiateInfo initiate_info = 2;
+  int64 end_timestamp = 3;
+  int64 actual_end_timestamp = 4;
+  .webcast.data.BattleEffectInfos effect_infos = 50;  // unverified
+  .webcast.data.MatchGameplayOption gameplay_option = 51;  // unverified
+  map<string, .webcast.data.BattleComboInfoV2> combo_info_map = 52;
+  oneof biz_info {
+    .webcast.im.CompetitionStart.BeansBiz beans_biz = 100;  // unverified
+    .webcast.im.CompetitionStart.TakeTheStageBiz take_the_stage_biz = 101;  // unverified
+  }
 }
 
 enum ContentInviteSource {
@@ -2345,7 +2456,7 @@ message ListChangeBizContent {
   map<int64, .tikcast.linkmic.common.CohostUserInfo> user_infos = 1;
   repeated .webcast.data.VirtualWaitingUser waiting_users = 2;  // unverified
   map<int64, .webcast.data.CohostABInfo> ab_infos = 3;
-  map<int64, .tikcast.linkmic.common.GuestUserInfo> guest_user_infos = 4;  // unverified
+  map<int64, .tikcast.linkmic.common.GuestUserInfo> guest_user_infos = 4;
   .webcast.data.GamePlayContent gameplay_content = 5;
 }
 

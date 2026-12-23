@@ -101,7 +101,7 @@ message AssetBundle {
   }
   repeated .webcast.data.AssetStruct assets = 1;
   .webcast.data.AssetBundle.PrefabBundle prefab_bundle = 2;
-  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 3;  // unverified
+  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 3;
 }
 
 message AssetExtra {
@@ -287,14 +287,14 @@ message BattleComboInfoV2 {
 }
 
 message BattleEffect {
-  string type = 1;  // unverified
-  repeated string uid_list = 2;  // unverified
-  string effect_extra = 3;  // unverified
+  string type = 1;
+  repeated string uid_list = 2;
+  string effect_extra = 3;
 }
 
 message BattleEffectInfos {
-  repeated .webcast.data.BattleEffect effect_info_list = 1;  // unverified
-  int64 effect_list_version = 2;  // unverified
+  repeated .webcast.data.BattleEffect effect_info_list = 1;
+  int64 effect_list_version = 2;
 }
 
 message BattleFeatureFlags {
@@ -580,6 +580,17 @@ message BattleUserSettings {
   bool allow_gift_to_other_anchors = 3;  // unverified
 }
 
+enum BeansRejectReason {
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_UNKNOWN = 0;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_NORMAL = 1;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_TIMEOUT = 2;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_USERS_NOT_MATCH = 3;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_LOW_PERFORMANCE = 4;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_NOT_READY = 5;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_GAME_VERSION_TOO_LOW = 6;
+  BEANS_REJECT_REASON_BEANS_REJECT_REASON_IN_GIFT_ARENA = 7;
+}
+
 message BefViewRenderSize {
   int32 w = 1;  // unverified
   int32 h = 2;  // unverified
@@ -768,6 +779,189 @@ enum CommunitySlotType {
   COMMUNITY_SLOT_TYPE_SLOT_HEAD = 3;
   COMMUNITY_SLOT_TYPE_SLOT_BACK = 4;
   COMMUNITY_SLOT_TYPE_SLOT_SKIN = 5;
+}
+
+message CompetitionABInfo {
+  message TakeTheStageABInfo {
+    bool atmosphere_animation = 1;  // unverified
+    bool atmosphere_duration = 2;  // unverified
+  }
+  .webcast.data.CompetitionABInfo.TakeTheStageABInfo tts = 1;  // unverified
+}
+
+message CompetitionCommon {
+  .webcast.data.BattleType type = 1;
+  int64 channel_id = 2;  // unverified
+  int64 competition_id = 3;
+  int64 room_id = 4;
+  string competition_id_str = 5;  // unverified
+  string room_id_str = 6;  // unverified
+}
+
+message CompetitionContributorInfo {
+  .webcast.data.CompetitionUserBase user = 1;
+  int64 score = 2;
+  .webcast.data.Image avatar = 3;  // unverified
+}
+
+enum CompetitionEndReason {
+  COMPETITION_END_REASON_COMPETITION_END_REASON_UNKNOWN = 0;
+  COMPETITION_END_REASON_COMPETITION_END_REASON_NORMAL = 1;
+  COMPETITION_END_REASON_COMPETITION_END_REASON_CUT_SHORT = 2;
+}
+
+message CompetitionFinish {
+  int64 competition_finish_time = 1;  // unverified
+  .webcast.data.CompetitionEndReason reason = 2;  // unverified
+  .webcast.data.CompetitionUserBase leave_user = 3;  // unverified
+}
+
+message CompetitionInitiate {
+  .webcast.data.CompetitionInitiateInfo initiate_info = 1;  // unverified
+  map<int64, .webcast.data.GiftPermissionType> gift_permissions = 2;  // unverified
+}
+
+message CompetitionInitiateInfo {
+  message BeansBiz {
+    int64 game_version = 1;  // unverified
+  }
+  message TakeTheStageBiz {
+    message AnchorInfo {
+      int64 user_id = 1;  // unverified
+      int64 default_order = 2;  // unverified
+    }
+    repeated .webcast.data.CompetitionInitiateInfo.TakeTheStageBiz.AnchorInfo anchors = 1;  // unverified
+    int64 take_the_stage_version = 2;  // unverified
+    int64 performance_duration = 3;  // unverified
+  }
+  .webcast.data.CompetitionUserBase initiator = 1;  // unverified
+  .webcast.data.CompetitionInitiateType initiate_type = 2;  // unverified
+  repeated .webcast.data.CompetitionTeamBase teams = 3;
+  map<int64, .webcast.data.CompetitionABInfo> ab_infos = 4;  // unverified
+  oneof biz_info {
+    .webcast.data.CompetitionInitiateInfo.TakeTheStageBiz take_the_stage_biz = 100;  // unverified
+    .webcast.data.CompetitionInitiateInfo.BeansBiz beans_biz = 101;  // unverified
+  }
+}
+
+enum CompetitionInitiateType {
+  COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_NORMAL = 0;
+  COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH = 1;
+  COMPETITION_INITIATE_TYPE_COMPETITION_INITIATE_TYPE_REMATCH_RECOMMEND = 6;
+}
+
+message CompetitionReply {
+  message BeansBiz {
+    .webcast.data.BeansRejectReason reject_reason = 1;  // unverified
+  }
+  message TakeTheStageBiz {
+    message AnchorInfo {
+      int64 user_id = 1;  // unverified
+      int64 default_order = 2;  // unverified
+    }
+    .webcast.data.TakeTheStageStatus take_the_stage_status = 1;  // unverified
+    int64 performance_start_time = 2;  // unverified
+    repeated .webcast.data.CompetitionReply.TakeTheStageBiz.AnchorInfo anchors = 3;  // unverified
+    int64 planned_performance_end_time = 4;  // unverified
+  }
+  .webcast.data.CompetitionReplyType reply_type = 1;  // unverified
+  .webcast.data.CompetitionUserBase replier = 2;  // unverified
+  .webcast.data.CompetitionInitiate initiate = 3;  // unverified
+  map<int64, .webcast.data.CompetitionABInfo> ab_info = 4;  // unverified
+  .webcast.data.CompetitionTriggerSource reply_source = 5;  // unverified
+  oneof biz_info {
+    .webcast.data.CompetitionReply.TakeTheStageBiz take_the_stage_biz = 100;  // unverified
+    .webcast.data.CompetitionReply.BeansBiz beans_biz = 101;  // unverified
+  }
+}
+
+enum CompetitionReplyType {
+  COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_UNKNOWN = 0;
+  COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_ACCEPT = 1;
+  COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_REJECT = 2;
+  COMPETITION_REPLY_TYPE_COMPETITION_REPLY_TYPE_WITHDRAW = 3;
+}
+
+message CompetitionResultsTeamInfo {
+  enum Result {
+    RESULT_RESULT_UNKNOWN = 0;
+    RESULT_RESULT_WIN = 1;
+    RESULT_RESULT_LOSE = 2;
+    RESULT_RESULT_DRAW = 3;
+  }
+  int64 team_id = 1;
+  int64 rank = 2;  // unverified
+  int64 score = 3;
+  .webcast.data.CompetitionResultsTeamInfo.Result result = 4;
+  repeated .webcast.data.CompetitionContributorInfo contributors = 5;
+  repeated .webcast.data.CompetitionTeamMemberInfo members = 6;
+  string team_id_str = 7;  // unverified
+  .webcast.data.CompetitionContributorInfo self_contributor = 8;  // unverified
+  string formatted_score = 9;
+}
+
+enum CompetitionRoleType {
+  COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_UNKNOWN = 0;
+  COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_ANCHOR = 1;
+  COMPETITION_ROLE_TYPE_COMPETITION_ROLE_TYPE_AUDIENCE = 2;
+}
+
+message CompetitionSettleEnd {
+  message TakeTheStageBiz {
+    .webcast.data.TakeTheStageStatus take_the_stage_status = 1;  // unverified
+  }
+  int64 planned_finish_time = 1;  // unverified
+  repeated .webcast.data.CompetitionResultsTeamInfo team_infos = 2;
+  .webcast.data.CompetitionUserBase leave_user = 3;  // unverified
+  .webcast.data.CompetitionEndReason reason = 4;
+  .webcast.data.MatchPunishExtraInfo match_punish_extra_info = 5;  // unverified
+  string mvp_user_id = 6;
+  map<string, .webcast.data.BattleComboInfoV2> combo_info_map = 52;
+  oneof biz_info {
+    .webcast.data.CompetitionSettleEnd.TakeTheStageBiz take_the_stage_biz = 100;  // unverified
+  }
+}
+
+message CompetitionSettleStart {
+  int64 planned_settlement_end_time = 1;  // unverified
+  int64 extra_time_interval = 2;  // unverified
+  .webcast.data.CompetitionUserBase initiator = 3;  // unverified
+}
+
+message CompetitionSwitchTurn {
+  message TakeTheStageBiz {
+    int64 performance_start_time = 1;  // unverified
+    .webcast.data.TakeTheStageOrderInfo order_info = 2;  // unverified
+    int64 planned_performance_end_time = 3;  // unverified
+    bool initiate_auto_final_call = 4;  // unverified
+  }
+  oneof biz_info {
+    .webcast.data.CompetitionSwitchTurn.TakeTheStageBiz take_the_stage_biz = 100;  // unverified
+  }
+}
+
+message CompetitionTeamBase {
+  int64 team_id = 1;
+  repeated .webcast.data.CompetitionUserBase users = 2;
+}
+
+message CompetitionTeamMemberInfo {
+  .webcast.data.CompetitionUserBase user = 1;
+  int64 score = 2;
+}
+
+enum CompetitionTriggerSource {
+  COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_NORMAL = 0;
+  COMPETITION_TRIGGER_SOURCE_COMPETITION_TRIGGER_SOURCE_PLATFORM = 1;
+}
+
+message CompetitionUserBase {
+  int64 user_id = 1;
+  .webcast.data.CompetitionRoleType role = 2;
+  string nickname = 3;
+  .webcast.data.Image avatar = 4;
+  string user_id_str = 5;
+  bool is_enigma = 6;  // unverified
 }
 
 enum ContentSource {
@@ -1296,14 +1490,14 @@ message GiftEffectSpecs {
   .webcast.data.GiftEffectLynxSpec lynx = 2;  // unverified
   .webcast.data.GiftEffectPrefabSpec prefab = 3;
   .webcast.data.GiftEffectSerialSpec serial_spec = 4;  // unverified
-  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 5;  // unverified
+  .webcast.data.GiftEffectStreamSpec stream_effect_spec = 5;
   .webcast.data.GiftEffectLiveGenSpec live_gen_effect_spec = 6;  // unverified
   .webcast.data.GiftEffectAnimaxSpec animax_spec = 7;  // unverified
 }
 
 message GiftEffectStreamSpec {
-  int64 basic_asset_id = 1;  // unverified
-  repeated int64 extra_asset_ids = 2;  // unverified
+  int64 basic_asset_id = 1;
+  repeated int64 extra_asset_ids = 2;
 }
 
 message GiftGalleryBadgeInfo {
@@ -1556,7 +1750,7 @@ message GiftStruct {
   .webcast.data.GiftStruct.GiftPanelBanner gift_panel_banner = 48;  // unverified
   bool is_broadcast_gift = 49;  // unverified
   bool is_effect_befview = 50;  // unverified
-  bool is_random_gift = 51;  // unverified
+  bool is_random_gift = 51;
   bool is_box_gift = 52;  // unverified
   bool can_put_in_gift_box = 53;  // unverified
   .webcast.data.GiftBoxInfo gift_box_info = 54;  // unverified
@@ -1614,16 +1808,16 @@ enum GiftTrayBackgroundAnimationStyle {
 message GiftTrayInfo {
   .webcast.data.Image tray_dynamic_img = 1;  // unverified
   bool can_mirror = 2;  // unverified
-  .webcast.data.Image tray_normal_bg_img = 3;  // unverified
+  .webcast.data.Image tray_normal_bg_img = 3;
   repeated string tray_normal_bg_color = 4;  // unverified
   .webcast.data.Image tray_small_bg_img = 5;  // unverified
   repeated string tray_small_bg_color = 6;  // unverified
-  .webcast.data.Text right_tag_text = 7;  // unverified
+  .webcast.data.Text right_tag_text = 7;
   .webcast.data.Image right_tag_bg_img = 8;  // unverified
-  repeated string right_tag_bg_color = 9;  // unverified
-  string tray_name_text_color = 10;  // unverified
-  string tray_desc_text_color = 11;  // unverified
-  string right_tag_jump_schema = 12;  // unverified
+  repeated string right_tag_bg_color = 9;
+  string tray_name_text_color = 10;
+  string tray_desc_text_color = 11;
+  string right_tag_jump_schema = 12;
   string gift_tray_jump_schema = 13;  // unverified
   .webcast.data.Image tray_texture_img = 14;  // unverified
   .webcast.data.Image tray_entrance_animation = 15;  // unverified
@@ -1729,14 +1923,14 @@ message GoalPinInfo {
 }
 
 message GoalReward {
-  string reward_content = 1;  // unverified
-  int32 top_n = 2;  // unverified
+  string reward_content = 1;
+  int32 top_n = 2;
   bool has_sticker = 3;  // unverified
-  int32 audit_status = 4;  // unverified
+  int32 audit_status = 4;
   string reward_direct_message = 5;  // unverified
   string reward_template_id = 6;  // unverified
   .webcast.data.GoalRewardSource reward_source = 7;  // unverified
-  bool is_hit_opt_ab = 8;  // unverified
+  bool is_hit_opt_ab = 8;
 }
 
 enum GoalRewardSource {
@@ -2212,7 +2406,7 @@ message LynxGiftExtra {
   int64 code = 2;  // unverified
   int64 type = 3;
   repeated string params = 4;
-  string extra = 5;  // unverified
+  string extra = 5;
 }
 
 enum MGMatchType {
@@ -3077,6 +3271,32 @@ message TagV2 {
     .webcast.data.TagV2.SecondDegreeRelationContent second_degree_relation_content = 10;  // unverified
     int64 cohost_history_day = 11;  // unverified
   }
+}
+
+message TakeTheStageOrderInfo {
+  message AnchorInfo {
+    int64 user_id = 1;  // unverified
+    int64 default_order = 2;  // unverified
+  }
+  enum SwitchTurnReason {
+    SWITCH_TURN_REASON_SWITCH_TURN_REASON_UNKNOWN = 0;
+    SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_CLICK = 1;
+    SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_LEFT = 2;
+    SWITCH_TURN_REASON_SWITCH_TURN_REASON_COUNTDOWN_END = 3;
+  }
+  repeated .webcast.data.TakeTheStageOrderInfo.AnchorInfo anchors = 1;  // unverified
+  .webcast.data.CompetitionUserBase initiator = 2;  // unverified
+  .webcast.data.TakeTheStageOrderInfo.SwitchTurnReason switch_turn_reason = 3;  // unverified
+}
+
+enum TakeTheStageStatus {
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_UNKNOWN = 0;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_NOT_STARTED = 1;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_CANCELLED = 2;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_STARTED = 3;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINAL_CALL = 4;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_VICTORY_LAP = 5;
+  TAKE_THE_STAGE_STATUS_TAKE_THE_STAGE_STATUS_FINISHED = 6;
 }
 
 message TeamBattleResult {

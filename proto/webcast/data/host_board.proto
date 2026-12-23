@@ -86,7 +86,7 @@ message MultiHostBoard {
   repeated .webcast.data.host_board.HostBoard host_board_list = 1;
   bool foldable = 2;  // unverified
   .webcast.data.host_board.DisplayPosition position = 3;
-  string cur_board_id = 4;  // unverified
+  string cur_board_id = 4;
   .webcast.data.host_board.BoardStyle board_style = 5;  // unverified
   int64 version = 6;
 }
