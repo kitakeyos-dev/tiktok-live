@@ -743,7 +743,6 @@ pub struct BattleGameplayMessage {
     pub ice_showdown_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::IceShowdownInfo>,
     >,
-    /// unverified
     #[prost(bool, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub is_match_challenge: bool,
@@ -753,7 +752,6 @@ pub struct BattleGameplayMessage {
     pub goofy_effect_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::GoofyEffectInfo>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub challenge_info: ::core::option::Option<
@@ -2622,7 +2620,6 @@ pub struct ControlMessage {
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub tips: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub extra: ::core::option::Option<
@@ -2701,7 +2698,6 @@ pub mod control_message {
         pub ban_detail_button: ::core::option::Option<
             ::prost::alloc::boxed::Box<super::super::data::Text>,
         >,
-        /// unverified
         #[prost(string, tag = "8")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub source: ::prost::alloc::string::String,
@@ -4991,6 +4987,24 @@ pub struct JustDanceLayoutExtra {
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub just_dance_song_title: ::prost::alloc::string::String,
+}
+/// Songs viewers asked the host to sing.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct KaraokeReqMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub song_list: ::prost::alloc::vec::Vec<super::data::ReqSong>,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub total_req_count: i64,
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub req_timestamp_seconds: i64,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -7449,6 +7463,26 @@ pub struct LivePermissionInfo {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reason: ::prost::alloc::string::String,
 }
+/// A Ludo game between the guests of a LIVE.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LudoStateMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub game_id: i64,
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub payload: ::core::option::Option<
+        ::prost::alloc::boxed::Box<
+            super::data::multi_guest_social_data::LudoStateUpdateV2,
+        >,
+    >,
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -8549,6 +8583,24 @@ pub struct PermitJoinGroupContent {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cross_room_layout: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::LayoutData>,
+    >,
+}
+/// Tells the page what to show during a multi-guest game.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PersistentExecutorDispatchMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub room_id: i64,
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub executor_dispatch: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::multi_guest_play::ExecutorDispatch>,
     >,
 }
 /// A message pinned in the chat; arrives as method "WebcastRoomPinMessage".

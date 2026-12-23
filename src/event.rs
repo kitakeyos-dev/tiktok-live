@@ -145,6 +145,8 @@ events! {
     HostBoard(HostBoardMessage) = "hostBoard",
     ImDelete(ImDeleteMessage) = "imDelete",
     InRoomBanner(InRoomBannerMessage) = "inRoomBanner",
+    /// Songs viewers asked the host to sing, with who asked and how often.
+    KaraokeReq(KaraokeReqMessage) = "karaokeReq",
     /// Level change of a user; meaning inferred from the names, never seen in captures. See also [`Event::Barrage`].
     LevelUp(LevelUpMessage) = "levelUp",
     Like(LikeMessage) = "like",
@@ -163,11 +165,15 @@ events! {
     LinkmicBattleTask(LinkmicBattleTaskMessage) = "linkmicBattleTask",
     LiveGameIntro(LiveGameIntroMessage) = "liveGameIntro",
     LiveIntro(LiveIntroMessage) = "liveIntro",
+    /// A Ludo game between the guests of a LIVE: the whole board after each roll and move.
+    LudoState(LudoStateMessage) = "ludoState",
     MarqueeAnnouncement(MarqueeAnnouncementMessage) = "marqueeAnnouncement",
     /// A viewer joined.
     Member(MemberMessage) = "member",
     /// TikTok Shop in the LIVE: `action_type` 1 shows a product card, 4 is a stock change.
     OecLiveShopping(OecLiveShoppingMessage) = "oecLiveShopping",
+    /// Tells the page what to show during a multi-guest game, such as another style of name label for the players.
+    PersistentExecutorDispatch(PersistentExecutorDispatchMessage) = "persistentExecutorDispatch",
     PrivilegeAdvance(PrivilegeAdvanceMessage) = "privilegeAdvance",
     QuestionNew(QuestionNewMessage) = "questionNew",
     /// A viewer moved up among the top viewers, with the sentence TikTok shows for it.

@@ -12,6 +12,7 @@ import "webcast/data.proto";
 import "webcast/data/game_highlight_hype.proto";
 import "webcast/data/host_board.proto";
 import "webcast/data/multi_guest_play.proto";
+import "webcast/data/multi_guest_social_data.proto";
 import "webcast/data/oec_msg.proto";
 
 message AISummaryMessage {
@@ -268,9 +269,9 @@ message BattleGameplayMessage {
   .webcast.data.MatchGameplayOption gameplay_type = 3;
   .webcast.im.BattleGameplayMessage.MatchGameplayUpdateType update_type = 4;
   .webcast.data.IceShowdownInfo ice_showdown_info = 5;
-  bool is_match_challenge = 6;  // unverified
+  bool is_match_challenge = 6;
   .webcast.data.GoofyEffectInfo goofy_effect_info = 7;  // unverified
-  .webcast.data.ChallengeInfo challenge_info = 8;  // unverified
+  .webcast.data.ChallengeInfo challenge_info = 8;
 }
 
 message BattleNoticeAnchorGiftGuide {
@@ -912,13 +913,13 @@ message ControlMessage {
     .webcast.data.Text content = 5;  // unverified
     .webcast.data.Text got_it_button = 6;  // unverified
     .webcast.data.Text ban_detail_button = 7;  // unverified
-    string source = 8;  // unverified
+    string source = 8;
   }
   .webcast.im.Common common = 1;
   // 3 = the LIVE ended.
   int64 action = 2;
   string tips = 3;  // unverified
-  .webcast.im.ControlMessage.Extra extra = 4;  // unverified
+  .webcast.im.ControlMessage.Extra extra = 4;
   .webcast.data.PerceptionDialogInfo perception_dialog = 5;  // unverified
   .webcast.data.Text perception_audience_text = 6;  // unverified
   .webcast.data.PunishEventInfo punish_info = 7;  // unverified
@@ -1768,6 +1769,14 @@ message JustDanceLayoutExtra {
   string just_dance_song_title = 1;  // unverified
 }
 
+// Songs viewers asked the host to sing.
+message KaraokeReqMessage {
+  .webcast.im.Common common = 1;
+  repeated .webcast.data.ReqSong song_list = 2;
+  int64 total_req_count = 3;
+  int64 req_timestamp_seconds = 4;
+}
+
 message KickOutBizContent {
   .webcast.data.User operator_user_info = 1;  // unverified
   .tikcast.linkmic.common.LinkMicUserAdminType operator_link_admin_type = 2;  // unverified
@@ -2540,6 +2549,13 @@ enum LiveVoucherType {
   LIVE_VOUCHER_TYPE_SURPRISE = 1;
 }
 
+// A Ludo game between the guests of a LIVE.
+message LudoStateMessage {
+  .webcast.im.Common common = 1;
+  int64 game_id = 2;
+  .webcast.data.multi_guest_social_data.LudoStateUpdateV2 payload = 3;
+}
+
 message MarqueeAnnouncementMessage {
   message MessageEntity {
     .webcast.im.NotifyMessage notify = 1;
@@ -2866,6 +2882,13 @@ message PermitJoinGroupContent {
   repeated string linked_user_ui_positions = 7;  // unverified
   .webcast.im.PermitGroupType permit_group_type = 8;  // unverified
   .tikcast.linkmic.common.LayoutData cross_room_layout = 9;  // unverified
+}
+
+// Tells the page what to show during a multi-guest game.
+message PersistentExecutorDispatchMessage {
+  .webcast.im.Common common = 1;
+  int64 room_id = 2;
+  .webcast.data.multi_guest_play.ExecutorDispatch executor_dispatch = 3;
 }
 
 // A message pinned in the chat; arrives as method "WebcastRoomPinMessage".

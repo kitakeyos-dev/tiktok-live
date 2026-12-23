@@ -1,0 +1,177 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.multi_guest_social_data;
+
+import "webcast/data.proto";
+
+enum GameControlMode {
+  GAME_CONTROL_MODE_GAME_CONTROL_MODE_NONE = 0;
+  GAME_CONTROL_MODE_GAME_CONTROL_MODE_MANUAL = 1;
+  GAME_CONTROL_MODE_GAME_CONTROL_MODE_AUTO = 2;
+}
+
+enum GameEndReason {
+  GAME_END_REASON_GAME_END_REASON_NONE = 0;
+  GAME_END_REASON_GAME_END_REASON_COMPLETED = 1;
+  GAME_END_REASON_GAME_END_REASON_LIVE_CLOSED = 2;
+  GAME_END_REASON_GAME_END_REASON_LINKMIC_CLOSED = 3;
+  GAME_END_REASON_GAME_END_REASON_HOST_CLOSED = 4;
+  GAME_END_REASON_GAME_END_REASON_SYSTEM_TERMINATED = 5;
+}
+
+enum GamePlayerProgress {
+  GAME_PLAYER_PROGRESS_GAME_PLAYER_PROGRESS_NONE = 0;
+  GAME_PLAYER_PROGRESS_GAME_PLAYER_PROGRESS_WAITING = 1;
+  GAME_PLAYER_PROGRESS_GAME_PLAYER_PROGRESS_PLAYING = 2;
+  GAME_PLAYER_PROGRESS_GAME_PLAYER_PROGRESS_FINISHED = 3;
+}
+
+enum GamePresence {
+  GAME_PRESENCE_GAME_PRESENCE_NONE = 0;
+  GAME_PRESENCE_GAME_PRESENCE_ATTACHED = 1;
+  GAME_PRESENCE_GAME_PRESENCE_DETACHED = 2;
+}
+
+enum GameSessionStatus {
+  GAME_SESSION_STATUS_GAME_SESSION_STATUS_NONE = 0;
+  GAME_SESSION_STATUS_GAME_SESSION_STATUS_PREPARING = 1;
+  GAME_SESSION_STATUS_GAME_SESSION_STATUS_PLAYING = 2;
+  GAME_SESSION_STATUS_GAME_SESSION_STATUS_FINISHED = 3;
+  GAME_SESSION_STATUS_GAME_SESSION_STATUS_TERMINATED = 4;
+}
+
+enum LudoColor {
+  LUDO_COLOR_LUDO_COLOR_NONE = 0;
+  LUDO_COLOR_LUDO_COLOR_RED = 1;
+  LUDO_COLOR_LUDO_COLOR_BLUE = 2;
+  LUDO_COLOR_LUDO_COLOR_GREEN = 3;
+  LUDO_COLOR_LUDO_COLOR_YELLOW = 4;
+}
+
+message LudoCycleCapturedPiece {
+  int64 user_id = 1;  // unverified
+  int32 piece_id = 2;  // unverified
+  .webcast.data.multi_guest_social_data.LudoPosition from_position = 3;  // unverified
+}
+
+message LudoCycleMove {
+  int64 action_seq = 1;
+  int32 piece_id = 2;
+  .webcast.data.multi_guest_social_data.LudoPosition from_position = 3;
+  repeated .webcast.data.multi_guest_social_data.LudoCycleCapturedPiece captured_pieces = 4;  // unverified
+  int64 started_at_ms = 5;
+  int64 ends_at_ms = 6;
+}
+
+message LudoCycleRoll {
+  int64 action_seq = 1;
+  int32 dice_value = 2;
+  int64 started_at_ms = 3;
+  int64 ends_at_ms = 4;
+}
+
+message LudoCycleState {
+  int64 cycle_start_action_seq = 1;
+  int64 actor_user_id = 2;
+  bool resolved = 3;
+  .webcast.data.multi_guest_social_data.LudoCycleRoll roll = 4;
+  .webcast.data.multi_guest_social_data.LudoCycleMove move = 5;
+}
+
+message LudoOperationState {
+  int64 action_seq = 1;
+  .webcast.data.multi_guest_social_data.LudoPhase phase = 2;
+  int64 available_at_ms = 3;
+  int64 deadline_ms = 4;
+  .webcast.data.multi_guest_social_data.LudoPendingMove pending_move = 5;
+}
+
+message LudoPendingMove {
+  int32 dice_value = 1;
+  repeated int32 legal_piece_ids = 2;
+}
+
+enum LudoPhase {
+  LUDO_PHASE_LUDO_PHASE_NONE = 0;
+  LUDO_PHASE_LUDO_PHASE_WAIT_ROLL = 1;
+  LUDO_PHASE_LUDO_PHASE_WAIT_MOVE = 2;
+}
+
+message LudoPiece {
+  int32 piece_id = 1;
+  .webcast.data.multi_guest_social_data.LudoPosition position = 2;
+  int64 position_revision = 3;
+}
+
+enum LudoPieceZone {
+  LUDO_PIECE_ZONE_LUDO_PIECE_ZONE_NONE = 0;
+  LUDO_PIECE_ZONE_LUDO_PIECE_ZONE_BASE = 1;
+  LUDO_PIECE_ZONE_LUDO_PIECE_ZONE_TRACK = 2;
+  LUDO_PIECE_ZONE_LUDO_PIECE_ZONE_HOME_PATH = 3;
+  LUDO_PIECE_ZONE_LUDO_PIECE_ZONE_FINISHED = 4;
+}
+
+message LudoPlayerState {
+  int64 user_id = 1;
+  int32 seat_id = 2;
+  .webcast.data.multi_guest_social_data.LudoColor color = 3;
+  .webcast.data.multi_guest_social_data.GamePresence presence = 4;
+  .webcast.data.multi_guest_social_data.GameControlMode control_mode = 5;
+  .webcast.data.multi_guest_social_data.GamePlayerProgress progress = 6;
+  int32 rank = 7;  // unverified
+  repeated .webcast.data.multi_guest_social_data.LudoPiece pieces = 8;
+  .webcast.data.User user = 9;  // unverified
+  int64 control_epoch = 10;
+}
+
+message LudoPosition {
+  .webcast.data.multi_guest_social_data.LudoPieceZone zone = 1;
+  int32 index = 2;
+}
+
+message LudoRollPreview {
+  int64 game_session_id = 1;  // unverified
+  int64 action_seq = 2;  // unverified
+  int32 next_dice_value = 3;  // unverified
+  int64 control_epoch = 4;  // unverified
+}
+
+message LudoSessionState {
+  int64 host_user_id = 1;
+  .webcast.data.multi_guest_social_data.GameSessionStatus status = 2;
+  .webcast.data.multi_guest_social_data.GameEndReason end_reason = 3;  // unverified
+  string rules_version = 4;
+  repeated int64 turn_order = 5;
+}
+
+message LudoSnapshot {
+  int64 room_id = 1;
+  int64 game_session_id = 2;
+  int64 revision = 3;
+  .webcast.data.multi_guest_social_data.LudoSessionState session = 4;
+  repeated .webcast.data.multi_guest_social_data.LudoPlayerState players = 5;
+  .webcast.data.multi_guest_social_data.LudoTurnState turn = 6;
+  .webcast.data.multi_guest_social_data.LudoViewConfig view = 7;
+}
+
+message LudoStateUpdateV2 {
+  int64 server_time_ms = 1;
+  .webcast.data.multi_guest_social_data.LudoSnapshot snapshot = 2;
+  .webcast.data.multi_guest_social_data.LudoCycleState cycle = 3;
+  .webcast.data.multi_guest_social_data.LudoRollPreview roll_preview = 4;  // unverified
+}
+
+message LudoTurnState {
+  int64 user_id = 1;
+  int32 consecutive_sixes = 2;
+  .webcast.data.multi_guest_social_data.LudoOperationState operation = 3;
+}
+
+message LudoViewConfig {
+  int64 reference_user_id = 1;
+}

@@ -10,6 +10,14 @@ package webcast.data;
 import "tikcast/linkmic/battle_common.proto";
 import "webcast/data/viewer_picks_extra.proto";
 
+message AccompanimentStruct {
+  string vid = 1;  // unverified
+  repeated string accompaniment_urls = 2;  // unverified
+  int64 id = 3;  // unverified
+  double volume_loudness_lufs = 4;  // unverified
+  double volume_amplitude_peak = 5;  // unverified
+}
+
 enum ActionButtonType {
   ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_UNKNOWN = 0;
   ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_FOLLOW = 1;
@@ -133,6 +141,22 @@ message AssetStruct {
   .webcast.data.StickerAssetVariantReason sticker_asset_variant_reason = 37;  // unverified
   bool force_use_im_or_resp_asset = 38;
   repeated .webcast.data.DistributionStrategy distribution_strategy = 39;
+}
+
+enum AudioFormat {
+  AUDIO_FORMAT_AUDIO_FORMAT_UNKNOWN = 0;
+  AUDIO_FORMAT_AUDIO_FORMAT_MP3 = 1;
+  AUDIO_FORMAT_AUDIO_FORMAT_M4A = 2;
+}
+
+message AudioStruct {
+  int64 id = 1;  // unverified
+  int32 duration = 2;  // unverified
+  .webcast.data.AudioFormat audio_format = 3;  // unverified
+  string vid = 4;  // unverified
+  repeated string audio_urls = 5;  // unverified
+  double volume_loudness_lufs = 6;  // unverified
+  double volume_amplitude_peak = 7;  // unverified
 }
 
 message AuditInfo {
@@ -602,24 +626,24 @@ message BestTeammateRelation {
 }
 
 message ChallengeInfo {
-  int64 playbook_id = 1;  // unverified
-  int64 playbook_content_id = 2;  // unverified
-  .webcast.data.Text playbook_name_text = 3;  // unverified
+  int64 playbook_id = 1;
+  int64 playbook_content_id = 2;
+  .webcast.data.Text playbook_name_text = 3;
   string playbook_name_border_color = 4;  // unverified
-  .webcast.data.Image playbook_icon = 5;  // unverified
-  .webcast.data.GradientColor count_down_bar_color = 6;  // unverified
-  .webcast.data.EmojiResource count_down_emoji = 7;  // unverified
-  int64 anchor_ab_info = 8;  // unverified
-  .webcast.data.Text start_text = 9;  // unverified
-  .webcast.data.Text skip_text = 10;  // unverified
-  map<string, .webcast.data.GradientColor> detail_page_color = 11;  // unverified
-  .webcast.data.Text playbook_intro_text = 12;  // unverified
-  string playbook_intro_schema = 13;  // unverified
-  .webcast.data.EmojiResource skip_emoji = 14;  // unverified
-  int64 challenge_id = 15;  // unverified
-  int64 negotiation_end_timestamp = 16;  // unverified
+  .webcast.data.Image playbook_icon = 5;
+  .webcast.data.GradientColor count_down_bar_color = 6;
+  .webcast.data.EmojiResource count_down_emoji = 7;
+  int64 anchor_ab_info = 8;
+  .webcast.data.Text start_text = 9;
+  .webcast.data.Text skip_text = 10;
+  map<string, .webcast.data.GradientColor> detail_page_color = 11;
+  .webcast.data.Text playbook_intro_text = 12;
+  string playbook_intro_schema = 13;
+  .webcast.data.EmojiResource skip_emoji = 14;
+  int64 challenge_id = 15;
+  int64 negotiation_end_timestamp = 16;
   .webcast.data.GradientColor playbook_name_color = 17;  // unverified
-  map<int64, .webcast.data.AnchorDecision> anchor_decisions = 18;  // unverified
+  map<int64, .webcast.data.AnchorDecision> anchor_decisions = 18;
 }
 
 enum CoHostPermissoinType {
@@ -1135,9 +1159,9 @@ message EffectingCardQueueItem {
 }
 
 message EmojiResource {
-  .webcast.data.Image background_image = 1;  // unverified
-  .webcast.data.Image emoji_image = 2;  // unverified
-  .webcast.data.Text emoji_text = 3;  // unverified
+  .webcast.data.Image background_image = 1;
+  .webcast.data.Image emoji_image = 2;
+  .webcast.data.Text emoji_text = 3;
   string text_border_color = 4;  // unverified
   .webcast.data.GradientColor text_color = 5;  // unverified
 }
@@ -1810,7 +1834,7 @@ message GiftTrayInfo {
   bool can_mirror = 2;  // unverified
   .webcast.data.Image tray_normal_bg_img = 3;
   repeated string tray_normal_bg_color = 4;  // unverified
-  .webcast.data.Image tray_small_bg_img = 5;  // unverified
+  .webcast.data.Image tray_small_bg_img = 5;
   repeated string tray_small_bg_color = 6;  // unverified
   .webcast.data.Text right_tag_text = 7;
   .webcast.data.Image right_tag_bg_img = 8;  // unverified
@@ -1969,9 +1993,9 @@ message GoofyEffectInfo {
 }
 
 message GradientColor {
-  string type = 1;  // unverified
-  string start_color = 2;  // unverified
-  string end_color = 3;  // unverified
+  string type = 1;
+  string start_color = 2;
+  string end_color = 3;
 }
 
 enum GuestMicCameraChangeScene {
@@ -2077,6 +2101,33 @@ message InteractionQuestion {
   .webcast.data.User user = 5;  // unverified
   .webcast.data.QuestionCreateFrom create_from = 20;  // unverified
   .webcast.data.QuestionAnswerFrom answer_from = 21;  // unverified
+}
+
+message KaraokeSong {
+  int64 id = 1;
+  string title = 2;
+  string display_artist = 3;
+  string album = 4;  // unverified
+  int32 duration = 5;
+  int32 prelude = 6;  // unverified
+  int32 postlude = 7;  // unverified
+  string cover_vid = 8;
+  repeated string cover_urls = 9;
+  .webcast.data.AudioStruct audio_info = 10;  // unverified
+  .webcast.data.AccompanimentStruct accompaniment_info = 11;  // unverified
+  .webcast.data.LyricStruct lyric_info = 12;  // unverified
+  .webcast.data.KaraokeStatus song_status = 13;  // unverified
+  repeated int64 label_ids = 14;  // unverified
+  bool is_favorite = 15;  // unverified
+  bool is_added = 16;  // unverified
+  bool is_request = 17;  // unverified
+  bool is_you_sing_request = 18;  // unverified
+  .webcast.data.User singer = 19;  // unverified
+}
+
+enum KaraokeStatus {
+  KARAOKE_STATUS_KARAOKE_STATUS_AVAILABLE = 0;
+  KARAOKE_STATUS_KARAOKE_STATUS_UNAVAILABLE = 1;
 }
 
 message LabelConfig {
@@ -2407,6 +2458,24 @@ message LynxGiftExtra {
   int64 type = 3;
   repeated string params = 4;
   string extra = 5;
+}
+
+message LyricStruct {
+  int64 id = 1;  // unverified
+  .webcast.data.LyricType lyric_type = 2;  // unverified
+  string vid = 3;  // unverified
+  repeated string klyric_urls = 4;  // unverified
+  .webcast.data.KaraokeStatus lyric_status = 5;  // unverified
+}
+
+enum LyricType {
+  LYRIC_TYPE_LYRIC_TYPE_NONE = 0;
+  LYRIC_TYPE_LYRIC_TYPE_TRC = 1;
+  LYRIC_TYPE_LYRIC_TYPE_LRC = 2;
+  LYRIC_TYPE_LYRIC_TYPE_KRC = 3;
+  LYRIC_TYPE_LYRIC_TYPE_TXT = 4;
+  LYRIC_TYPE_LYRIC_TYPE_JSON = 10;
+  LYRIC_TYPE_LYRIC_TYPE_PREVIEW_TXT = 11;
 }
 
 enum MGMatchType {
@@ -2915,6 +2984,12 @@ message RecommendedPlaybookInfo {
   }
   repeated int64 playbook_ids = 1;  // unverified
   map<int64, .webcast.data.RecommendedPlaybookInfo.PlaybookBizExtra> playbook_biz_extras = 2;  // unverified
+}
+
+message ReqSong {
+  .webcast.data.KaraokeSong song = 1;
+  repeated .webcast.data.User user_list = 2;
+  int64 req_count = 3;
 }
 
 enum ReserveReplyStatus {
@@ -3520,7 +3595,7 @@ message User {
     int64 video_total_share_count = 3;  // unverified
     int64 video_total_series_count = 4;  // unverified
     int64 variety_show_play_count = 5;  // unverified
-    int64 video_total_favorite_count = 6;  // unverified
+    int64 video_total_favorite_count = 6;
   }
   message AvatarHashInfo {
     enum AvatarHashType {
@@ -3902,7 +3977,7 @@ message User {
   int64 deprecated1 = 2;  // unverified
   string nickname = 3;
   int32 deprecated2 = 4;  // unverified
-  string bio_description = 5;  // unverified
+  string bio_description = 5;
   int32 deprecated3 = 6;  // unverified
   int64 deprecated4 = 7;  // unverified
   string deprecated5 = 8;  // unverified
@@ -3915,7 +3990,7 @@ message User {
   string deprecated7 = 14;  // unverified
   int32 status = 15;
   int64 create_time = 16;  // unverified
-  int64 modify_time = 17;  // unverified
+  int64 modify_time = 17;
   int32 secret = 18;  // unverified
   string share_qrcode_uri = 19;  // unverified
   int32 deprecated8 = 20;  // unverified
@@ -3943,7 +4018,7 @@ message User {
   int64 deprecated21 = 41;  // unverified
   .webcast.data.User.AnchorLevel webcast_anchor_level = 42;  // unverified
   string verified_content = 43;  // unverified
-  .webcast.data.User.AuthorStats author_stats = 44;  // unverified
+  .webcast.data.User.AuthorStats author_stats = 44;
   repeated .webcast.data.User top_fans = 45;  // unverified
   string sec_uid = 46;
   int32 user_role = 47;  // unverified

@@ -79,13 +79,14 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 760 messages, 4,100 fields, 290 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 790 messages, 4,250 fields, 310 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,056 messages of 56 methods from over
-ten channels, no wrong type and three unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18). (The extraction
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,077 messages of 59 methods from over
+ten channels, no wrong type and six unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18,
+`LudoPlayerState` 11 and 12, `LudoStateMessage` 4). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
 
 Meanings checked against real messages:
@@ -98,7 +99,7 @@ Meanings checked against real messages:
 - `GiftMessage.fan_ticket_count` equals the coins the message adds; `repeat_count` is the streak total so far;
   `repeat_end` is 1 on the streak's last message; `group_id` is the same for the whole streak.
 - `SocialMessage.common.display_text.key` tells follow (`..._follow_...`), share (`..._share`) and repost apart.
-- `ControlMessage.action` 3: the LIVE ended.
+- `ControlMessage.action` 3: the LIVE ended. 1 came with `extra.source` `app_pause`: by its name, a pause.
 - Method `WebcastRoomPinMessage` carries type `PinMessage`, the only method whose type has another name.
   `pin_msg_id` equals its own `common.msg_id`, not the id of the pinned message; `display_duration` was always 60.
 - `UnauthorizedMemberMessage`: a viewer who is not logged in joined; the name is `nick_name_prefix` (`Viewer%s`)
@@ -120,6 +121,10 @@ Meanings checked against real messages:
 - `HostBoardMessage`: boards on the host's screen; the only `biz_type` captured is `viewer_wishes`, the list above.
 - `RankTextMessage.scene` 1: `cur_user_id` went from place `owner_idx_before_update` to `owner_idx_after_update` among
   the top viewers.
+- `LudoStateMessage.payload`: `cycle` is the roll and move just made, `snapshot` the board after it. The schema has no
+  name for `LudoPlayerState` 11 (avatar address) and 12 (nickname) or for `LudoStateMessage` 4 (equal to
+  `snapshot.revision`).
+- `BattleGameplayMessage.challenge_info`: a challenge offered to both hosts of a PK battle ("Icy Clash").
 - `GiftTrayInfo` 17 held the text `goal_reached` and 18 an image address; the schema has no name for either.
 - `CompetitionMessage`, a match inside one LIVE (`biz_common.type` 52, `GroupShow`): `type` 3 `start`, 6 `score_change`
   after gifts, 5 `settle_end` a few seconds after `end_timestamp`, with `result` 1 won, 2 lost. Each team lists at most

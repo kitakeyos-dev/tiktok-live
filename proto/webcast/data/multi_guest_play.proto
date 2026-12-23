@@ -7,6 +7,116 @@ syntax = "proto3";
 
 package webcast.data.multi_guest_play;
 
+enum BarType {
+  BAR_TYPE_BAR_TYPE_UNSPECIFIED = 0;
+  BAR_TYPE_BAR_TYPE_GUEST_SHOWDOWN = 1;
+}
+
+message ExecutorDispatch {
+  .webcast.data.multi_guest_play.ExecutorType executor_type = 1;
+  repeated .webcast.data.multi_guest_play.ExecutorRole roles = 2;
+  string executor_unique_key = 3;
+  int64 executor_data_version = 4;
+  .webcast.data.multi_guest_play.ExecutorTargetState target_state = 5;
+  .webcast.data.multi_guest_play.ExecutorParams params = 6;
+  .webcast.data.multi_guest_play.ExecutorPersistenceType persistence_type = 7;
+  .webcast.data.multi_guest_play.ExecutorReportPolicy report_policy = 8;
+  int64 play_id = 20;  // unverified
+  int64 play_round_id = 21;  // unverified
+  string play_node_key = 22;  // unverified
+  int64 state_version = 23;  // unverified
+  int64 room_id = 24;
+}
+
+message ExecutorParams {
+  .webcast.data.multi_guest_play.PlayPanelParams panel = 2;  // unverified
+  .webcast.data.multi_guest_play.PlayAnimationParams animation = 3;  // unverified
+  .webcast.data.multi_guest_play.PlayNameCapsuleParams name_capsule = 4;
+  .webcast.data.multi_guest_play.PlayInfoBarParams play_info_bar = 5;  // unverified
+}
+
+enum ExecutorPersistenceType {
+  EXECUTOR_PERSISTENCE_TYPE_EXECUTOR_PERSISTENCE_TYPE_UNSPECIFIED = 0;
+  EXECUTOR_PERSISTENCE_TYPE_EXECUTOR_PERSISTENCE_TYPE_TRANSIENT = 1;
+  EXECUTOR_PERSISTENCE_TYPE_EXECUTOR_PERSISTENCE_TYPE_PERSISTENT = 2;
+}
+
+message ExecutorReportPolicy {
+  bool need_report_ack = 1;  // unverified
+  bool need_report_start = 2;  // unverified
+  bool result_need_report = 3;  // unverified
+}
+
+enum ExecutorRole {
+  EXECUTOR_ROLE_EXECUTOR_ROLE_UNSPECIFIED = 0;
+  EXECUTOR_ROLE_EXECUTOR_ROLE_HOST = 1;
+  EXECUTOR_ROLE_EXECUTOR_ROLE_GUEST = 2;
+  EXECUTOR_ROLE_EXECUTOR_ROLE_AUDIENCE = 3;
+}
+
+enum ExecutorTargetState {
+  EXECUTOR_TARGET_STATE_EXECUTOR_TARGET_STATE_UNSPECIFIED = 0;
+  EXECUTOR_TARGET_STATE_EXECUTOR_TARGET_STATE_OPEN = 1;
+  EXECUTOR_TARGET_STATE_EXECUTOR_TARGET_STATE_CLOSE = 2;
+  EXECUTOR_TARGET_STATE_EXECUTOR_TARGET_STATE_UPDATE = 3;
+}
+
+enum ExecutorType {
+  EXECUTOR_TYPE_EXECUTOR_TYPE_UNSPECIFIED = 0;
+  EXECUTOR_TYPE_EXECUTOR_TYPE_PLAY_BANNER = 1;
+  EXECUTOR_TYPE_EXECUTOR_TYPE_PANEL = 2;
+  EXECUTOR_TYPE_EXECUTOR_TYPE_ANIMATION = 3;
+  EXECUTOR_TYPE_EXECUTOR_TYPE_NAME_CAPSULE = 4;
+  EXECUTOR_TYPE_EXECUTOR_TYPE_PLAY_INFO_BAR = 5;
+}
+
+enum NameCapsuleType {
+  NAME_CAPSULE_TYPE_NAME_CAPSULE_TYPE_UNSPECIFIED = 0;
+  NAME_CAPSULE_TYPE_NAME_CAPSULE_TYPE_DEFAULT = 1;
+  NAME_CAPSULE_TYPE_NAME_CAPSULE_TYPE_VIBING = 2;
+}
+
+enum PlayAnimationName {
+  PLAY_ANIMATION_NAME_PLAY_ANIMATION_NAME_UNSPECIFIED = 0;
+  PLAY_ANIMATION_NAME_PLAY_ANIMATION_NAME_VIBING_STARTED = 1;
+  PLAY_ANIMATION_NAME_PLAY_ANIMATION_NAME_VIBING_MATCHED = 2;
+  PLAY_ANIMATION_NAME_PLAY_ANIMATION_NAME_VIBING_PASS = 3;
+}
+
+message PlayAnimationParams {
+  .webcast.data.multi_guest_play.PlayAnimationName animation_name = 1;  // unverified
+}
+
+message PlayInfoBarParams {
+  string default_title = 1;  // unverified
+  string starling_title = 2;  // unverified
+  int64 start_time_ms = 3;  // unverified
+  int64 end_time_ms = 4;  // unverified
+  int64 stage = 5;  // unverified
+  .webcast.data.multi_guest_play.BarType type = 6;  // unverified
+  int64 duration_ms = 7;  // unverified
+}
+
+message PlayNameCapsuleParams {
+  repeated .webcast.data.multi_guest_play.PlayNameCapsuleTarget targets = 1;
+}
+
+message PlayNameCapsuleTarget {
+  string link_mic_id = 1;
+  .webcast.data.multi_guest_play.NameCapsuleType capsule_type = 2;
+  string name_capsule_style = 3;
+}
+
+enum PlayPanelName {
+  PLAY_PANEL_NAME_PLAY_PANEL_NAME_UNSPECIFIED = 0;
+  PLAY_PANEL_NAME_PLAY_PANEL_NAME_VIBING_PICK_PAIR = 1;
+}
+
+message PlayPanelParams {
+  .webcast.data.multi_guest_play.PlayPanelName panel_name = 1;  // unverified
+  bool auto_open = 2;  // unverified
+}
+
 enum PlayScene {
   PLAY_SCENE_PLAY_SCENE_UNKNOWN = 0;
   PLAY_SCENE_PLAY_SCENE_COUNTDOWN_FOR_ALL = 1;
