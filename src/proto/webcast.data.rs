@@ -2048,7 +2048,6 @@ pub struct DynamicRestriction {
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub scenes: ::core::option::Option<::prost::alloc::boxed::Box<SceneRestriction>>,
-    /// unverified
     #[prost(message, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub receivers: ::prost::alloc::vec::Vec<ReceiverRestriction>,
@@ -2270,12 +2269,10 @@ pub struct EnvelopeEnigmaInfo {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct EnvelopeGift {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub gift_id: i64,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_price: i64,
@@ -2283,7 +2280,6 @@ pub struct EnvelopeGift {
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_name: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_image: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
@@ -2298,7 +2294,6 @@ pub struct EnvelopeReward {
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub count: i64,
-    /// unverified
     #[prost(int64, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
@@ -5560,7 +5555,6 @@ pub struct PatternRef {
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub default_pattern: ::prost::alloc::string::String,
-    /// unverified
     #[prost(map = "string, string", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub key_groups: ::std::collections::HashMap<
@@ -5961,12 +5955,10 @@ pub mod random_match_content {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ReceiverRestriction {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub user_id: i64,
-    /// unverified
     #[prost(int64, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub hidden_gids: ::prost::alloc::vec::Vec<i64>,
@@ -7473,7 +7465,6 @@ pub struct TitleBarDisplayResource {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct Top2CardInfo {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub common: ::core::option::Option<::prost::alloc::boxed::Box<CommonCardInfo>>,
@@ -7553,11 +7544,9 @@ pub struct User {
     #[prost(message, optional, boxed, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub avatar_thumb: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub avatar_medium: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub avatar_large: ::core::option::Option<::prost::alloc::boxed::Box<Image>>,
@@ -7573,7 +7562,6 @@ pub struct User {
     #[prost(string, tag = "14")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub deprecated7: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "15")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub status: i32,
@@ -7660,7 +7648,6 @@ pub struct User {
     pub anchor_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<user::AnchorInfo>,
     >,
-    /// unverified
     #[prost(enumeration = "LinkmicStatus", tag = "37")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub link_mic_stats: i32,

@@ -796,7 +796,6 @@ pub mod battle_gameplay_message {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BattleNoticeAnchorGiftGuide {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub content: ::core::option::Option<::prost::alloc::boxed::Box<BattleNoticeText>>,
@@ -923,7 +922,6 @@ pub struct BattleNoticeRuleGuide {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BattleNoticeText {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub text: ::prost::alloc::string::String,
@@ -1312,7 +1310,6 @@ pub struct ChatMessage {
     pub gift_image: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::Image>,
     >,
-    /// unverified
     #[prost(int32, tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub input_type: i32,
@@ -1458,6 +1455,26 @@ pub struct CohostInviteStateNotifyContent {
     #[prost(enumeration = "InviteStateReason", tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reason: i32,
+}
+/// The screen layout of a co-host session changed.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct CohostLayoutUpdateMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub cross_room_layout: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::LayoutData>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub toast_display_text: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::Text>,
+    >,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -1890,7 +1907,6 @@ pub mod envelope_message {
         pub reward_pool: ::core::option::Option<
             ::prost::alloc::boxed::Box<super::super::data::EnvelopeRewardPool>,
         >,
-        /// unverified
         #[prost(message, repeated, tag = "18")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub gift_infos: ::prost::alloc::vec::Vec<super::super::data::EnvelopeGift>,
@@ -4017,7 +4033,6 @@ pub mod link_layer_message {
     pub enum CommonContent {
         #[prost(message, tag = "100")]
         CreateChannelContent(super::CreateChannelContent),
-        /// unverified
         #[prost(message, tag = "102")]
         ListChangeContent(super::ListChangeContent),
         /// unverified
@@ -4167,7 +4182,6 @@ pub mod link_message {
         /// unverified
         #[prost(message, tag = "19")]
         MicIdxUpdateContent(super::LinkerMicIdxUpdateContent),
-        /// unverified
         #[prost(message, tag = "20")]
         ListChangeContent(super::LinkerListChangeContent),
         /// unverified
@@ -4243,7 +4257,6 @@ pub struct LinkMicArmies {
     #[prost(message, repeated, tag = "14")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub team_armies: ::prost::alloc::vec::Vec<super::data::TeamUserArmies>,
-    /// unverified
     #[prost(bool, tag = "15")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub trigger_critical_strike: bool,
@@ -4275,7 +4288,6 @@ pub struct LinkMicArmies {
     pub enigma_battle_extra_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::EnigmaBattleExtraInfo>,
     >,
-    /// unverified
     #[prost(enumeration = "super::data::MultiplierType", tag = "22")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub multiplier_type: i32,
@@ -4649,7 +4661,6 @@ pub mod link_mic_battle_item_card {
         /// unverified
         #[prost(message, tag = "12")]
         SpecialEffectNotice(super::SpecialEffectNotice),
-        /// unverified
         #[prost(message, tag = "13")]
         UseTop2Card(super::UseTop2Card),
         #[prost(message, tag = "14")]
@@ -4668,6 +4679,85 @@ pub mod link_mic_battle_item_card {
         /// unverified
         #[prost(message, tag = "21")]
         AnchorLeftCardRefundNotice(super::AnchorLeftCardRefundNotice),
+    }
+}
+/// The punishment time after a PK battle ended.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LinkMicBattlePunishFinish {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub channel_id: i64,
+    #[prost(int64, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub op_uid: i64,
+    #[prost(enumeration = "link_mic_battle_punish_finish::Reason", tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reason: i32,
+    #[prost(int64, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub battle_id: i64,
+    #[prost(message, optional, boxed, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub battle_settings: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::BattleSettings>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub match_punish_extra_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::MatchPunishExtraInfo>,
+    >,
+}
+/// Nested message and enum types in `LinkMicBattlePunishFinish`.
+pub mod link_mic_battle_punish_finish {
+    #[derive(::serde::Serialize)]
+    #[derive(
+        Clone,
+        Copy,
+        Debug,
+        PartialEq,
+        Eq,
+        Hash,
+        PartialOrd,
+        Ord,
+        ::prost::Enumeration
+    )]
+    #[repr(i32)]
+    pub enum Reason {
+        TimeUp = 0,
+        CutShort = 1,
+        CutShortRematchRecommend = 2,
+    }
+    impl Reason {
+        /// String value of the enum field names used in the ProtoBuf definition.
+        ///
+        /// The values are not transformed in any way and thus are considered stable
+        /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+        pub fn as_str_name(&self) -> &'static str {
+            match self {
+                Self::TimeUp => "REASON_TIME_UP",
+                Self::CutShort => "REASON_CUT_SHORT",
+                Self::CutShortRematchRecommend => "REASON_CUT_SHORT_REMATCH_RECOMMEND",
+            }
+        }
+        /// Creates an enum from field names used in the ProtoBuf definition.
+        pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+            match value {
+                "REASON_TIME_UP" => Some(Self::TimeUp),
+                "REASON_CUT_SHORT" => Some(Self::CutShort),
+                "REASON_CUT_SHORT_REMATCH_RECOMMEND" => {
+                    Some(Self::CutShortRematchRecommend)
+                }
+                _ => None,
+            }
+        }
     }
 }
 #[derive(::serde::Serialize)]
@@ -5307,7 +5397,6 @@ pub struct LinkerLinkedListChangeContent {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LinkerListChangeContent {
-    /// unverified
     #[prost(message, repeated, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub linked_users: ::prost::alloc::vec::Vec<ListUser>,
@@ -5661,7 +5750,6 @@ pub mod linkmic_battle_notice_message {
         /// unverified
         #[prost(message, tag = "5")]
         BubbleGuide(super::BattleNoticeBubbleGuide),
-        /// unverified
         #[prost(message, tag = "6")]
         AnchorGiftGuide(super::BattleNoticeAnchorGiftGuide),
         /// unverified
@@ -5838,7 +5926,6 @@ pub struct ListChangeContent {
     #[prost(enumeration = "ListChangeType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub r#type: i32,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub list: ::core::option::Option<
@@ -5861,11 +5948,9 @@ pub struct ListChangeContent {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ListUser {
-    /// unverified
     #[prost(message, required, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub user: super::data::User,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub modify_time: i64,
@@ -5873,11 +5958,9 @@ pub struct ListUser {
     #[prost(enumeration = "super::data::LinkmicAudienceType", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub link_type: i32,
-    /// unverified
     #[prost(enumeration = "super::data::LinkmicRoleType", tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub role_type: i32,
-    /// unverified
     #[prost(string, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub linkmic_id_str: ::prost::alloc::string::String,
@@ -5885,7 +5968,6 @@ pub struct ListUser {
     #[prost(int64, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub payed_money: i64,
-    /// unverified
     #[prost(int64, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub fan_ticket: i64,
@@ -5897,7 +5979,6 @@ pub struct ListUser {
     #[prost(enumeration = "super::data::LinkUserType", tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub link_user_type: i32,
-    /// unverified
     #[prost(message, optional, boxed, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub blurred_avatar: ::core::option::Option<
@@ -6705,7 +6786,6 @@ pub struct PermitJoinGroupBizContent {
             permit_join_group_biz_content::QuickCohostInviteeUserInfo,
         >,
     >,
-    /// unverified
     #[prost(map = "string, string", tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub invitee_trace: ::std::collections::HashMap<
@@ -8302,18 +8382,15 @@ pub struct UseSpecialEffectCard {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct UseTop2Card {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub card_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::Top2CardInfo>,
     >,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub anchor_id: i64,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub display_content: ::core::option::Option<

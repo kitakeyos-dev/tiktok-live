@@ -493,14 +493,12 @@ pub struct LinkLayerListUser {
     #[prost(int64, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub linked_time_nano: i64,
-    /// unverified
     #[prost(string, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub app_version: ::prost::alloc::string::String,
     #[prost(enumeration = "LinkerUserType", tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub user_type: i32,
-    /// unverified
     #[prost(string, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub linker_session_id: ::prost::alloc::string::String,
@@ -722,7 +720,6 @@ pub struct Position {
     #[prost(int32, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub r#type: i32,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub link: ::core::option::Option<::prost::alloc::boxed::Box<LinkPosition>>,

@@ -84,7 +84,7 @@ Fields that never occurred in the captures are marked `// unverified`; known mea
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,807 messages of 43 methods from five
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,830 messages of 45 methods from nine
 channels, no wrong type and one unknown number (`EnvelopeMessage.EnvelopeInfo` 19). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
 
@@ -106,6 +106,7 @@ Meanings checked against real messages:
 - Group LIVE: `GiftMessage.to_member_id` / `to_member_nickname` name the member a gift is for;
   `GroupLiveMemberNotifyMessage` lists the members; `CompetitionRankListMessage` ranks them (`competition_type` 54,
   `GroupRankList`), and the entry with `state` 2 (perform) moves from member to member.
+- `LinkMicBattlePunishFinish` came 3 minutes after the PK battle's `end_time_ms`: the punishment time is over.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

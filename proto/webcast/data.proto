@@ -914,7 +914,7 @@ message DistributionStrategy {
 
 message DynamicRestriction {
   .webcast.data.SceneRestriction scenes = 1;
-  repeated .webcast.data.ReceiverRestriction receivers = 2;  // unverified
+  repeated .webcast.data.ReceiverRestriction receivers = 2;
 }
 
 message EffectingCardQueue {
@@ -1043,16 +1043,16 @@ enum EnvelopeFollowShowStatus {
 }
 
 message EnvelopeGift {
-  int64 gift_id = 1;  // unverified
-  int64 gift_price = 2;  // unverified
+  int64 gift_id = 1;
+  int64 gift_price = 2;
   .webcast.data.Text gift_name = 3;  // unverified
-  .webcast.data.Image gift_image = 4;  // unverified
+  .webcast.data.Image gift_image = 4;
 }
 
 message EnvelopeReward {
   .webcast.data.EnvelopeRewardType type = 1;
   int64 count = 2;
-  int64 gift_id = 4;  // unverified
+  int64 gift_id = 4;
   int64 price = 5;  // unverified
 }
 
@@ -2428,7 +2428,7 @@ message PaidEventPreview {
 message PatternRef {
   string key = 1;
   string default_pattern = 2;
-  map<string, string> key_groups = 3;  // unverified
+  map<string, string> key_groups = 3;
 }
 
 enum PerceptionDialogIconType {
@@ -2631,8 +2631,8 @@ message RandomMatchContent {
 }
 
 message ReceiverRestriction {
-  int64 user_id = 1;  // unverified
-  repeated int64 hidden_gids = 2;  // unverified
+  int64 user_id = 1;
+  repeated int64 hidden_gids = 2;
 }
 
 message RecommendedPlaybookInfo {
@@ -3162,7 +3162,7 @@ message TitleBarDisplayResource {
 }
 
 message Top2CardInfo {
-  .webcast.data.CommonCardInfo common = 1;  // unverified
+  .webcast.data.CommonCardInfo common = 1;
 }
 
 message Top3CardInfo {
@@ -3608,12 +3608,12 @@ message User {
   string deprecated5 = 8;  // unverified
   // Small avatar.
   .webcast.data.Image avatar_thumb = 9;
-  .webcast.data.Image avatar_medium = 10;  // unverified
-  .webcast.data.Image avatar_large = 11;  // unverified
+  .webcast.data.Image avatar_medium = 10;
+  .webcast.data.Image avatar_large = 11;
   bool verified = 12;  // unverified
   int32 deprecated6 = 13;  // unverified
   string deprecated7 = 14;  // unverified
-  int32 status = 15;  // unverified
+  int32 status = 15;
   int64 create_time = 16;  // unverified
   int64 modify_time = 17;  // unverified
   int32 secret = 18;  // unverified
@@ -3635,7 +3635,7 @@ message User {
   int64 pay_score = 34;  // unverified
   int64 ticket_count = 35;  // unverified
   .webcast.data.User.AnchorInfo anchor_info = 36;  // unverified
-  .webcast.data.LinkmicStatus link_mic_stats = 37;  // unverified
+  .webcast.data.LinkmicStatus link_mic_stats = 37;
   // The @handle, without the @.
   string display_id = 38;
   bool with_commerce_permission = 39;  // unverified

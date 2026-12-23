@@ -240,7 +240,7 @@ message BattleGameplayMessage {
 }
 
 message BattleNoticeAnchorGiftGuide {
-  .webcast.im.BattleNoticeText content = 1;  // unverified
+  .webcast.im.BattleNoticeText content = 1;
 }
 
 message BattleNoticeAnchorGuide {
@@ -280,7 +280,7 @@ message BattleNoticeRuleGuide {
 }
 
 message BattleNoticeText {
-  string text = 1;  // unverified
+  string text = 1;
 }
 
 message BattleNoticeToast {
@@ -414,7 +414,7 @@ message ChatMessage {
   .webcast.data.Image background_image_v2 = 7;  // unverified
   .webcast.im.PublicAreaCommon public_area_common = 9;  // unverified
   .webcast.data.Image gift_image = 10;  // unverified
-  int32 input_type = 11;  // unverified
+  int32 input_type = 11;
   .webcast.data.User at_user = 12;
   // Emotes inside `content`.
   repeated .webcast.im.ChatMessage.EmoteWithIndex emotes = 13;
@@ -457,6 +457,13 @@ message CohostInviteStateNotifyContent {
   int64 rival_room_id = 2;  // unverified
   int64 group_channel_id = 3;  // unverified
   .webcast.im.InviteStateReason reason = 4;  // unverified
+}
+
+// The screen layout of a co-host session changed.
+message CohostLayoutUpdateMessage {
+  .webcast.im.Common common = 1;
+  .tikcast.linkmic.common.LayoutData cross_room_layout = 2;
+  .webcast.data.Text toast_display_text = 3;  // unverified
 }
 
 message CohostListChangeContent {
@@ -613,7 +620,7 @@ message EnvelopeMessage {
     .webcast.data.EnvelopeEnigmaInfo sender_enigma_info = 15;
     int32 super_fan_count = 16;  // unverified
     .webcast.data.EnvelopeRewardPool reward_pool = 17;
-    repeated .webcast.data.EnvelopeGift gift_infos = 18;  // unverified
+    repeated .webcast.data.EnvelopeGift gift_infos = 18;
   }
   .webcast.im.Common common = 1;
   .webcast.im.EnvelopeMessage.EnvelopeInfo envelope_info = 2;
@@ -1271,7 +1278,7 @@ message LinkLayerMessage {
   .webcast.im.BusinessContent business_content = 200;
   oneof common_content {
     .webcast.im.CreateChannelContent create_channel_content = 100;
-    .webcast.im.ListChangeContent list_change_content = 102;  // unverified
+    .webcast.im.ListChangeContent list_change_content = 102;
     .webcast.im.InviteContent invite_content = 103;  // unverified
     .webcast.im.ApplyContent apply_content = 104;  // unverified
     .webcast.im.PermitApplyContent permit_apply_content = 105;  // unverified
@@ -1345,7 +1352,7 @@ message LinkMessage {
     .webcast.im.LinkerRandomMatchContent random_match_content = 17;  // unverified
     .webcast.im.LinkerUpdateUserSettingContent update_user_setting_content = 18;  // unverified
     .webcast.im.LinkerMicIdxUpdateContent mic_idx_update_content = 19;  // unverified
-    .webcast.im.LinkerListChangeContent list_change_content = 20;  // unverified
+    .webcast.im.LinkerListChangeContent list_change_content = 20;
     .webcast.im.CohostListChangeContent cohost_list_change_content = 21;  // unverified
     .webcast.im.LinkerMediaChangeContent media_change_content = 22;  // unverified
     .webcast.im.LinkerAcceptNoticeContent reply_accept_notice_content = 23;  // unverified
@@ -1379,14 +1386,14 @@ message LinkMicArmies {
   int64 total_diamond_count = 12;
   int64 repeat_count = 13;
   repeated .webcast.data.TeamUserArmies team_armies = 14;
-  bool trigger_critical_strike = 15;  // unverified
+  bool trigger_critical_strike = 15;
   bool has_team_match_mvp_SFX = 16;  // unverified
   string log_id = 17;
   .webcast.data.BattleSettings battle_settings = 18;
   .webcast.data.HighScoreControlCfg fuzzy_display_config_v2 = 19;  // unverified
   .webcast.data.BattleEffectInfos effect_infos = 20;
   .webcast.data.EnigmaBattleExtraInfo enigma_battle_extra_info = 21;
-  .webcast.data.MultiplierType multiplier_type = 22;  // unverified
+  .webcast.data.MultiplierType multiplier_type = 22;
   .webcast.data.MatchProgressBarEffectInfo match_progress_bar_effect = 23;
   .webcast.data.MatchProgressBarGiftEffect progress_bar_gift_effect = 24;  // unverified
 }
@@ -1466,7 +1473,7 @@ message LinkMicBattleItemCard {
     .webcast.im.UsePotionCard use_potion_card = 10;  // unverified
     .webcast.im.UseWaveCard use_wave_card = 11;  // unverified
     .webcast.im.SpecialEffectNotice special_effect_notice = 12;  // unverified
-    .webcast.im.UseTop2Card use_top2_card = 13;  // unverified
+    .webcast.im.UseTop2Card use_top2_card = 13;
     .webcast.im.UseTop3Card use_top3_card = 14;
     .webcast.im.UseVaultGloveCard use_vault_glove_card = 15;
     .webcast.im.UseMusicCard use_music_card = 17;  // unverified
@@ -1474,6 +1481,22 @@ message LinkMicBattleItemCard {
     .webcast.im.MusicEffectNotice music_effect_notice = 19;  // unverified
     .webcast.im.AnchorLeftCardRefundNotice anchor_left_card_refund_notice = 21;  // unverified
   }
+}
+
+// The punishment time after a PK battle ended.
+message LinkMicBattlePunishFinish {
+  enum Reason {
+    REASON_TIME_UP = 0;
+    REASON_CUT_SHORT = 1;
+    REASON_CUT_SHORT_REMATCH_RECOMMEND = 2;
+  }
+  .webcast.im.Common common = 1;
+  int64 channel_id = 2;
+  int64 op_uid = 3;
+  .webcast.im.LinkMicBattlePunishFinish.Reason reason = 4;
+  int64 battle_id = 5;
+  .webcast.data.BattleSettings battle_settings = 6;
+  .webcast.data.MatchPunishExtraInfo match_punish_extra_info = 7;  // unverified
 }
 
 message LinkMicFanTicketMethod {
@@ -1653,7 +1676,7 @@ message LinkerLinkedListChangeContent {
 }
 
 message LinkerListChangeContent {
-  repeated .webcast.im.ListUser linked_users = 1;  // unverified
+  repeated .webcast.im.ListUser linked_users = 1;
   repeated .webcast.im.ListUser applied_users = 2;  // unverified
   repeated .webcast.im.ListUser connecting_users = 3;  // unverified
 }
@@ -1751,7 +1774,7 @@ message LinkmicBattleNoticeMessage {
     .webcast.im.BattleNoticeAnchorGuide anchor_guide = 3;  // unverified
     .webcast.im.BattleNoticeToast toast = 4;  // unverified
     .webcast.im.BattleNoticeBubbleGuide bubble_guide = 5;  // unverified
-    .webcast.im.BattleNoticeAnchorGiftGuide anchor_gift_guide = 6;  // unverified
+    .webcast.im.BattleNoticeAnchorGiftGuide anchor_gift_guide = 6;
     .webcast.im.BattleNoticeRuleGuide rule_guide = 7;  // unverified
     .webcast.im.BattleNoticeCommonGuide common_guide = 8;
     .webcast.im.BattleNoticeExtremeHighScoreNotice extreme_high_score_notice = 9;  // unverified
@@ -1807,7 +1830,7 @@ message ListChangeBizContent {
 
 message ListChangeContent {
   .webcast.im.ListChangeType type = 1;  // unverified
-  .tikcast.linkmic.common.AllListUser list = 2;  // unverified
+  .tikcast.linkmic.common.AllListUser list = 2;
   repeated string linked_user_ui_positions = 3;  // unverified
   repeated .tikcast.linkmic.common.ContentPosition content_pos = 4;  // unverified
 }
@@ -1830,16 +1853,16 @@ enum ListChangeType {
 }
 
 message ListUser {
-  .webcast.data.User user = 1;  // unverified
-  int64 modify_time = 2;  // unverified
+  .webcast.data.User user = 1;
+  int64 modify_time = 2;
   .webcast.data.LinkmicAudienceType link_type = 3;  // unverified
-  .webcast.data.LinkmicRoleType role_type = 4;  // unverified
-  string linkmic_id_str = 5;  // unverified
+  .webcast.data.LinkmicRoleType role_type = 4;
+  string linkmic_id_str = 5;
   int64 payed_money = 6;  // unverified
-  int64 fan_ticket = 7;  // unverified
+  int64 fan_ticket = 7;
   int32 fan_ticket_icon_type = 8;  // unverified
   .webcast.data.LinkUserType link_user_type = 9;  // unverified
-  .webcast.data.Image blurred_avatar = 10;  // unverified
+  .webcast.data.Image blurred_avatar = 10;
 }
 
 message LiveGameIntroMessage {
@@ -2115,7 +2138,7 @@ message PermitJoinGroupBizContent {
   bool skip_cancel_match = 3;  // unverified
   .webcast.data.MatchPreferenceTag matched_preference_tag = 4;  // unverified
   .webcast.im.PermitJoinGroupBizContent.QuickCohostInviteeUserInfo quick_cohost_invitee_user_info = 5;  // unverified
-  map<string, string> invitee_trace = 6;  // unverified
+  map<string, string> invitee_trace = 6;
   string join_session_id = 7;  // unverified
   repeated .webcast.data.PreferenceMatchOutcome preference_outcomes = 8;  // unverified
 }
@@ -2562,9 +2585,9 @@ message UseSpecialEffectCard {
 }
 
 message UseTop2Card {
-  .webcast.data.Top2CardInfo card_info = 1;  // unverified
-  int64 anchor_id = 2;  // unverified
-  .webcast.data.Text display_content = 3;  // unverified
+  .webcast.data.Top2CardInfo card_info = 1;
+  int64 anchor_id = 2;
+  .webcast.data.Text display_content = 3;
 }
 
 message UseTop3Card {

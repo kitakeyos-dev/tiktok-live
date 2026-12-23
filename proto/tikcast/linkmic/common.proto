@@ -224,9 +224,9 @@ message LinkLayerListUser {
   string linkmic_id = 2;
   .tikcast.linkmic.common.Position pos = 3;
   int64 linked_time_nano = 4;
-  string app_version = 5;  // unverified
+  string app_version = 5;
   .tikcast.linkmic.common.LinkerUserType user_type = 6;
-  string linker_session_id = 7;  // unverified
+  string linker_session_id = 7;
 }
 
 enum LinkMicUserAdminType {
@@ -356,7 +356,7 @@ enum PosIdentityType {
 
 message Position {
   int32 type = 1;  // unverified
-  .tikcast.linkmic.common.LinkPosition link = 2;  // unverified
+  .tikcast.linkmic.common.LinkPosition link = 2;
 }
 
 message RTCBitrateMap {

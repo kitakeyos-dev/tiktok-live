@@ -105,6 +105,8 @@ events! {
     Barrage(BarrageMessage) = "barrage",
     BattleGameplay(BattleGameplayMessage) = "battleGameplay",
     Chat(ChatMessage) = "chat",
+    /// The screen layout of a co-host session changed.
+    CohostLayoutUpdate(CohostLayoutUpdateMessage) = "cohostLayoutUpdate",
     /// Ranking of a competition between the members of a group LIVE.
     CompetitionRankList(CompetitionRankListMessage) = "competitionRankList",
     /// Room control other than the end of the LIVE (which is [`Event::Ended`]).
@@ -135,6 +137,8 @@ events! {
     LinkMicArmies(LinkMicArmies) = "linkMicArmies",
     LinkMicBattle(LinkMicBattle) = "linkMicBattle",
     LinkMicBattleItemCard(LinkMicBattleItemCard) = "linkMicBattleItemCard",
+    /// The punishment time after a PK battle ended.
+    LinkMicBattlePunishFinish(LinkMicBattlePunishFinish) = "linkMicBattlePunishFinish",
     LinkMicFanTicketMethod(LinkMicFanTicketMethod) = "linkMicFanTicketMethod",
     LinkMicLayoutState(LinkMicLayoutStateMessage) = "linkMicLayoutState",
     LinkMicMethod(LinkMicMethod) = "linkMicMethod",
