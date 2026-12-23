@@ -17,13 +17,13 @@ enum AgreeStatus {
 
 message AllListUser {
   repeated .tikcast.linkmic.common.LinkLayerListUser linked_list = 2;
-  repeated .tikcast.linkmic.common.LinkLayerListUser applied_list = 3;  // unverified
-  repeated .tikcast.linkmic.common.LinkLayerListUser invited_list = 4;  // unverified
+  repeated .tikcast.linkmic.common.LinkLayerListUser applied_list = 3;
+  repeated .tikcast.linkmic.common.LinkLayerListUser invited_list = 4;
   repeated .tikcast.linkmic.common.LinkLayerListUser ready_list = 5;  // unverified
 }
 
 message AnchorLayoutSetting {
-  .tikcast.linkmic.common.LayoutStyle latest_layout_style = 1;  // unverified
+  .tikcast.linkmic.common.LayoutStyle latest_layout_style = 1;
   repeated .tikcast.linkmic.common.AnchorLayoutStyleSetting layout_style_settings = 2;  // unverified
   repeated .tikcast.linkmic.common.AnchorPanelLayoutTypeSetting panel_layout_type_setting = 3;  // unverified
 }
@@ -236,7 +236,7 @@ enum LinkMicUserAdminType {
 }
 
 message LinkPosition {
-  int32 position = 1;  // unverified
+  int32 position = 1;
   int32 opt = 2;  // unverified
 }
 

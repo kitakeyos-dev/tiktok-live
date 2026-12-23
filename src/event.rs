@@ -104,9 +104,13 @@ events! {
     /// Animated banner over the chat (high-level viewer joined, fan club level up, ...).
     Barrage(BarrageMessage) = "barrage",
     BattleGameplay(BattleGameplayMessage) = "battleGameplay",
+    /// A small prompt with a button over the chat, such as a reminder to pin something: see `scene` and `desc`.
+    Capsule(CapsuleMessage) = "capsule",
     Chat(ChatMessage) = "chat",
     /// The screen layout of a co-host session changed.
     CohostLayoutUpdate(CohostLayoutUpdateMessage) = "cohostLayoutUpdate",
+    /// Many viewers posting the same comment, counted; the comments themselves still arrive as [`Event::Chat`].
+    CommentTray(CommentTrayMessage) = "commentTray",
     /// Ranking of a competition between the members of a group LIVE.
     CompetitionRankList(CompetitionRankListMessage) = "competitionRankList",
     /// Room control other than the end of the LIVE (which is [`Event::Ended`]).
@@ -123,10 +127,17 @@ events! {
     /// One step of a gift streak: TikTok sends a message per tap while the sender keeps tapping, then a last one
     /// with `repeat_end`. `repeat_count` is the streak total so far; `fan_ticket_count` the coins this message adds.
     Gift(GiftMessage) = "gift",
+    /// A gift lit up in the host's Gift Gallery.
+    GiftGallery(GiftGalleryMessage) = "giftGallery",
     GiftPanelUpdate(GiftPanelUpdateMessage) = "giftPanelUpdate",
     GoalUpdate(GoalUpdateMessage) = "goalUpdate",
     /// Members of a group LIVE.
     GroupLiveMemberNotify(GroupLiveMemberNotifyMessage) = "groupLiveMemberNotify",
+    /// A hint on how to use the LIVE, such as double tap to like: see `scene`.
+    Guide(GuideMessage) = "guide",
+    /// The boards the host keeps on the screen. Only says which ones: the gift wishes are in
+    /// [`Event::ViewerPicksUpdate`].
+    HostBoard(HostBoardMessage) = "hostBoard",
     ImDelete(ImDeleteMessage) = "imDelete",
     InRoomBanner(InRoomBannerMessage) = "inRoomBanner",
     /// Level change of a user; meaning inferred from the names, never seen in captures. See also [`Event::Barrage`].
@@ -154,6 +165,8 @@ events! {
     OecLiveShopping(OecLiveShoppingMessage) = "oecLiveShopping",
     PrivilegeAdvance(PrivilegeAdvanceMessage) = "privilegeAdvance",
     QuestionNew(QuestionNewMessage) = "questionNew",
+    /// A viewer moved up among the top viewers, with the sentence TikTok shows for it.
+    RankText(RankTextMessage) = "rankText",
     Room(RoomMessage) = "room",
     /// A message was pinned in the chat, or unpinned: see `action`.
     RoomPin(PinMessage) = "roomPin",
@@ -161,11 +174,16 @@ events! {
     RoomUserSeq(RoomUserSeqMessage) = "roomUserSeq",
     /// Follow, share, repost: see [`SocialMessage::is_follow`](crate::SocialMessage::is_follow).
     Social(SocialMessage) = "social",
+    /// The host's video stream changed state (3 = stopped). Not the end of the LIVE, which is [`Event::Ended`].
+    StreamStatus(StreamStatusMessage) = "streamStatus",
     /// Someone subscribed (Super Fan).
     SubNotify(SubNotifyMessage) = "subNotify",
     /// A viewer who is not logged in joined; logged-in viewers arrive as [`Event::Member`].
     UnauthorizedMember(UnauthorizedMemberMessage) = "unauthorizedMember",
     UpdateShareRevenueNotice(UpdateShareRevenueNoticeMessage) = "updateShareRevenueNotice",
+    /// The host's list of gifts and what they do for each (`customized_desc`), with the coins each has brought in
+    /// (`score`).
+    ViewerPicksUpdate(ViewerPicksUpdateMessage) = "viewerPicksUpdate",
 }
 
 impl Event {

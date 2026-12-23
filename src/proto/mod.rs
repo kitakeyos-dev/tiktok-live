@@ -15,11 +15,17 @@ pub mod webcast {
         pub mod game_highlight_hype {
             include!("webcast.data.game_highlight_hype.rs");
         }
+        pub mod host_board {
+            include!("webcast.data.host_board.rs");
+        }
         pub mod multi_guest_play {
             include!("webcast.data.multi_guest_play.rs");
         }
         pub mod oec_msg {
             include!("webcast.data.oec_msg.rs");
+        }
+        pub mod viewer_picks_extra {
+            include!("webcast.data.viewer_picks_extra.rs");
         }
     }
     pub mod im {

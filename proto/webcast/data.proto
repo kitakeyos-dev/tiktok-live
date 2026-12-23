@@ -8,6 +8,7 @@ syntax = "proto3";
 package webcast.data;
 
 import "tikcast/linkmic/battle_common.proto";
+import "webcast/data/viewer_picks_extra.proto";
 
 enum ActionButtonType {
   ACTION_BUTTON_TYPE_ACTION_BUTTON_TYPE_UNKNOWN = 0;
@@ -112,7 +113,7 @@ message AssetStruct {
   string resource_uri = 2;
   int64 legacy_effect_id = 3;  // unverified
   .webcast.data.Image resource_url = 4;
-  string describe = 5;  // unverified
+  string describe = 5;
   int64 id = 6;
   int32 resource_type = 7;
   string md5 = 8;
@@ -120,11 +121,11 @@ message AssetStruct {
   .webcast.data.LokiContent loki_content = 10;  // unverified
   int32 download_type = 26;  // unverified
   repeated string model_requirements = 27;  // unverified
-  .webcast.data.Image resource_bytevc1_url = 28;  // unverified
-  string bytevc1_md5 = 29;  // unverified
+  .webcast.data.Image resource_bytevc1_url = 28;
+  string bytevc1_md5 = 29;
   repeated .webcast.data.VideoResource video_resource_list = 30;
   .webcast.data.FaceRecognitionArchiveMeta face_recognition_archive_meta = 31;
-  string lynx_url_settings_key = 32;  // unverified
+  string lynx_url_settings_key = 32;
   int32 downgrade_resource_type = 33;
   .webcast.data.AssetExtra asset_extra = 34;
   .webcast.data.StickerAssetVariant sticker_asset_variant = 35;  // unverified
@@ -469,7 +470,7 @@ message BattleSettings {
   .webcast.data.BattleScene scene = 11;  // unverified
   int64 source_type = 12;  // unverified
   .webcast.data.IceShowdownSetting ice_showdown_setting = 13;
-  .webcast.data.MatchGameplayOption gameplay_option = 14;  // unverified
+  .webcast.data.MatchGameplayOption gameplay_option = 14;
   .webcast.data.GiftModeMetaV2 gift_mode_meta_v2 = 15;
   .webcast.data.GoofyEffectInfo goofy_effect_info = 16;  // unverified
   .webcast.data.BattleSeriesContext series_context = 17;  // unverified
@@ -992,8 +993,8 @@ message EmoteUploadInfo {
 }
 
 message EnigmaBattleExtraInfo {
-  bool has_started = 1;  // unverified
-  bool is_gift_from_enigma = 2;  // unverified
+  bool has_started = 1;
+  bool is_gift_from_enigma = 2;
 }
 
 message EnigmaBattleSetting {
@@ -1232,16 +1233,16 @@ message GiftBoxInfo {
 }
 
 message GiftColorInfo {
-  int64 color_id = 1;  // unverified
-  string color_name = 2;  // unverified
-  repeated string color_values = 3;  // unverified
-  .webcast.data.Image color_image = 4;  // unverified
-  .webcast.data.Image gift_image = 5;  // unverified
-  int64 color_effect_id = 6;  // unverified
-  bool is_default = 7;  // unverified
+  int64 color_id = 1;
+  string color_name = 2;
+  repeated string color_values = 3;
+  .webcast.data.Image color_image = 4;
+  .webcast.data.Image gift_image = 5;
+  int64 color_effect_id = 6;
+  bool is_default = 7;
   int64 color_image_size = 8;  // unverified
   repeated string color_reason = 9;  // unverified
-  string color_name_english = 10;  // unverified
+  string color_name_english = 10;
   string gift_describe = 11;  // unverified
 }
 
@@ -1385,6 +1386,23 @@ enum GiftPermissionType {
   GIFT_PERMISSION_TYPE_AnchorBanned = 4;
 }
 
+message GiftPick {
+  int64 gift_id = 1;
+  string customized_desc = 2;  // what the host does for the gift, in the host's words
+  .webcast.data.Image gift_icon = 3;
+  int64 gift_price = 4;
+  int64 gift_pick_id = 5;
+  string gift_pick_id_str = 6;
+  bool is_priority_request = 7;  // unverified
+  .webcast.data.PerformanceNameSource desc_source = 8;
+  .webcast.data.viewer_picks_extra.GiftPickExtra extra = 9;
+}
+
+message GiftPickWithScore {
+  .webcast.data.GiftPick gift_pick = 1;
+  int64 score = 2;  // coins received for this gift
+}
+
 message GiftResource {
   int64 id = 1;  // unverified
   .webcast.data.Image image = 2;  // unverified
@@ -1437,8 +1455,8 @@ message GiftStruct {
   message GiftRandomEffectInfo {
     .webcast.data.GiftStruct.RandomGiftPanelBanner random_gift_panel_banner = 1;  // unverified
     repeated int64 effect_ids = 2;  // unverified
-    string host_key = 3;  // unverified
-    string audience_key = 4;  // unverified
+    string host_key = 3;
+    string audience_key = 4;
     .webcast.data.GiftStruct.RandomGiftBubble random_gift_bubble = 5;  // unverified
   }
   message GiftSeriesInfo {
@@ -1544,10 +1562,10 @@ message GiftStruct {
   .webcast.data.GiftBoxInfo gift_box_info = 54;  // unverified
   map<string, string> tracker_params = 100;  // unverified
   .webcast.data.GiftLockInfo lock_info = 101;  // unverified
-  repeated .webcast.data.GiftColorInfo color_infos = 102;  // unverified
+  repeated .webcast.data.GiftColorInfo color_infos = 102;
   string gift_rank_recommend_info = 103;  // unverified
-  .webcast.data.GiftStruct.GiftRandomEffectInfo random_effect_info = 104;  // unverified
-  int32 gift_sub_type = 105;  // unverified
+  .webcast.data.GiftStruct.GiftRandomEffectInfo random_effect_info = 104;
+  int32 gift_sub_type = 105;
   repeated int32 gift_vertical_scenarios = 106;
   int32 group_in_tab = 107;  // unverified
   bool is_gallery_gift = 108;  // unverified
@@ -1652,7 +1670,7 @@ message Goal {
   .webcast.data.DescriptionType description_type = 19;  // unverified
   string challenge_type = 20;
   bool is_uneditable = 21;  // unverified
-  .webcast.data.GoalReward goal_reward = 22;  // unverified
+  .webcast.data.GoalReward goal_reward = 22;
   .webcast.data.GoalCreateSource create_source = 23;
 }
 
@@ -1674,7 +1692,7 @@ message GoalContributor {
   bool is_fist_contribute = 10;  // unverified
   repeated .webcast.data.SubGoalContribution sub_goal_contributions = 11;  // unverified
   .webcast.data.User.EnigmaInfo enigma_info = 12;
-  string goal_contributor_extra = 100;  // unverified
+  string goal_contributor_extra = 100;
 }
 
 enum GoalCreateSource {
@@ -1703,11 +1721,11 @@ enum GoalMode {
 }
 
 message GoalPinInfo {
-  bool pin = 1;  // unverified
+  bool pin = 1;
   bool unpin = 2;  // unverified
-  int64 pin_end_time = 3;  // unverified
-  int64 sub_goal_id = 4;  // unverified
-  string sub_goal_id_str = 5;  // unverified
+  int64 pin_end_time = 3;
+  int64 sub_goal_id = 4;
+  string sub_goal_id_str = 5;
 }
 
 message GoalReward {
@@ -2062,24 +2080,24 @@ enum LinkmicUserSettingDisableVideoLinkmic {
 }
 
 message LinkmicUserSettingInfo {
-  int64 user_id = 1;  // unverified
-  .webcast.data.LinkmicUserSettingLayout layout = 2;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction fix_mic_num = 3;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction allow_request_from_user = 4;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction allow_request_from_follower_only = 5;  // unverified
+  int64 user_id = 1;
+  .webcast.data.LinkmicUserSettingLayout layout = 2;
+  .webcast.data.LinkmicUserSettingShowAction fix_mic_num = 3;
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_user = 4;
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_follower_only = 5;
   .webcast.data.LinkmicApplierSortSetting applier_sort_setting = 7;  // unverified
   int64 applier_sort_gift_score_threshold = 8;  // unverified
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_friends = 9;  // unverified
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_followers = 10;  // unverified
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_others = 11;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction enable_show_multi_guest_layout = 12;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction enable_show_multi_guest_layout = 12;
   .webcast.data.LinkmicUserSettingDisableVideoLinkmic disable_video_linkmic = 13;  // unverified
   .webcast.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;  // unverified
   int64 multi_guest_share_revenue_info_version = 15;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction show_available_spot = 16;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction save_as_default_layout = 17;  // unverified
-  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation = 18;  // unverified
-  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once = 19;  // unverified
+  .webcast.data.LinkmicUserSettingShowAction show_available_spot = 16;
+  .webcast.data.LinkmicUserSettingShowAction save_as_default_layout = 17;
+  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation = 18;
+  .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once = 19;
   .webcast.data.LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera = 20;  // unverified
 }
 
@@ -2190,10 +2208,10 @@ message LokiContent {
 }
 
 message LynxGiftExtra {
-  int64 id = 1;  // unverified
+  int64 id = 1;
   int64 code = 2;  // unverified
-  int64 type = 3;  // unverified
-  repeated string params = 4;  // unverified
+  int64 type = 3;
+  repeated string params = 4;
   string extra = 5;  // unverified
 }
 
@@ -2218,10 +2236,10 @@ enum MatchGameplayOption {
 }
 
 message MatchInfo {
-  int64 critical = 1;  // unverified
-  bool effect_card_in_use = 2;  // unverified
-  .webcast.data.MatchInfo_MultiplierType multiplier_type = 3;  // unverified
-  int64 multiplier_value = 4;  // unverified
+  int64 critical = 1;
+  bool effect_card_in_use = 2;
+  .webcast.data.MatchInfo_MultiplierType multiplier_type = 3;
+  int64 multiplier_value = 4;
 }
 
 enum MatchInfo_MultiplierType {
@@ -2268,11 +2286,11 @@ enum MatchProgressBarEffectLevel {
 }
 
 message MatchProgressBarGiftEffect {
-  int64 score_delta = 1;  // unverified
-  .webcast.data.ProgressBarGiftDisplayScope display_scope = 2;  // unverified
+  int64 score_delta = 1;
+  .webcast.data.ProgressBarGiftDisplayScope display_scope = 2;
   int64 target_user_id = 3;  // unverified
-  .webcast.data.ProgressBarGiftEffectLevel effect_level = 4;  // unverified
-  .webcast.data.Image sender_avatar_thumb = 5;  // unverified
+  .webcast.data.ProgressBarGiftEffectLevel effect_level = 4;
+  .webcast.data.Image sender_avatar_thumb = 5;
 }
 
 message MatchPunishEffectInfo {
@@ -2485,6 +2503,25 @@ message PerformCountdown {
   bool auto_unperform = 4;  // unverified
 }
 
+enum PerformanceNameSource {
+  PERFORMANCE_NAME_SOURCE_PERFORMANCE_NAME_SOURCE_UNDEFINED = 0;
+  PERFORMANCE_NAME_SOURCE_PERFORMANCE_NAME_SOURCE_USER_CUSTOMIZED = 1;
+  PERFORMANCE_NAME_SOURCE_PERFORMANCE_NAME_SOURCE_TEMPLATE = 2;
+}
+
+enum PinCardType {
+  PIN_CARD_TYPE_UnknownPinCardType = 0;
+  PIN_CARD_TYPE_CustomizedBenefitEnum = 1;
+  PIN_CARD_TYPE_SubGoalEnum = 2;
+  PIN_CARD_TYPE_UpsellDM = 3;
+  PIN_CARD_TYPE_UpsellLeadsGen = 4;
+  PIN_CARD_TYPE_SMB_SubPlan = 5;
+  PIN_CARD_TYPE_SMB_COURSE = 6;
+  PIN_CARD_TYPE_ServicePlusBioPage = 7;
+  PIN_CARD_TYPE_Calendly = 8;
+  PIN_CARD_TYPE_ThirdPartyLink = 9;
+}
+
 enum Position {
   POSITION_PositionUnknown = 0;
   POSITION_PositionLeft = 1;
@@ -2537,6 +2574,45 @@ message ProfileContent {
   repeated .webcast.data.IconConfig icon_list = 2;  // unverified
   .webcast.data.NumberConfig number_config = 3;  // unverified
   .webcast.data.LabelConfig label_config = 4;  // unverified
+}
+
+enum ProfitRankType {
+  PROFIT_RANK_TYPE_TypeHourlyRank = 0;
+  PROFIT_RANK_TYPE_TypeWeeklyRank = 1;
+  PROFIT_RANK_TYPE_TypeHourlyStarRank = 2;
+  PROFIT_RANK_TYPE_TypeWeeklyRisingRankActivity = 3;
+  PROFIT_RANK_TYPE_TypeWeeklyRisingRank = 4;
+  PROFIT_RANK_TYPE_TypeWeeklyRookie = 5;
+  PROFIT_RANK_TYPE_TypeECommerceWeekly = 6;
+  PROFIT_RANK_TYPE_Deprecated_TypeECommerceDaily = 7;
+  PROFIT_RANK_TYPE_TypeDailyRank = 8;
+  PROFIT_RANK_TYPE_TypeFirstGiftRank = 9;
+  PROFIT_RANK_TYPE_TypeGameRank = 10;
+  PROFIT_RANK_TYPE_TypeDailyGame = 11;
+  PROFIT_RANK_TYPE_TypeHallOfFameRank = 12;
+  PROFIT_RANK_TYPE_TypeRankLeague = 13;
+  PROFIT_RANK_TYPE_PROFIT_RANK_TYPE_DAILY_ROOKIE = 14;
+  PROFIT_RANK_TYPE_TypeTeamRank = 15;
+  PROFIT_RANK_TYPE_TypeClassRank = 16;
+  PROFIT_RANK_TYPE_TypeDailyGamePUBG = 20;
+  PROFIT_RANK_TYPE_TypeDailyGameMLBB = 21;
+  PROFIT_RANK_TYPE_TypeDailyGameFreeFire = 22;
+  PROFIT_RANK_TYPE_TypeWeeklyGameSubCategoryOne = 23;
+  PROFIT_RANK_TYPE_TypeWeeklyGameSubCategoryTwo = 24;
+  PROFIT_RANK_TYPE_TypeWeeklyGameSubCategoryThree = 25;
+  PROFIT_RANK_TYPE_TypeWeeklyEcommerceCollectibles = 26;
+  PROFIT_RANK_TYPE_TypeWeeklyEcommerceBeautyPersonalCare = 27;
+  PROFIT_RANK_TYPE_TypeWeeklyEcommerceWomenWearUnderWear = 28;
+  PROFIT_RANK_TYPE_TypeECommerceDaily = 29;
+  PROFIT_RANK_TYPE_TypeECommerceDailyFMCG = 30;
+  PROFIT_RANK_TYPE_TypeECommerceDailyFashion = 31;
+  PROFIT_RANK_TYPE_TypeECommerceDailyLifestyle = 32;
+  PROFIT_RANK_TYPE_TypeECommerceDailyElectronics = 33;
+  PROFIT_RANK_TYPE_TypeFriendRank = 34;
+  PROFIT_RANK_TYPE_TypeOnlineAudience = 40;
+  PROFIT_RANK_TYPE_TypeGuardianRank = 41;
+  PROFIT_RANK_TYPE_TypeMusicSpotlight = 60;
+  PROFIT_RANK_TYPE_TypeCampaignLeagueMatchRank = 101;
 }
 
 enum ProgressBarGiftDisplayScope {
@@ -2628,6 +2704,10 @@ message RandomMatchContent {
   int64 paired_time = 3;  // unverified
   repeated .webcast.data.RandomMatchContent.UserGroup paired_group_list = 4;  // unverified
   .webcast.data.MatchPreferenceTag matched_preference_tag = 20;  // unverified
+}
+
+message RankUserEnigmaInfo {
+  bool is_enigma_mask_on = 1;  // unverified
 }
 
 message ReceiverRestriction {
@@ -2826,8 +2906,8 @@ message SubGoal {
   int64 progress = 3;
   int64 target = 4;
   string id_str = 6;
-  .webcast.data.SubGoalPinInfo pin_info = 7;  // unverified
-  .webcast.data.GetSource source = 8;  // unverified
+  .webcast.data.SubGoalPinInfo pin_info = 7;
+  .webcast.data.GetSource source = 8;
   string recommended_text = 9;  // unverified
   string recommended_header = 10;  // unverified
   oneof extra {
@@ -2841,9 +2921,9 @@ message SubGoalContribution {
 }
 
 message SubGoalPinInfo {
-  int64 pin_start_time = 1;  // unverified
-  int64 pin_end_time = 2;  // unverified
-  int64 pin_ready_time = 3;  // unverified
+  int64 pin_start_time = 1;
+  int64 pin_end_time = 2;
+  int64 pin_ready_time = 3;
 }
 
 enum SubGoalType {
@@ -3031,10 +3111,10 @@ message TeamUserArmies {
   repeated .webcast.data.TeamUser team_user = 2;
   int64 team_total_score = 3;
   .webcast.data.UserArmies user_armies = 4;
-  int64 host_rank = 5;  // unverified
+  int64 host_rank = 5;
   int64 team_total_enigma_score = 6;  // unverified
   int64 team_total_enigma_uv = 7;  // unverified
-  map<int64, int64> host_visible_rank_from_team_id = 8;  // unverified
+  map<int64, int64> host_visible_rank_from_team_id = 8;
 }
 
 // Display text: a template whose `{n:...}` slots `pieces` fill in.
@@ -3462,7 +3542,7 @@ message User {
     int32 avatar_style_version = 8;  // unverified
   }
   message EnigmaInfo {
-    bool is_enigma_mask_on = 1;  // unverified
+    bool is_enigma_mask_on = 1;
   }
   message FansClub {
     message FansClubData {
@@ -3575,10 +3655,10 @@ message User {
     .webcast.data.SubSplitStatus sub_split_status = 101;  // unverified
   }
   message UserAttr {
-    bool is_muted = 1;  // unverified
+    bool is_muted = 1;
     bool is_admin = 2;
     bool is_super_admin = 3;  // unverified
-    int64 mute_duration = 4;  // unverified
+    int64 mute_duration = 4;
     map<int32, int32> admin_permissions = 5;  // unverified
     bool has_voting_function = 6;  // unverified
     bool is_channel_admin = 7;  // unverified
@@ -3729,14 +3809,14 @@ message UserArmies {
     .webcast.data.Image avatar_thumb = 4;
     int64 diamond_score = 5;  // unverified
     string user_id_str = 6;
-    int64 enigma_score = 7;  // unverified
-    bool is_enigma = 8;  // unverified
+    int64 enigma_score = 7;
+    bool is_enigma = 8;
   }
   repeated .webcast.data.UserArmies.UserArmy user_armies = 1;
   int64 hostScore = 2;
   string anchor_id_str = 3;
-  int64 host_enigma_score = 4;  // unverified
-  int64 host_enigma_uv = 5;  // unverified
+  int64 host_enigma_score = 4;
+  int64 host_enigma_uv = 5;
 }
 
 enum UserEmoteUploadSource {
@@ -3753,7 +3833,7 @@ message UserIdentity {
   bool is_mutual_following_with_anchor = 3;
   bool is_follower_of_anchor = 4;
   bool is_moderator_of_anchor = 5;
-  bool is_anchor = 6;  // unverified
+  bool is_anchor = 6;
 }
 
 message UserSuggestionInfo {
@@ -3809,6 +3889,71 @@ message VideoResource {
   string video_type_name = 1;
   .webcast.data.Image video_url = 2;
   string video_md5 = 3;
+}
+
+message ViewerPickAnchorParam {
+  bool viewer_wishes_use_new_setup_process = 1;
+  bool viewer_wishes_queue_mode_enable = 2;
+  bool viewer_wishes_priority_request_enable = 3;
+  bool integrate_vw_into_liveboard = 4;
+  bool live_vw_user_template_experience_opt = 5;  // unverified
+}
+
+enum ViewerPicksDisplayMode {
+  VIEWER_PICKS_DISPLAY_MODE_VIEWER_PICKS_DISPLAY_MODE_HORIZONTAL_FIXED = 0;
+  VIEWER_PICKS_DISPLAY_MODE_VIEWER_PICKS_DISPLAY_MODE_VERTICAL_FIXED = 1;
+  VIEWER_PICKS_DISPLAY_MODE_VIEWER_PICKS_DISPLAY_MODE_VERTICAL_COLLAPSE = 2;
+}
+
+message ViewerPicksHeaderImage {
+  .webcast.data.Image image = 1;  // unverified
+  string schema_url = 2;  // unverified
+}
+
+message ViewerPicksInfo {
+  int64 viewer_picks_id = 1;
+  repeated .webcast.data.GiftPickWithScore gift_pick_list = 2;
+  .webcast.data.ViewerPicksStatus status = 3;
+  int64 round_duration_sec = 4;  // unverified
+  int64 start_time_ms = 5;
+  int64 end_time_ms = 6;
+  bool has_duration = 7;  // unverified
+  bool has_score = 8;
+  bool enable_auto_restart = 9;  // unverified
+  bool started_from_auto_restart = 10;
+  string viewer_picks_id_str = 11;
+  .webcast.data.ViewerPicksDisplayMode display_mode = 12;
+  .webcast.data.ViewerPicksScene scene = 13;
+  .webcast.data.ViewerPicksHeaderImage header_image = 14;  // unverified
+  .webcast.data.ViewerPickAnchorParam anchor_param = 15;
+  .webcast.data.viewer_picks_extra.ProfileExtra extra = 16;
+  bool started_from_auto_start = 17;
+}
+
+enum ViewerPicksScene {
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_UNKNOWN = 0;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_DEFAULT = 1;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_GROUP_LIVE = 2;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_GAMING = 3;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_CAMPAIGN = 4;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_GAME_TRICKS = 5;
+  VIEWER_PICKS_SCENE_VIEWER_PICKS_SCENE_GAME_INTERACTION = 6;
+}
+
+enum ViewerPicksStatus {
+  VIEWER_PICKS_STATUS_VIEWER_PICKS_STATUS_UNKNOWN = 0;
+  VIEWER_PICKS_STATUS_VIEWER_PICKS_STATUS_STARTED = 1;
+  VIEWER_PICKS_STATUS_VIEWER_PICKS_STATUS_SETTLED = 2;
+  VIEWER_PICKS_STATUS_VIEWER_PICKS_STATUS_CUT_SHORT = 3;
+  VIEWER_PICKS_STATUS_VIEWER_PICKS_STATUS_FINISHED = 4;
+}
+
+enum ViewerPicksUpdateType {
+  VIEWER_PICKS_UPDATE_TYPE_VIEWER_PICKS_UPDATE_TYPE_UNKNOWN = 0;
+  VIEWER_PICKS_UPDATE_TYPE_VIEWER_PICKS_UPDATE_TYPE_START = 1;
+  VIEWER_PICKS_UPDATE_TYPE_VIEWER_PICKS_UPDATE_TYPE_UPDATE = 2;
+  VIEWER_PICKS_UPDATE_TYPE_VIEWER_PICKS_UPDATE_TYPE_SETTLE = 3;
+  VIEWER_PICKS_UPDATE_TYPE_VIEWER_PICKS_UPDATE_TYPE_FINISH = 4;
 }
 
 message VirtualWaitingUser {

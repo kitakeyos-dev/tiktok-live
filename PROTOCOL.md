@@ -79,13 +79,13 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 660 messages, 3,700 fields, 260 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 730 messages, 4,000 fields, 280 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 1,838 messages of 46 methods from ten
-channels, no wrong type and one unknown number (`EnvelopeMessage.EnvelopeInfo` 19). (The extraction
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,011 messages of 54 methods from over
+ten channels, no wrong type and three unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
 
 Meanings checked against real messages:
@@ -109,6 +109,18 @@ Meanings checked against real messages:
 - `LinkMicBattlePunishFinish` came 3 minutes after the PK battle's `end_time_ms`: the punishment time is over.
 - `OecLiveShoppingMessage` (TikTok Shop): `action_type` 1 shows the card of `pop_product`, 4 is a stock change of
   `product_snap_shot`. Its other actions (vouchers, flash sales, auctions) were not captured.
+- `CommentTrayMessage`: the same comment posted by many viewers, `count` growing under one `tray_id`; those chat
+  messages have `is_on_comment_tray`.
+- `GiftGalleryMessage.msg_type` 1: `user` lit up `gift_info.gift` in the gallery of `to_user`.
+- `GiftMessage.is_first_sent`: the text reads "the first Gift they've ever sent!". `match_info.multiplier_value` 5 with
+  `multiplier_type` 1: a gift counted five times in a PK battle.
+- `ViewerPicksUpdateMessage`: the host's list of gifts, each with what they do for it (`customized_desc`) and `score`,
+  the coins it has brought in (always a multiple of `gift_price`). `update_type` 2 repeats the whole list while it
+  runs, 4 ends it.
+- `HostBoardMessage`: boards on the host's screen; the only `biz_type` captured is `viewer_wishes`, the list above.
+- `RankTextMessage.scene` 1: `cur_user_id` went from place `owner_idx_before_update` to `owner_idx_after_update` among
+  the top viewers.
+- `GiftTrayInfo` 17 held the text `goal_reached` and 18 an image address; the schema has no name for either.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

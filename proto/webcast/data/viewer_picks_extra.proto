@@ -1,0 +1,170 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.viewer_picks_extra;
+
+enum ControlChaosActionType {
+  CONTROL_CHAOS_ACTION_TYPE_CONTROL_CHAOS_ACTION_TYPE_UNKNOWN = 0;
+  CONTROL_CHAOS_ACTION_TYPE_CONTROL_CHAOS_ACTION_TYPE_ONCE = 1;
+  CONTROL_CHAOS_ACTION_TYPE_CONTROL_CHAOS_ACTION_TYPE_HOLD_THREE_SEC = 2;
+  CONTROL_CHAOS_ACTION_TYPE_CONTROL_CHAOS_ACTION_TYPE_MULTI_CLICK_THREE_SEC = 3;
+}
+
+enum ControlChaosCommandType {
+  CONTROL_CHAOS_COMMAND_TYPE_CONTROL_CHAOS_COMMAND_TYPE_UNKNOWN = 0;
+  CONTROL_CHAOS_COMMAND_TYPE_CONTROL_CHAOS_COMMAND_TYPE_KEYBOARD = 1;
+  CONTROL_CHAOS_COMMAND_TYPE_CONTROL_CHAOS_COMMAND_TYPE_MOUSE = 2;
+  CONTROL_CHAOS_COMMAND_TYPE_CONTROL_CHAOS_COMMAND_TYPE_KEYBOARD_AND_MOUSE = 3;
+}
+
+message ControlChaosInfo {
+  .webcast.data.viewer_picks_extra.ControlChaosCommandType command_type = 1;  // unverified
+  repeated .webcast.data.viewer_picks_extra.HotKey hot_keys = 2;  // unverified
+  .webcast.data.viewer_picks_extra.ControlChaosActionType action_type = 3;  // unverified
+}
+
+message GameInteractionEffectInfo {
+  string instruction_icon_url = 1;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionText instruction_name = 2;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionText instruction_desc = 3;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionText effect_type_name = 4;  // unverified
+  string effect_mode = 5;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionText effect_mode_name = 6;  // unverified
+  string instruction = 7;  // unverified
+  string effect_id = 8;  // unverified
+  string effect_version = 9;  // unverified
+  int32 protocol_version = 10;  // unverified
+  string gift_id = 11;  // unverified
+  int32 effect_type = 12;  // unverified
+}
+
+message GameInteractionText {
+  string default_pattern = 1;  // unverified
+  string key = 2;  // unverified
+}
+
+message GameTricksShortcut {
+  repeated .webcast.data.viewer_picks_extra.HotKey hot_keys = 1;  // unverified
+}
+
+enum GameTricksType {
+  GAME_TRICKS_TYPE_GAME_TRICKS_TYPE_UNKNOWN = 0;
+  GAME_TRICKS_TYPE_GAME_TRICKS_TYPE_CONTROL_CHAOS = 1;
+}
+
+message GiftPickExtra {
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameTricks game_tricks = 1;  // unverified
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteraction game_interaction = 2;  // unverified
+}
+
+message GiftPickExtraGameInteraction {
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionExternal external = 2;  // unverified
+}
+
+message GiftPickExtraGameInteractionExternal {
+  .webcast.data.viewer_picks_extra.GameInteractionEffectInfo effect_info = 1;  // unverified
+}
+
+message GiftPickExtraGameInteractionStorage {
+  string instruction = 1;  // unverified
+  string instruction_desc_key = 2;  // unverified
+  int32 protocol_version = 3;  // unverified
+  string effect_id = 4;  // unverified
+  string effect_version = 8;  // unverified
+}
+
+message GiftPickExtraGameTricks {
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameTricksStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameTricksExternal external = 2;  // unverified
+}
+
+message GiftPickExtraGameTricksExternal {
+}
+
+message GiftPickExtraGameTricksStorage {
+  .webcast.data.viewer_picks_extra.GameTricksType game_tricks_type = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ControlChaosInfo control_chaos_info = 2;  // unverified
+}
+
+message HotKey {
+  .webcast.data.viewer_picks_extra.HotKeyType key_type = 1;  // unverified
+  repeated .webcast.data.viewer_picks_extra.KeyBoardHotKey keyboard_keys = 2;  // unverified
+  repeated .webcast.data.viewer_picks_extra.MouseHotKey mouse_keys = 3;  // unverified
+}
+
+enum HotKeyType {
+  HOT_KEY_TYPE_HOT_KEY_TYPE_UNKNOWN = 0;
+  HOT_KEY_TYPE_HOT_KEY_TYPE_KEYBOARD = 1;
+  HOT_KEY_TYPE_HOT_KEY_TYPE_MOUSE = 2;
+}
+
+message KeyBoardHotKey {
+  int32 key_code = 1;  // unverified
+  string key_name = 2;  // unverified
+}
+
+message MouseHotKey {
+  .webcast.data.viewer_picks_extra.MouseType mouse_type = 1;  // unverified
+}
+
+enum MouseType {
+  MOUSE_TYPE_MOUSE_TYPE_UNKNOWN = 0;
+  MOUSE_TYPE_MOUSE_TYPE_LEFT_CLICK = 1;
+  MOUSE_TYPE_MOUSE_TYPE_RIGHT_CLICK = 2;
+  MOUSE_TYPE_MOUSE_TYPE_SCROLL_CLICK = 3;
+  MOUSE_TYPE_MOUSE_TYPE_SIDE_KEY_A_CLICK = 4;
+  MOUSE_TYPE_MOUSE_TYPE_SIDE_KEY_B_CLICK = 5;
+  MOUSE_TYPE_MOUSE_TYPE_SCROLL_UP = 6;
+  MOUSE_TYPE_MOUSE_TYPE_SCROLL_DOWN = 7;
+  MOUSE_TYPE_MOUSE_TYPE_MOVE_UP = 8;
+  MOUSE_TYPE_MOUSE_TYPE_MOVE_DOWN = 9;
+  MOUSE_TYPE_MOUSE_TYPE_MOVE_LEFT = 10;
+  MOUSE_TYPE_MOUSE_TYPE_MOVE_RIGHT = 11;
+  MOUSE_TYPE_MOUSE_TYPE_ROTATE_CLOCKWISE = 12;
+  MOUSE_TYPE_MOUSE_TYPE_ROTATE_COUNTERCLOCKWISE = 13;
+}
+
+message ProfileExtra {
+  .webcast.data.viewer_picks_extra.ProfileExtraGameTricks game_tricks = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteraction game_interaction = 2;  // unverified
+}
+
+message ProfileExtraGameInteraction {
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionExternal external = 2;  // unverified
+}
+
+message ProfileExtraGameInteractionExternal {
+  string game_name = 1;  // unverified
+  string game_name_key = 2;  // unverified
+  string game_icon_url = 3;  // unverified
+  string game_tag_id = 4;  // unverified
+}
+
+message ProfileExtraGameInteractionStorage {
+  string game_id = 1;  // unverified
+  string template_id = 2;  // unverified
+  string mode = 3;  // unverified
+}
+
+message ProfileExtraGameTricks {
+  .webcast.data.viewer_picks_extra.ProfileExtraGameTricksStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameTricksExternal external = 2;  // unverified
+}
+
+message ProfileExtraGameTricksExternal {
+  string game_name = 1;  // unverified
+  string game_name_key = 2;  // unverified
+  string game_icon_url = 3;  // unverified
+}
+
+message ProfileExtraGameTricksStorage {
+  .webcast.data.viewer_picks_extra.GameTricksType game_tricks_type = 1;  // unverified
+  int64 game_tag_id = 2;  // unverified
+  .webcast.data.viewer_picks_extra.GameTricksShortcut game_tricks_shortcut = 3;  // unverified
+}

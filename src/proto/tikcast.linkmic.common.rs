@@ -6,11 +6,9 @@ pub struct AllListUser {
     #[prost(message, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub linked_list: ::prost::alloc::vec::Vec<LinkLayerListUser>,
-    /// unverified
     #[prost(message, repeated, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub applied_list: ::prost::alloc::vec::Vec<LinkLayerListUser>,
-    /// unverified
     #[prost(message, repeated, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub invited_list: ::prost::alloc::vec::Vec<LinkLayerListUser>,
@@ -23,7 +21,6 @@ pub struct AllListUser {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct AnchorLayoutSetting {
-    /// unverified
     #[prost(enumeration = "LayoutStyle", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub latest_layout_style: i32,
@@ -507,7 +504,6 @@ pub struct LinkLayerListUser {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LinkPosition {
-    /// unverified
     #[prost(int32, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub position: i32,

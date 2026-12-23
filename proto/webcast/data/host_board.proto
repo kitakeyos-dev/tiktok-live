@@ -1,0 +1,108 @@
+// TikTok LIVE room messages: the protobuf schema TikTok's web client carries, limited to the messages this crate
+// handles and the types they reference. Names and numbers are TikTok's. "unverified" marks fields that have not
+// occurred in captured messages yet. Enum values are prefixed with their enum's name (prost strips it in Rust).
+// Edit here, then run `cargo run --manifest-path tools/protogen/Cargo.toml` to regenerate `src/proto/`.
+
+syntax = "proto3";
+
+package webcast.data.host_board;
+
+import "webcast/data.proto";
+
+enum Alignment {
+  ALIGNMENT_ALIGNMENT_LEFT = 0;
+  ALIGNMENT_ALIGNMENT_RIGHT = 1;
+  ALIGNMENT_ALIGNMENT_CENTER = 2;
+}
+
+message BoardCell {
+  string type = 1;  // unverified
+  string text = 2;  // unverified
+  .webcast.data.host_board.TuxIcon icon = 3;  // unverified
+  .webcast.data.Image image = 4;  // unverified
+  .webcast.data.host_board.Alignment alignment = 5;  // unverified
+  int32 bottom_padding = 6;  // unverified
+  .webcast.data.host_board.ClickAction click_action = 7;  // unverified
+  bool nonfoldable = 8;  // unverified
+  string id = 9;  // unverified
+  .webcast.data.host_board.Padding padding = 10;  // unverified
+  .webcast.data.host_board.TextStyle text_style = 11;  // unverified
+  .webcast.data.host_board.ImageStyle image_style = 12;  // unverified
+  bytes params_data = 13;  // unverified
+}
+
+message BoardInfo {
+  string board_name = 1;  // unverified
+  string board_delete_title = 2;  // unverified
+  string board_delete_subtitle = 3;  // unverified
+}
+
+enum BoardStyle {
+  BOARD_STYLE_BOARD_STYLE_VERTICAL = 0;
+  BOARD_STYLE_BOARD_STYLE_HORIZONTAL = 1;
+}
+
+message ClickAction {
+  message NavigateToAppRoute {
+    string route = 1;  // unverified
+  }
+  oneof action {
+    .webcast.data.host_board.ClickAction.NavigateToAppRoute navigate_to_app_route = 1;  // unverified
+  }
+}
+
+message DisplayPosition {
+  int64 margin_top = 1;  // unverified
+  .webcast.data.host_board.Alignment alignment = 2;
+}
+
+message HostBoard {
+  string biz_type = 1;
+  string sub_biz_type = 2;
+  string board_id = 3;
+  string template_id = 4;  // unverified
+  string biz_template_id = 5;  // unverified
+  int32 priority = 6;  // unverified
+  .webcast.data.host_board.ClickAction click_action = 7;  // unverified
+  repeated .webcast.data.host_board.BoardCell cell_list = 8;  // unverified
+  .webcast.data.host_board.Padding padding = 9;  // unverified
+  bytes params_data = 10;  // unverified
+  bool non_clippable = 11;
+  bool non_foldable = 12;  // unverified
+  bool non_deletable = 13;
+  .webcast.data.host_board.BoardInfo board_info = 14;  // unverified
+}
+
+message ImageStyle {
+  bool round = 1;  // unverified
+  int32 radius = 2;  // unverified
+  int32 radius_top_left = 3;  // unverified
+  int32 radius_top_right = 4;  // unverified
+  int32 radius_bottom_left = 5;  // unverified
+  int32 radius_bottom_right = 6;  // unverified
+}
+
+message MultiHostBoard {
+  repeated .webcast.data.host_board.HostBoard host_board_list = 1;
+  bool foldable = 2;  // unverified
+  .webcast.data.host_board.DisplayPosition position = 3;
+  string cur_board_id = 4;  // unverified
+  .webcast.data.host_board.BoardStyle board_style = 5;  // unverified
+  int64 version = 6;
+}
+
+message Padding {
+  int32 padding_left = 1;  // unverified
+  int32 padding_right = 2;  // unverified
+  int32 padding_top = 3;  // unverified
+  int32 padding_bottom = 4;  // unverified
+}
+
+message TextStyle {
+  string text_font = 1;  // unverified
+  string text_color = 2;  // unverified
+}
+
+message TuxIcon {
+  string tux_icon_name = 1;  // unverified
+}
