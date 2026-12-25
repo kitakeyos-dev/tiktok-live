@@ -79,12 +79,12 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 790 messages, 4,250 fields, 310 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 830 messages, 4,450 fields, 330 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,077 messages of 59 methods from over
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,154 messages of 65 methods from over
 ten channels, no wrong type and six unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18,
 `LudoPlayerState` 11 and 12, `LudoStateMessage` 4). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
@@ -131,6 +131,18 @@ Meanings checked against real messages:
   its three top `contributors`.
 - `CaptionMessage`: one message per language for the same `sentence_id`; the translations of a sentence can be split
   over several messages.
+- `PollMessage.message_type`: 0 opened, 2 new votes, 1 closed. An option left out of `votes` has none yet; `user_cnt`
+  is how many viewers voted, and each option lists at most three of them.
+- `RankUpdateMessage`: `updates` said that a new ranking period started (`animation_info`), hourly or daily by
+  `rank_type`, with `countdown` the seconds left in it.
+- `BottomMessage.biz_type` 6 with `punish_info.punish_type` `risk_notice`: a warning about `violation_user_id`; the
+  message carries no text of its own.
+- `AccessRecallMessage` with `scene` `GIFT` and text key `ttlive_giftAccess_suspend_toast`: gifts suspended for `duration`
+  seconds (600), until `end_time`.
+- `GiftRefreshMessage`: load the gift panel again, after a random delay between `timing.delay_min_ms` and
+  `delay_max_ms`; `scene_ctx` names the PK battle that caused it.
+- `MultiGuestSocialGameBollMessage`, another game between guests (`game_id` 3002, Ludo is 3001), is left without a
+  type on purpose: the schema leaves its payload empty, while `Event::Unknown` keeps the fields by number.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

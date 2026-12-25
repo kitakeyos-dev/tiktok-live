@@ -24,11 +24,9 @@ pub struct AnchorLayoutSetting {
     #[prost(enumeration = "LayoutStyle", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub latest_layout_style: i32,
-    /// unverified
     #[prost(message, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub layout_style_settings: ::prost::alloc::vec::Vec<AnchorLayoutStyleSetting>,
-    /// unverified
     #[prost(message, repeated, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub panel_layout_type_setting: ::prost::alloc::vec::Vec<
@@ -39,11 +37,9 @@ pub struct AnchorLayoutSetting {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AnchorLayoutStyleSetting {
-    /// unverified
     #[prost(enumeration = "LayoutStyle", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub layout_style: i32,
-    /// unverified
     #[prost(int32, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub max_position: i32,
@@ -52,11 +48,9 @@ pub struct AnchorLayoutStyleSetting {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct AnchorPanelLayoutTypeSetting {
-    /// unverified
     #[prost(enumeration = "PanelLayoutType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub panel_layout_type: i32,
-    /// unverified
     #[prost(int32, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub max_position: i32,

@@ -360,11 +360,9 @@ pub struct CarouselCfg {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct CommerceInfo {
-    /// unverified
     #[prost(map = "int64, message", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub product_info: ::std::collections::HashMap<i64, ProductItem>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub pop_card_info: ::core::option::Option<::prost::alloc::boxed::Box<PopCardInfo>>,
@@ -689,15 +687,12 @@ pub mod live_flash_sale_info {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MsgMeta {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub source_operate_ms: i64,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub server_send_ms: i64,
-    /// unverified
     #[prost(string, repeated, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reasons: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
@@ -706,15 +701,12 @@ pub struct MsgMeta {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct OecLiveShoppingMessageV2 {
-    /// unverified
     #[prost(map = "int64, message", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub actions: ::std::collections::HashMap<i64, EcomLiveElementActions>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub commerce_info: ::core::option::Option<::prost::alloc::boxed::Box<CommerceInfo>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub msg_meta: ::core::option::Option<::prost::alloc::boxed::Box<MsgMeta>>,
@@ -736,16 +728,13 @@ pub struct PlaceholderInfo {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct PopCardInfo {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub pop_product_id: i64,
-    /// unverified
     #[prost(int32, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub pop_card_type: i32,
-    /// unverified
     #[prost(int64, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]

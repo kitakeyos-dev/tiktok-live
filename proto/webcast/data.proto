@@ -52,6 +52,37 @@ message ActivityBadgeInfo {
   map<string, string> event_trace = 5;  // unverified
 }
 
+message AffiliatedInfo {
+  enum StickerShowScene {
+    STICKER_SHOW_SCENE_Normal = 0;
+    STICKER_SHOW_SCENE_Settling = 1;
+    STICKER_SHOW_SCENE_Settled = 2;
+  }
+  .webcast.data.Text sub_content = 1;  // unverified
+  .webcast.data.Text gap_desc = 2;  // unverified
+  .webcast.data.TeamRankBonusTime team_rank_bonus_time = 3;  // unverified
+  int64 midday_peak_time_stamp = 4;  // unverified
+  .webcast.data.SettleInfo settle_info = 5;  // unverified
+  .webcast.data.AffiliatedInfo.StickerShowScene sticker_show_scene = 6;  // unverified
+  int64 sticker_settle_show_duration = 7;  // unverified
+  .webcast.data.Text sticker_gap_desc = 8;  // unverified
+  map<string, string> sticker_track_param = 9;  // unverified
+  .webcast.data.RankUserAnchorCertificationInfo anchor_certification_info = 10;  // unverified
+}
+
+enum AnchorCertificationLevel {
+  ANCHOR_CERTIFICATION_LEVEL_LevelUnknown = 0;
+  ANCHOR_CERTIFICATION_LEVEL_LevelUnCertified = 1;
+  ANCHOR_CERTIFICATION_LEVEL_LevelNormal = 1000;
+  ANCHOR_CERTIFICATION_LEVEL_LevelHighQuality = 2000;
+  ANCHOR_CERTIFICATION_LEVEL_LevelPro = 3000;
+}
+
+enum AnchorCertificationType {
+  ANCHOR_CERTIFICATION_TYPE_TypeUnknown = 0;
+  ANCHOR_CERTIFICATION_TYPE_TypeMusic = 1;
+}
+
 enum AnchorDecision {
   ANCHOR_DECISION_ANCHOR_DECISION_UNKNOW = 0;
   ANCHOR_DECISION_ANCHOR_DECISION_MANUAL_ACCEPT = 1;
@@ -646,6 +677,36 @@ message ChallengeInfo {
   map<int64, .webcast.data.AnchorDecision> anchor_decisions = 18;
 }
 
+message ClassInfo {
+  .webcast.data.ClassType class_type = 1;  // unverified
+  int64 star_count = 2;  // unverified
+}
+
+enum ClassType {
+  CLASS_TYPE_ClassType_None = 0;
+  CLASS_TYPE_ClassType_D5 = 100;
+  CLASS_TYPE_ClassType_D4 = 200;
+  CLASS_TYPE_ClassType_D3 = 300;
+  CLASS_TYPE_ClassType_D2 = 400;
+  CLASS_TYPE_ClassType_D1 = 500;
+  CLASS_TYPE_ClassType_C5 = 600;
+  CLASS_TYPE_ClassType_C4 = 700;
+  CLASS_TYPE_ClassType_C3 = 800;
+  CLASS_TYPE_ClassType_C2 = 900;
+  CLASS_TYPE_ClassType_C1 = 1000;
+  CLASS_TYPE_ClassType_B5 = 1100;
+  CLASS_TYPE_ClassType_B4 = 1200;
+  CLASS_TYPE_ClassType_B3 = 1300;
+  CLASS_TYPE_ClassType_B2 = 1400;
+  CLASS_TYPE_ClassType_B1 = 1500;
+  CLASS_TYPE_ClassType_A5 = 1600;
+  CLASS_TYPE_ClassType_A4 = 1700;
+  CLASS_TYPE_ClassType_A3 = 1800;
+  CLASS_TYPE_ClassType_A2 = 1900;
+  CLASS_TYPE_ClassType_A1 = 2000;
+  CLASS_TYPE_ClassType_S = 2100;
+}
+
 enum CoHostPermissoinType {
   CO_HOST_PERMISSOIN_TYPE_NO_PERM = 0;
   CO_HOST_PERMISSOIN_TYPE_COHOST_PERM = 1;
@@ -686,7 +747,7 @@ enum CohostABTestType {
 }
 
 message CohostContentGuideInfo {
-  .webcast.data.BattleType recommended_battle_type = 1;  // unverified
+  .webcast.data.BattleType recommended_battle_type = 1;
 }
 
 enum CohostInvitationRoleType {
@@ -1223,6 +1284,15 @@ message EnigmaBattleSetting {
   int64 enigma_score_reveal_duration_sec = 5;
 }
 
+enum EntranceGroupType {
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_DEFAULT = 0;
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_GIFT = 1;
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_E_COMMERCE = 2;
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_GAME = 3;
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_CONTENT_SPOTLIGHT = 5;
+  ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_FRIEND = 6;
+}
+
 enum EnvelopeBusinessType {
   ENVELOPE_BUSINESS_TYPE_BusinessTypeUnknown = 0;
   ENVELOPE_BUSINESS_TYPE_BusinessTypeUserDiamond = 1;
@@ -1313,7 +1383,7 @@ message ExtraTimeCardInfo {
 
 message FaceRecognitionArchiveMeta {
   string version = 1;
-  repeated string requirement = 2;  // unverified
+  repeated string requirement = 2;
   string model_names = 3;
   string sdk_extra = 4;
 }
@@ -1497,7 +1567,7 @@ message GiftEffectLiveGenSpec {
 }
 
 message GiftEffectLynxSpec {
-  repeated int64 asset_ids = 1;  // unverified
+  repeated int64 asset_ids = 1;
 }
 
 message GiftEffectPrefabSpec {
@@ -1511,7 +1581,7 @@ message GiftEffectSerialSpec {
 
 message GiftEffectSpecs {
   .webcast.data.GiftEffectCrossScreenStickerSpec cross_screen_sticker = 1;  // unverified
-  .webcast.data.GiftEffectLynxSpec lynx = 2;  // unverified
+  .webcast.data.GiftEffectLynxSpec lynx = 2;
   .webcast.data.GiftEffectPrefabSpec prefab = 3;
   .webcast.data.GiftEffectSerialSpec serial_spec = 4;  // unverified
   .webcast.data.GiftEffectStreamSpec stream_effect_spec = 5;
@@ -1565,10 +1635,10 @@ message GiftLockInfo {
 }
 
 message GiftModeMeta {
-  int64 gift_id = 1;  // unverified
-  string gift_name_key = 2;  // unverified
-  .webcast.data.Image gift_icon_image = 3;  // unverified
-  .webcast.data.Text gift_mode_desc = 4;  // unverified
+  int64 gift_id = 1;
+  string gift_name_key = 2;
+  .webcast.data.Image gift_icon_image = 3;
+  .webcast.data.Text gift_mode_desc = 4;
 }
 
 message GiftModeMetaList {
@@ -1842,8 +1912,8 @@ message GiftTrayInfo {
   string tray_name_text_color = 10;
   string tray_desc_text_color = 11;
   string right_tag_jump_schema = 12;
-  string gift_tray_jump_schema = 13;  // unverified
-  .webcast.data.Image tray_texture_img = 14;  // unverified
+  string gift_tray_jump_schema = 13;
+  .webcast.data.Image tray_texture_img = 14;
   .webcast.data.Image tray_entrance_animation = 15;  // unverified
   .webcast.data.GiftTrayBackgroundAnimationStyle background_animation_style = 16;  // unverified
 }
@@ -2331,10 +2401,10 @@ message LinkmicUserSettingInfo {
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_user = 4;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_follower_only = 5;
   .webcast.data.LinkmicApplierSortSetting applier_sort_setting = 7;  // unverified
-  int64 applier_sort_gift_score_threshold = 8;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction allow_request_from_friends = 9;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction allow_request_from_followers = 10;  // unverified
-  .webcast.data.LinkmicUserSettingShowAction allow_request_from_others = 11;  // unverified
+  int64 applier_sort_gift_score_threshold = 8;
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_friends = 9;
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_followers = 10;
+  .webcast.data.LinkmicUserSettingShowAction allow_request_from_others = 11;
   .webcast.data.LinkmicUserSettingShowAction enable_show_multi_guest_layout = 12;
   .webcast.data.LinkmicUserSettingDisableVideoLinkmic disable_video_linkmic = 13;  // unverified
   .webcast.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;  // unverified
@@ -2560,14 +2630,14 @@ message MatchPunishEffectInfo {
   message EffectStruct {
     int64 effect_resource_id = 1;  // unverified
   }
-  map<int64, int64> user_to_effect_map = 1;  // unverified
-  map<int64, .webcast.data.MatchPunishEffectInfo.EffectStruct> effect_to_effect_struct_map = 2;  // unverified
+  map<int64, int64> user_to_effect_map = 1;
+  map<int64, .webcast.data.MatchPunishEffectInfo.EffectStruct> effect_to_effect_struct_map = 2;
 }
 
 message MatchPunishExtraInfo {
-  .webcast.data.MatchPunishEffectInfo match_punish_effect_info = 1;  // unverified
-  .webcast.data.CohostContentGuideInfo cohost_content_guide_info = 2;  // unverified
-  .webcast.data.RecommendedPlaybookInfo recommended_playbook_info = 3;  // unverified
+  .webcast.data.MatchPunishEffectInfo match_punish_effect_info = 1;
+  .webcast.data.CohostContentGuideInfo cohost_content_guide_info = 2;
+  .webcast.data.RecommendedPlaybookInfo recommended_playbook_info = 3;
 }
 
 enum MatchTheme {
@@ -2785,6 +2855,48 @@ enum PinCardType {
   PIN_CARD_TYPE_ThirdPartyLink = 9;
 }
 
+enum PollAppealStatus {
+  POLL_APPEAL_STATUS_POLL_APPEAL_STATUS_UNKNOWN = 0;
+  POLL_APPEAL_STATUS_POLL_APPEAL_STATUS_PASS = 1;
+  POLL_APPEAL_STATUS_POLL_APPEAL_STATUS_FAIL = 2;
+}
+
+enum PollBusinessScene {
+  POLL_BUSINESS_SCENE_POLL_BUSINESS_SCENE_UNKNOWN = 0;
+  POLL_BUSINESS_SCENE_POLL_BUSINESS_SCENE_NORMAL = 1;
+  POLL_BUSINESS_SCENE_POLL_BUSINESS_SCENE_VIBE_CHECK = 2;
+}
+
+enum PollEndType {
+  POLL_END_TYPE_POLL_END_BY_TIME = 0;
+  POLL_END_TYPE_POLL_END_BY_OWNER = 1;
+  POLL_END_TYPE_POLL_END_BY_OTHER = 2;
+  POLL_END_TYPE_POLL_END_BY_ADMIN = 3;
+}
+
+enum PollKind {
+  POLL_KIND_PollKindNormal = 0;
+  POLL_KIND_PollKindGift = 1;
+  POLL_KIND_PollKindCustomizable = 2;
+  POLL_KIND_PollKindCustomizableGift = 3;
+  POLL_KIND_PollKindQuickGift = 4;
+  POLL_KIND_PollKindEmote = 5;
+}
+
+message PollOptionInfo {
+  int64 votes = 1;
+  string display_content = 2;
+  int64 option_idx = 3;
+  repeated .webcast.data.VoteUser vote_user_list = 4;
+}
+
+enum PollTemplateStatus {
+  POLL_TEMPLATE_STATUS_PollTemplateStatusToBeReviewed = 0;
+  POLL_TEMPLATE_STATUS_PollTemplateStatusUnderReview = 1;
+  POLL_TEMPLATE_STATUS_PollTemplateStatusReviewed = 2;
+  POLL_TEMPLATE_STATUS_PollTemplateStatusRefused = 3;
+}
+
 enum Position {
   POSITION_PositionUnknown = 0;
   POSITION_PositionLeft = 1;
@@ -2803,8 +2915,8 @@ message PotionCardInfo {
 }
 
 message PreferenceMatchOutcome {
-  .webcast.data.PreferenceType preference_type = 1;  // unverified
-  int32 outcome_code = 2;  // unverified
+  .webcast.data.PreferenceType preference_type = 1;
+  int32 outcome_code = 2;
 }
 
 enum PreferenceType {
@@ -2907,10 +3019,10 @@ message PromptElem {
 }
 
 message PunishEventInfo {
-  string punish_type = 1;  // unverified
+  string punish_type = 1;
   string punish_reason = 2;  // unverified
-  string punish_id = 3;  // unverified
-  int64 violation_uid = 4;  // unverified
+  string punish_id = 3;
+  int64 violation_uid = 4;
   .webcast.data.PunishTypeId punish_type_id = 5;  // unverified
   int64 duration = 6;  // unverified
   string punish_perception_code = 7;  // unverified
@@ -2969,6 +3081,28 @@ message RandomMatchContent {
   .webcast.data.MatchPreferenceTag matched_preference_tag = 20;  // unverified
 }
 
+message RankSprintPrompt {
+  int64 countdown = 1;  // unverified
+  int64 duration = 2;  // unverified
+  .webcast.data.Text content = 3;  // unverified
+  string background_color = 4;  // unverified
+  int64 gap_score = 5;  // unverified
+  int64 owner_rank_idx = 6;  // unverified
+}
+
+message RankTabInfo {
+  .webcast.data.ProfitRankType rank_type = 1;  // unverified
+  string title = 2;  // unverified
+  .webcast.data.Text title_text = 3;  // unverified
+  int64 list_lynx_type = 4;  // unverified
+}
+
+message RankUserAnchorCertificationInfo {
+  .webcast.data.AnchorCertificationType anchor_certification_type = 1;  // unverified
+  .webcast.data.AnchorCertificationLevel anchor_certification_level = 2;  // unverified
+  bool is_seed_from_dw = 3;  // unverified
+}
+
 message RankUserEnigmaInfo {
   bool is_enigma_mask_on = 1;  // unverified
 }
@@ -2982,7 +3116,7 @@ message RecommendedPlaybookInfo {
   message PlaybookBizExtra {
     map<string, string> custom_atomic_capabilities = 1;  // unverified
   }
-  repeated int64 playbook_ids = 1;  // unverified
+  repeated int64 playbook_ids = 1;
   map<int64, .webcast.data.RecommendedPlaybookInfo.PlaybookBizExtra> playbook_biz_extras = 2;  // unverified
 }
 
@@ -3105,13 +3239,20 @@ message SceneRestriction {
 }
 
 message SecondaryEffectInfo {
-  repeated int64 effect_ids = 1;  // unverified
+  repeated int64 effect_ids = 1;
   repeated string builtin_strings = 2;  // unverified
   int64 minute_game_gameplay_id = 3;  // unverified
 }
 
 message SeparatorConfig {
   string color = 1;  // unverified
+}
+
+message SettleInfo {
+  int64 owner_settle_rank = 1;  // unverified
+  .webcast.data.ClassInfo new_class_info = 2;  // unverified
+  .webcast.data.ClassInfo old_class_info = 3;  // unverified
+  int64 rank_settle_timestamp = 4;  // unverified
 }
 
 message ShowResult {
@@ -3394,11 +3535,20 @@ message TeamMatchCampaign {
   bool has_team_match_mvp_SFX = 3;  // unverified
 }
 
+message TeamRankBonusTime {
+  bool switch = 1;  // unverified
+  int64 start_timestamp = 2;  // unverified
+  int64 end_timestamp = 3;  // unverified
+  bool show_animation = 4;  // unverified
+  int64 bonus_rate = 5;  // unverified
+  int64 bonus_time_gift_id = 6;  // unverified
+}
+
 message TeamUser {
   int64 user_id = 1;
   int64 score = 2;
   string user_id_str = 3;
-  int64 enigma_score = 4;  // unverified
+  int64 enigma_score = 4;
 }
 
 message TeamUserArmies {
@@ -3407,8 +3557,8 @@ message TeamUserArmies {
   int64 team_total_score = 3;
   .webcast.data.UserArmies user_armies = 4;
   int64 host_rank = 5;
-  int64 team_total_enigma_score = 6;  // unverified
-  int64 team_total_enigma_uv = 7;  // unverified
+  int64 team_total_enigma_score = 6;
+  int64 team_total_enigma_uv = 7;
   map<int64, int64> host_visible_rank_from_team_id = 8;
 }
 
@@ -4191,7 +4341,7 @@ message ViewerPickAnchorParam {
   bool viewer_wishes_queue_mode_enable = 2;
   bool viewer_wishes_priority_request_enable = 3;
   bool integrate_vw_into_liveboard = 4;
-  bool live_vw_user_template_experience_opt = 5;  // unverified
+  bool live_vw_user_template_experience_opt = 5;
 }
 
 enum ViewerPicksDisplayMode {
@@ -4209,7 +4359,7 @@ message ViewerPicksInfo {
   int64 viewer_picks_id = 1;
   repeated .webcast.data.GiftPickWithScore gift_pick_list = 2;
   .webcast.data.ViewerPicksStatus status = 3;
-  int64 round_duration_sec = 4;  // unverified
+  int64 round_duration_sec = 4;
   int64 start_time_ms = 5;
   int64 end_time_ms = 6;
   bool has_duration = 7;  // unverified
@@ -4252,9 +4402,16 @@ enum ViewerPicksUpdateType {
 }
 
 message VirtualWaitingUser {
-  int64 send_user_id = 1;  // unverified
-  int64 send_timestamp = 2;  // unverified
-  repeated .webcast.data.Image avatars = 3;  // unverified
+  int64 send_user_id = 1;
+  int64 send_timestamp = 2;
+  repeated .webcast.data.Image avatars = 3;
+}
+
+message VoteUser {
+  int64 user_id = 1;
+  string nick_name = 2;
+  .webcast.data.Image avatar_thumb = 3;
+  int64 vote_count = 4;
 }
 
 message WaveCardInfo {

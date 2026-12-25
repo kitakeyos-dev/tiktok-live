@@ -24,18 +24,18 @@ message AllListUser {
 
 message AnchorLayoutSetting {
   .tikcast.linkmic.common.LayoutStyle latest_layout_style = 1;
-  repeated .tikcast.linkmic.common.AnchorLayoutStyleSetting layout_style_settings = 2;  // unverified
-  repeated .tikcast.linkmic.common.AnchorPanelLayoutTypeSetting panel_layout_type_setting = 3;  // unverified
+  repeated .tikcast.linkmic.common.AnchorLayoutStyleSetting layout_style_settings = 2;
+  repeated .tikcast.linkmic.common.AnchorPanelLayoutTypeSetting panel_layout_type_setting = 3;
 }
 
 message AnchorLayoutStyleSetting {
-  .tikcast.linkmic.common.LayoutStyle layout_style = 1;  // unverified
-  int32 max_position = 2;  // unverified
+  .tikcast.linkmic.common.LayoutStyle layout_style = 1;
+  int32 max_position = 2;
 }
 
 message AnchorPanelLayoutTypeSetting {
-  .tikcast.linkmic.common.PanelLayoutType panel_layout_type = 1;  // unverified
-  int32 max_position = 2;  // unverified
+  .tikcast.linkmic.common.PanelLayoutType panel_layout_type = 1;
+  int32 max_position = 2;
 }
 
 message ByteRTCExtInfo {

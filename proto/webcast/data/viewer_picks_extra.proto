@@ -131,11 +131,11 @@ enum MouseType {
 
 message ProfileExtra {
   .webcast.data.viewer_picks_extra.ProfileExtraGameTricks game_tricks = 1;  // unverified
-  .webcast.data.viewer_picks_extra.ProfileExtraGameInteraction game_interaction = 2;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteraction game_interaction = 2;
 }
 
 message ProfileExtraGameInteraction {
-  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionStorage storage = 1;
   .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionExternal external = 2;  // unverified
 }
 
@@ -147,8 +147,8 @@ message ProfileExtraGameInteractionExternal {
 }
 
 message ProfileExtraGameInteractionStorage {
-  string game_id = 1;  // unverified
-  string template_id = 2;  // unverified
+  string game_id = 1;
+  string template_id = 2;
   string mode = 3;  // unverified
 }
 

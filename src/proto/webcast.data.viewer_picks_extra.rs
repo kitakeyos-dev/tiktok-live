@@ -254,7 +254,6 @@ pub struct ProfileExtra {
     pub game_tricks: ::core::option::Option<
         ::prost::alloc::boxed::Box<ProfileExtraGameTricks>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_interaction: ::core::option::Option<
@@ -265,7 +264,6 @@ pub struct ProfileExtra {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProfileExtraGameInteraction {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub storage: ::core::option::Option<
@@ -303,11 +301,9 @@ pub struct ProfileExtraGameInteractionExternal {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProfileExtraGameInteractionStorage {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub template_id: ::prost::alloc::string::String,

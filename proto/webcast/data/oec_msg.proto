@@ -163,8 +163,8 @@ message CarouselCfg {
 }
 
 message CommerceInfo {
-  map<int64, .webcast.data.oec_msg.ProductItem> product_info = 1;  // unverified
-  .webcast.data.oec_msg.PopCardInfo pop_card_info = 2;  // unverified
+  map<int64, .webcast.data.oec_msg.ProductItem> product_info = 1;
+  .webcast.data.oec_msg.PopCardInfo pop_card_info = 2;
   .webcast.data.oec_msg.PopupWindowInfo popup_window_info = 3;  // unverified
   map<int64, .webcast.data.oec_msg.VoucherItem> voucher_info = 4;  // unverified
   .webcast.data.oec_msg.AuctionInfo auction_info = 5;  // unverified
@@ -271,15 +271,15 @@ enum LiveVoucherType {
 }
 
 message MsgMeta {
-  int64 source_operate_ms = 1;  // unverified
-  int64 server_send_ms = 2;  // unverified
-  repeated string reasons = 3;  // unverified
+  int64 source_operate_ms = 1;
+  int64 server_send_ms = 2;
+  repeated string reasons = 3;
 }
 
 message OecLiveShoppingMessageV2 {
-  map<int64, .webcast.data.oec_msg.EcomLiveElementActions> actions = 1;  // unverified
-  .webcast.data.oec_msg.CommerceInfo commerce_info = 2;  // unverified
-  .webcast.data.oec_msg.MsgMeta msg_meta = 10;  // unverified
+  map<int64, .webcast.data.oec_msg.EcomLiveElementActions> actions = 1;
+  .webcast.data.oec_msg.CommerceInfo commerce_info = 2;
+  .webcast.data.oec_msg.MsgMeta msg_meta = 10;
 }
 
 enum PathScene {
@@ -300,9 +300,9 @@ message PlaceholderInfo {
 }
 
 message PopCardInfo {
-  int64 pop_product_id = 1;  // unverified
-  int32 pop_card_type = 2;  // unverified
-  int64 pop_card_id = 3;  // unverified
+  int64 pop_product_id = 1;
+  int32 pop_card_type = 2;
+  int64 pop_card_id = 3;
 }
 
 enum PopupPageStyle {

@@ -155,7 +155,6 @@ pub struct HostBoard {
     #[prost(bool, tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub non_clippable: bool,
-    /// unverified
     #[prost(bool, tag = "12")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub non_foldable: bool,

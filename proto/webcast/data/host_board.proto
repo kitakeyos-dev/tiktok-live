@@ -68,7 +68,7 @@ message HostBoard {
   .webcast.data.host_board.Padding padding = 9;  // unverified
   bytes params_data = 10;  // unverified
   bool non_clippable = 11;
-  bool non_foldable = 12;  // unverified
+  bool non_foldable = 12;
   bool non_deletable = 13;
   .webcast.data.host_board.BoardInfo board_info = 14;  // unverified
 }

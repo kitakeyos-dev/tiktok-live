@@ -30,6 +30,19 @@ message AISummaryMessage {
   int64 stay_duration_ms = 12;
 }
 
+// A feature of the LIVE was suspended for a while.
+message AccessRecallMessage {
+  .webcast.im.Common common = 1;
+  int32 status = 2;
+  int64 duration = 3;
+  int64 end_time = 4;
+  string scene = 5;
+  .webcast.data.Text notice = 6;  // unverified
+  .webcast.data.Text content = 7;
+  .webcast.data.PunishEventInfo punish_info = 8;  // unverified
+  int64 end_time_v2 = 9;  // unverified
+}
+
 enum ActionType {
   ACTION_TYPE_Default = 0;
   ACTION_TYPE_REFRESH_BANNER = 1;
@@ -68,6 +81,26 @@ message AnimationData {
   int64 height = 3;
   int64 width = 4;
   int64 right_offset = 5;
+}
+
+enum AnimationInfoType {
+  ANIMATION_INFO_TYPE_NoAnimation = 0;
+  ANIMATION_INFO_TYPE_EnterRank = 1;
+  ANIMATION_INFO_TYPE_LeaveRank = 2;
+  ANIMATION_INFO_TYPE_Rise = 3;
+  ANIMATION_INFO_TYPE_Fall = 4;
+  ANIMATION_INFO_TYPE_AfterSettle = 5;
+  ANIMATION_INFO_TYPE_ClassGetStar = 6;
+  ANIMATION_INFO_TYPE_ClassLoseStar = 7;
+  ANIMATION_INFO_TYPE_ClassUpTop = 8;
+  ANIMATION_INFO_TYPE_ClassDownBottom = 9;
+  ANIMATION_INFO_TYPE_NewPeriodStart = 10;
+  ANIMATION_INFO_TYPE_TeamRankBonusTime = 11;
+  ANIMATION_INFO_TYPE_AfterSettleWithNotice = 12;
+  ANIMATION_INFO_TYPE_ClassGetStarWithTile = 13;
+  ANIMATION_INFO_TYPE_ClassLoseStarWithTile = 14;
+  ANIMATION_INFO_TYPE_FriendRankRise = 16;
+  ANIMATION_INFO_TYPE_FriendRankFall = 17;
 }
 
 message AnnouncementEvent {
@@ -122,6 +155,12 @@ message AwardCardNotice {
 enum AwardReason {
   AWARD_REASON_AWARD_REASON_NORMAL = 0;
   AWARD_REASON_AWARD_REASON_LEAGUE_MATCH_BOOST = 1;
+}
+
+message Backoff {
+  int32 min_interval_ms = 1;
+  int32 max_refresh_per_scene_window = 2;
+  bool skip_if_panel_open = 3;
 }
 
 message BarrageEvent {
@@ -377,6 +416,23 @@ message BattleUserInfoWrapper {
   .webcast.data.BattleUserInfo value = 2;
 }
 
+message BeansArtifacts {
+  message AnchorInfo {
+    message GiftInfo {
+      int64 gift_id = 1;  // unverified
+      int64 number_gifts = 2;  // unverified
+      int64 coins_per_gift = 3;  // unverified
+      int64 number_beans = 4;  // unverified
+    }
+    int64 anchor_id = 1;  // unverified
+    int64 number_comments = 2;  // unverified
+    repeated .webcast.im.BeansArtifacts.AnchorInfo.GiftInfo gifts = 3;  // unverified
+    int64 version = 4;  // unverified
+    repeated .webcast.data.CompetitionContributorInfo contributors = 5;  // unverified
+  }
+  repeated .webcast.im.BeansArtifacts.AnchorInfo anchors_info = 1;  // unverified
+}
+
 message BeansAvatar {
   int64 gift_id = 1;  // unverified
   .webcast.data.CompetitionContributorInfo contributor = 2;  // unverified
@@ -439,6 +495,32 @@ message BizSpotInfo {
   .webcast.im.BizSpotExtra biz_spot_extra = 3;
 }
 
+enum BizType {
+  BIZ_TYPE_DEFAULT = 0;
+  BIZ_TYPE_RETHINK_CHAT = 1;
+  BIZ_TYPE_RETHINK_QA = 2;
+  BIZ_TYPE_WARNINGTAG_CurrentRoom = 3;
+  BIZ_TYPE_WARNINGTAG_CoHostRoom = 4;
+  BIZ_TYPE_AGS_AtRiskOfUnableToComment = 5;
+  BIZ_TYPE_PerceptionCenter = 6;
+}
+
+// A notice from TikTok about an account.
+message BottomMessage {
+  .webcast.im.Common common = 1;
+  string content = 2;  // unverified
+  .webcast.im.ShowType show_type = 3;  // unverified
+  .webcast.im.TextType text_type = 4;  // unverified
+  int64 Duration = 5;
+  .webcast.im.BizType biz_type = 6;
+  int64 violation_user_id = 7;
+  .webcast.data.PunishEventInfo punish_info = 8;
+  int32 style = 9;  // unverified
+  string detail_url = 10;  // unverified
+  int32 float_style = 11;
+  .webcast.data.PerceptionDialogIconType float_icon_type = 12;  // unverified
+}
+
 message BusinessContent {
   int64 over_length = 1;  // unverified
   oneof business {
@@ -493,7 +575,7 @@ message CapsuleBizParams {
   .webcast.im.CapsuleBizParamsCommentMuteRulePrompt comment_mute_rule_prompt = 9;  // unverified
   .webcast.im.CapsuleBizParamsCommentFlaggedPromptForNewUser comment_flagged_prompt_for_new_user = 10;  // unverified
   .webcast.im.CapsuleBizParamsModeratorGuide moderator_guide_info = 11;  // unverified
-  .webcast.im.CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide = 12;  // unverified
+  .webcast.im.CapsuleBizParamsMultiGuestApplyGuide multi_guest_apply_guide = 12;
   .webcast.im.CapsuleBizParamsEcom ecom = 13;  // unverified
 }
 
@@ -559,11 +641,11 @@ message CapsuleBizParamsModeratorGuide {
 }
 
 message CapsuleBizParamsMultiGuestApplyGuide {
-  .webcast.data.User apply_user = 1;  // unverified
+  .webcast.data.User apply_user = 1;
   .webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy display_strategy = 2;  // unverified
-  string linkmic_audience_apply_notice_reason = 3;  // unverified
-  .webcast.im.LinkmicAudienceNoticeType notice_type = 4;  // unverified
-  .webcast.im.LinkmicAudienceApplyGuide apply_notice_guide = 5;  // unverified
+  string linkmic_audience_apply_notice_reason = 3;
+  .webcast.im.LinkmicAudienceNoticeType notice_type = 4;
+  .webcast.im.LinkmicAudienceApplyGuide apply_notice_guide = 5;
 }
 
 message CapsuleBizParamsMultiGuestInviteGuide {
@@ -600,10 +682,10 @@ message CapsuleMessage {
   string schema = 5;
   .webcast.im.CapsuleType type = 6;
   string scene = 7;
-  .webcast.im.CapsuleBizParams biz_params = 8;  // unverified
-  string sub_scene = 9;  // unverified
-  int32 style = 10;  // unverified
-  bool skip_fc = 11;  // unverified
+  .webcast.im.CapsuleBizParams biz_params = 8;
+  string sub_scene = 9;
+  int32 style = 10;
+  bool skip_fc = 11;
   .webcast.im.PublicAreaMessageCommon public_area_message_common = 12;
   bool report_action = 13;  // unverified
 }
@@ -729,6 +811,12 @@ message CohostContent {
   }
 }
 
+message CohostFollowMessage {
+  .webcast.data.Text title = 1;  // unverified
+  .webcast.data.Text description = 2;  // unverified
+  repeated .webcast.im.DisplayUserInfo display_user_infos = 3;  // unverified
+}
+
 message CohostInviteStateNotifyContent {
   int64 rival_user_id = 1;  // unverified
   int64 rival_room_id = 2;  // unverified
@@ -822,8 +910,7 @@ message CompetitionMessage {
     .webcast.data.CompetitionFinish finish = 106;  // unverified
     .webcast.data.CompetitionSwitchTurn switch_turn = 107;  // unverified
     .webcast.im.BeansBomb beans_bomb = 108;  // unverified
-    // enum BeansArtifacts is not in the web bundles
-    int32 beans_artifacts = 109;  // unverified
+    .webcast.im.BeansArtifacts beans_artifacts = 109;  // unverified
     .webcast.im.BeansAvatar beans_avatar = 110;  // unverified
   }
 }
@@ -930,7 +1017,7 @@ message ControlMessage {
 message CreateChannelContent {
   .tikcast.linkmic.common.Player owner = 1;
   string owner_link_mic_id = 2;
-  string owner_linker_session_id = 3;  // unverified
+  string owner_linker_session_id = 3;
 }
 
 enum CreatorLimitType {
@@ -970,6 +1057,10 @@ enum DisplayStyle {
   DISPLAY_STYLE_DisplayStyleNormal = 0;
   DISPLAY_STYLE_DisplayStyleStay = 1;
   DISPLAY_STYLE_DisplayStyleChat = 2;
+}
+
+message DisplayUserInfo {
+  .webcast.data.User user_data = 1;  // unverified
 }
 
 // Emotes sent on their own (Super Fan stickers).
@@ -1146,6 +1237,16 @@ message FansclubMessage {
   string content = 3;  // unverified
   .webcast.data.User user = 4;  // unverified
   .webcast.im.FansclubMessage.UpgradePrivilege upgrade_privilege = 5;  // unverified
+}
+
+message Filter {
+  enum FilterType {
+    FILTER_TYPE_FILTER_UNKNOWN = 0;
+    FILTER_TYPE_PAY_GRADE_GTE = 1;
+    FILTER_TYPE_APP_VERSION_GTE = 2;
+  }
+  .webcast.im.Filter.FilterType type = 1;
+  int64 value = 2;
 }
 
 message FinishChannelContent {
@@ -1406,7 +1507,7 @@ message GiftMessage {
   bool is_asset_bundle_gift = 51;
   .webcast.data.AssetBundle asset_bundle = 52;
   string effect_extra = 53;
-  .webcast.data.SecondaryEffectInfo secondary_effect_info = 54;  // unverified
+  .webcast.data.SecondaryEffectInfo secondary_effect_info = 54;
   int32 gift_variant_id = 55;  // unverified
   string shiny_card_unlock_token = 56;  // unverified
   .webcast.data.GiftEffect gift_effect = 100;
@@ -1446,6 +1547,25 @@ message GiftPanelUpdateMessage {
   .webcast.im.GoalData goal_data = 11;
   .webcast.im.RoomBasedGiftData room_based_gift_data = 12;
   string strategy_context = 100;  // unverified
+}
+
+// Asks the page to load the gift panel again.
+message GiftRefreshMessage {
+  enum RefreshScene {
+    REFRESH_SCENE_REFRESH_SCENE_UNKNOWN = 0;
+    REFRESH_SCENE_PK_BATTLE = 1;
+    REFRESH_SCENE_PK_BATTLE_FINISH = 2;
+    REFRESH_SCENE_PK_BATTLE_MSC = 3;
+  }
+  .webcast.im.Common common = 1;
+  int32 schema_version = 2;
+  .webcast.im.GiftRefreshMessage.RefreshScene refresh_scene = 3;
+  int64 event_ts_ms = 4;
+  map<string, string> scene_ctx = 5;
+  repeated .webcast.im.Filter filters = 6;
+  .webcast.im.Timing timing = 7;
+  .webcast.im.Backoff backoff = 8;
+  int32 fetch_scene = 9;
 }
 
 enum GiftSource {
@@ -1512,7 +1632,7 @@ message GuideMessage {
   int64 display_style = 6;
   string scene = 7;
   .webcast.im.GuideMessageFrequencyRule frequency_rule = 8;
-  int64 stream_time = 9;  // unverified
+  int64 stream_time = 9;
 }
 
 message GuideMessageFrequencyRule {
@@ -1546,9 +1666,9 @@ message ImDeleteMessage {
 
 message Img {
   string key = 1;  // unverified
-  int32 width = 2;  // unverified
-  int32 height = 3;  // unverified
-  string url = 4;  // unverified
+  int32 width = 2;
+  int32 height = 3;
+  string url = 4;
 }
 
 message InRoomBannerMessage {
@@ -1794,13 +1914,13 @@ message KickOutContent {
 }
 
 message LeaveContent {
-  .tikcast.linkmic.common.Player leaver = 1;  // unverified
-  int64 leave_reason = 2;  // unverified
+  .tikcast.linkmic.common.Player leaver = 1;
+  int64 leave_reason = 2;
   repeated string linked_user_ui_positions = 3;  // unverified
-  repeated .tikcast.linkmic.common.PosIdentity ui_pos = 4;  // unverified
+  repeated .tikcast.linkmic.common.PosIdentity ui_pos = 4;
   .tikcast.linkmic.common.LayoutState layout = 5;  // unverified
   repeated .tikcast.linkmic.common.SpotInfo spot_list = 6;  // unverified
-  string leaver_linker_session_id = 7;  // unverified
+  string leaver_linker_session_id = 7;
 }
 
 message LeaveJoinGroupContent {
@@ -1868,7 +1988,7 @@ message LinkLayerMessage {
     .webcast.im.KickOutContent kick_out_content = 107;  // unverified
     .webcast.im.CancelApplyContent cancel_apply_content = 108;  // unverified
     .webcast.im.CancelInviteContent cancel_invite_content = 109;  // unverified
-    .webcast.im.LeaveContent leave_content = 110;  // unverified
+    .webcast.im.LeaveContent leave_content = 110;
     .webcast.im.FinishChannelContent finish_content = 111;
     .webcast.im.JoinDirectContent join_direct_content = 112;  // unverified
     .webcast.im.JoinGroupContent join_group_content = 113;  // unverified
@@ -1941,6 +2061,33 @@ message LinkMessage {
     .webcast.im.CohostInviteStateNotifyContent cohost_invite_state_notify_content = 24;  // unverified
     .webcast.im.LinkerSysKickOutContent sys_kick_out_content = 101;  // unverified
     .webcast.im.LinkmicUserToastContent user_toast_content = 102;  // unverified
+  }
+}
+
+enum LinkMicAnchorConnectType {
+  LINK_MIC_ANCHOR_CONNECT_TYPE_None = 0;
+  LINK_MIC_ANCHOR_CONNECT_TYPE_NormalConnect = 1;
+  LINK_MIC_ANCHOR_CONNECT_TYPE_QuickConnect = 2;
+}
+
+// A co-host suggestion or reminder for the host.
+message LinkMicAnchorGuideMessage {
+  .webcast.im.Common common = 1;
+  string guide_content = 2;  // unverified
+  string button_content = 3;  // unverified
+  .webcast.im.LinkMicAnchorConnectType connect_type = 4;  // unverified
+  .webcast.im.LinkmicAnchorGuideType guide_type = 5;
+  .webcast.data.User user = 6;
+  string log_id = 7;  // unverified
+  .webcast.im.ReserveInfo reserve_info = 8;  // unverified
+  .webcast.data.LinkmicPlayType button_show_type = 9;  // unverified
+  .webcast.im.OptPairInfo opt_pair_info = 10;  // unverified
+  repeated .webcast.im.UserModelPredictionData user_model_prediction_data = 11;  // unverified
+  bool is_followed_by_rival = 21;  // unverified
+  int64 available_friend_number = 22;  // unverified
+  int64 group_channel_id = 23;  // unverified
+  oneof popup_content {
+    .webcast.im.CohostFollowMessage cohost_follow_message = 24;  // unverified
   }
 }
 
@@ -2078,7 +2225,7 @@ message LinkMicBattlePunishFinish {
   .webcast.im.LinkMicBattlePunishFinish.Reason reason = 4;
   int64 battle_id = 5;
   .webcast.data.BattleSettings battle_settings = 6;
-  .webcast.data.MatchPunishExtraInfo match_punish_extra_info = 7;  // unverified
+  .webcast.data.MatchPunishExtraInfo match_punish_extra_info = 7;
 }
 
 message LinkMicFanTicketMethod {
@@ -2349,15 +2496,29 @@ message LinkerUpdateUserSettingContent {
 message LinkerWaitingListChangeContent {
 }
 
+enum LinkmicAnchorGuideType {
+  LINKMIC_ANCHOR_GUIDE_TYPE_ANCHOR_LINKMIC_GUIDE = 0;
+  LINKMIC_ANCHOR_GUIDE_TYPE_ANCHOR_FOLLOW_GUIDE = 1;
+  LINKMIC_ANCHOR_GUIDE_TYPE_ANCHOR_FIREND_LIVING = 2;
+  LINKMIC_ANCHOR_GUIDE_TYPE_ANCHOR_RESERVE_NOTICE = 3;
+  LINKMIC_ANCHOR_GUIDE_TYPE_LINKMIC_ANCHOR_GUIDE_TYPE_OPT_PAIR_NOTICE = 4;
+  LINKMIC_ANCHOR_GUIDE_TYPE_LINKMIC_ANCHOR_GUIDE_TYPE_OPT_PAIR_GUIDE = 5;
+  LINKMIC_ANCHOR_GUIDE_TYPE_LINKMIC_ANCHOR_GUIDE_TYPE_OPT_PAIR_CHANGE_ALERT = 6;
+  LINKMIC_ANCHOR_GUIDE_TYPE_LINKMIC_ANCHOR_GUIDE_TYPE_RESUME_NOTICE = 7;
+  LINKMIC_ANCHOR_GUIDE_TYPE_ANCHOR_FOLLOW_GUIDE_V2 = 8;
+  LINKMIC_ANCHOR_GUIDE_TYPE_OPT_PAIR_FIRST_LIVE = 9;
+  LINKMIC_ANCHOR_GUIDE_TYPE_COHOST_FOLLOW_POPUP = 10;
+}
+
 message LinkmicAudienceApplyGuide {
-  .webcast.im.LinkmicAudienceNoticeText content = 1;  // unverified
-  .webcast.im.LinkmicAudienceNoticeText button_content = 2;  // unverified
-  .webcast.data.User user = 3;  // unverified
+  .webcast.im.LinkmicAudienceNoticeText content = 1;
+  .webcast.im.LinkmicAudienceNoticeText button_content = 2;
+  .webcast.data.User user = 3;
   .webcast.im.LinkmicAudienceApplyNoticeDisplayStrategy display_strategy = 4;  // unverified
-  string linkmic_audience_apply_notice_reason = 5;  // unverified
-  int64 display_position = 6;  // unverified
-  string trigger_type = 7;  // unverified
-  string request_id = 8;  // unverified
+  string linkmic_audience_apply_notice_reason = 5;
+  int64 display_position = 6;
+  string trigger_type = 7;
+  string request_id = 8;
   string linkmic_id = 9;  // unverified
   string linker_session_id = 10;  // unverified
 }
@@ -2389,7 +2550,7 @@ enum LinkmicAudienceInviteNoticeDisplayStrategy {
 }
 
 message LinkmicAudienceNoticeText {
-  string text = 1;  // unverified
+  string text = 1;
 }
 
 enum LinkmicAudienceNoticeType {
@@ -2463,7 +2624,7 @@ message LinkmicUserToastContent {
 
 message ListChangeBizContent {
   map<int64, .tikcast.linkmic.common.CohostUserInfo> user_infos = 1;
-  repeated .webcast.data.VirtualWaitingUser waiting_users = 2;  // unverified
+  repeated .webcast.data.VirtualWaitingUser waiting_users = 2;
   map<int64, .webcast.data.CohostABInfo> ab_infos = 3;
   map<int64, .tikcast.linkmic.common.GuestUserInfo> guest_user_infos = 4;
   .webcast.data.GamePlayContent gameplay_content = 5;
@@ -2781,7 +2942,7 @@ message OecLiveShoppingMessage {
   }
   .webcast.im.Common common = 1;
   .webcast.im.OecLiveShoppingMessage.ActionType action_type = 2;
-  int32 live_product_number = 3;  // unverified
+  int32 live_product_number = 3;
   .webcast.im.PopProduct pop_product = 4;
   .webcast.im.TraceInfo trace_info = 5;
   repeated .webcast.im.ProductHotTag hot_tags = 6;  // unverified
@@ -2800,7 +2961,7 @@ message OecLiveShoppingMessage {
   .webcast.im.RefreshLiveBagInfo refresh_live_bag_info = 19;  // unverified
   .webcast.im.AnchorPinCardResetType anchor_pin_card_reset_type = 20;  // unverified
   .webcast.im.Voucher voucher = 21;  // unverified
-  .webcast.data.oec_msg.OecLiveShoppingMessageV2 oec_live_shopping_message_v2 = 100;  // unverified
+  .webcast.data.oec_msg.OecLiveShoppingMessageV2 oec_live_shopping_message_v2 = 100;
   string message_info = 200;  // unverified
 }
 
@@ -2810,6 +2971,33 @@ enum OldSubscribeStatus {
   OLD_SUBSCRIBE_STATUS_OldSubscribeStatus_SubInGracePeriod = 2;
   OLD_SUBSCRIBE_STATUS_OldSubscribeStatus_SubNotInGracePeriod = 3;
   OLD_SUBSCRIBE_STATUS_OldSubscribeStatus_Default = 100;
+}
+
+enum OpType {
+  OP_TYPE_OP_TYPE_DEFAULT = 0;
+  OP_TYPE_OP_TYPE_ADD = 1;
+  OP_TYPE_OP_TYPE_REMOVE = 2;
+  OP_TYPE_OP_TYPE_RELOAD = 3;
+  OP_TYPE_OP_TYPE_BASIC_EFFECT = 4;
+}
+
+message OptPairInfo {
+  enum ButtonNoticeType {
+    BUTTON_NOTICE_TYPE_BUTTON_NOTICE_TYPE_UNKNOWN = 0;
+    BUTTON_NOTICE_TYPE_BUTTON_NOTICE_TYPE_INVITE = 1;
+    BUTTON_NOTICE_TYPE_BUTTON_NOTICE_TYPE_VIEW = 2;
+  }
+  message OptPairUser {
+    .webcast.data.User user = 1;  // unverified
+    int64 room_id = 2;  // unverified
+  }
+  int64 mapping_id = 1;  // unverified
+  repeated .webcast.im.OptPairInfo.OptPairUser display_user_list = 2;  // unverified
+  .webcast.im.OptPairInfo.ButtonNoticeType button_notice_type = 3;  // unverified
+  int64 expected_time_sec = 4;  // unverified
+  int64 opt_pair_type = 5;  // unverified
+  int32 source = 6;  // unverified
+  int64 playbook_id = 7;  // unverified
 }
 
 message P2PGroupChangeContent {
@@ -2869,7 +3057,7 @@ message PermitJoinGroupBizContent {
   .webcast.im.PermitJoinGroupBizContent.QuickCohostInviteeUserInfo quick_cohost_invitee_user_info = 5;
   map<string, string> invitee_trace = 6;
   string join_session_id = 7;
-  repeated .webcast.data.PreferenceMatchOutcome preference_outcomes = 8;  // unverified
+  repeated .webcast.data.PreferenceMatchOutcome preference_outcomes = 8;
 }
 
 message PermitJoinGroupContent {
@@ -2919,18 +3107,68 @@ message PlaceholderInfo {
   string value = 2;  // unverified
 }
 
+message PollBasicInfo {
+  string poll_sponsor = 1;
+  int64 gift_id = 2;  // unverified
+  string title = 3;  // unverified
+  bool is_suggested_question = 4;  // unverified
+  int64 user_cnt = 5;
+  .webcast.data.GiftStruct gift = 6;  // unverified
+  string poll_id_str = 7;
+  string suggested_question_key = 8;  // unverified
+  int64 poll_duration = 9;
+  int64 time_remain = 10;  // unverified
+  int64 poll_index = 11;
+  int64 template_id = 12;  // unverified
+  .webcast.data.PollBusinessScene business_scene = 13;  // unverified
+}
+
+message PollEndContent {
+  .webcast.data.PollEndType end_type = 1;  // unverified
+  repeated .webcast.data.PollOptionInfo option_list = 2;
+  .webcast.data.User operator = 3;
+}
+
+// A poll in the LIVE.
+message PollMessage {
+  .webcast.im.Common common = 1;
+  int64 message_type = 2;
+  int64 poll_id = 3;
+  .webcast.data.PollKind poll_kind = 7;  // unverified
+  .webcast.im.PollBasicInfo poll_basic_info = 8;
+  oneof content {
+    .webcast.im.PollStartContent start_content = 4;
+    .webcast.im.PollEndContent end_content = 5;
+    .webcast.im.PollUpdateVotesContent update_votes_content = 6;
+    .webcast.im.TemplateContent template_content = 9;  // unverified
+  }
+}
+
+message PollStartContent {
+  int64 start_time = 1;
+  int64 end_time = 2;
+  repeated .webcast.data.PollOptionInfo option_list = 3;
+  string title = 4;  // unverified
+  .webcast.data.User operator = 5;
+}
+
+message PollUpdateVotesContent {
+  repeated .webcast.data.PollOptionInfo option_list = 2;
+  .webcast.data.User operator = 3;
+}
+
 message PopProduct {
-  string title = 1;  // unverified
-  string price = 2;  // unverified
-  string image_url = 3;  // unverified
-  string open_url = 4;  // unverified
+  string title = 1;
+  string price = 2;
+  string image_url = 3;
+  string open_url = 4;
   string product_type = 5;  // unverified
   int64 product_id = 6;
-  string source = 7;  // unverified
-  int64 source_from = 8;  // unverified
-  string schema = 9;  // unverified
-  int64 platform = 10;  // unverified
-  int64 product_status = 11;  // unverified
+  string source = 7;
+  int64 source_from = 8;
+  string schema = 9;
+  int64 platform = 10;
+  int64 product_status = 11;
 }
 
 message PrivilegeAdvanceMessage {
@@ -2959,7 +3197,7 @@ message ProductHotTag {
 message ProductSnapShot {
   string product_id = 1;
   string title = 2;  // unverified
-  .webcast.im.Img cover = 3;  // unverified
+  .webcast.im.Img cover = 3;
   .webcast.im.StockType stock_type = 4;
   int64 timestamp = 5;
   .webcast.im.AddToCartButton add_to_cart_button = 6;
@@ -3116,6 +3354,11 @@ message QuestionNewMessage {
   .webcast.data.InteractionQuestion data = 2;  // unverified
 }
 
+message RankListTabInfo {
+  repeated .webcast.data.RankTabInfo tabs = 1;  // unverified
+  int64 supported_version = 2;  // unverified
+}
+
 // A viewer moved up among the top viewers.
 message RankTextMessage {
   enum RankTestMessageScene {
@@ -3147,6 +3390,62 @@ message RankTextMessage {
   .webcast.data.ProfitRankType rank_type = 10;  // unverified
   .webcast.data.RankUserEnigmaInfo user_enigma_info = 11;
   .webcast.im.PublicAreaMessageCommon public_area_msg_common = 12;  // unverified
+}
+
+// The hourly, daily and other rankings of hosts.
+message RankUpdateMessage {
+  message RankUpdate {
+    message AffiliatedInfo {
+      .webcast.data.Text text_content = 1;  // unverified
+      .webcast.data.Text gap_desc = 2;  // unverified
+      int64 real_time_rank = 3;  // unverified
+      .webcast.data.TeamRankBonusTime team_rank_bonus_time = 4;  // unverified
+      .webcast.data.SettleInfo settle_info = 5;  // unverified
+      int64 midday_peak_time_stamp = 6;  // unverified
+      .webcast.data.AffiliatedInfo.StickerShowScene sticker_show_scene = 7;  // unverified
+      int64 sticker_settle_show_duration = 8;  // unverified
+      .webcast.data.Text sticker_gap_desc = 9;  // unverified
+      map<string, string> sticker_track_param = 10;  // unverified
+    }
+    message AnimationInfo {
+      .webcast.im.AnimationInfoType type = 1;
+      string background_color = 2;
+      .webcast.data.Text content = 3;
+      int64 duration = 4;
+      repeated .webcast.data.Text tile_content = 5;  // unverified
+    }
+    .webcast.data.ProfitRankType rank_type = 1;
+    int64 owner_rank = 2;  // unverified
+    .webcast.data.Text default_content = 3;
+    .webcast.data.RankSprintPrompt prompt = 4;  // unverified
+    bool show_entrance_animation = 5;  // unverified
+    int64 countdown = 6;
+    .webcast.im.RankUpdateMessage.RankUpdate.AnimationInfo animation_info = 7;
+    .webcast.data.ProfitRankType related_tab_rank_type = 8;
+    .webcast.data.ProfitRankType request_first_show_type = 9;
+    int64 supported_version = 10;  // unverified
+    bool OwnerOnRank = 11;  // unverified
+    .webcast.data.Image entranceIcon = 12;  // unverified
+    .webcast.im.RankUpdateMessage.RankUpdate.AffiliatedInfo affiliated_info = 13;  // unverified
+    .webcast.data.ClassInfo class_info = 14;  // unverified
+    int64 current_score = 15;  // unverified
+    string list_schema = 16;  // unverified
+  }
+  message ValidRanks {
+    bool is_effect = 1;  // unverified
+    repeated .webcast.data.ProfitRankType rank_types = 2;  // unverified
+  }
+  .webcast.im.Common common = 1;
+  repeated .webcast.im.RankUpdateMessage.RankUpdate updates = 2;
+  .webcast.data.EntranceGroupType group_type = 3;
+  .webcast.im.OpType op_type = 4;  // unverified
+  int64 priority = 5;
+  repeated .webcast.data.RankTabInfo tabs = 6;  // unverified
+  bool is_animation_loop_play = 7;  // unverified
+  bool animation_loop_for_off = 8;  // unverified
+  repeated .webcast.im.UnionAnimationInfo union_animation = 9;  // unverified
+  repeated .webcast.im.RankListTabInfo tab_info = 10;  // unverified
+  .webcast.im.RankUpdateMessage.ValidRanks valid_ranks = 11;  // unverified
 }
 
 message RecommendComment {
@@ -3185,6 +3484,18 @@ message ReplyInviteContent {
   .tikcast.linkmic.common.LayoutState layout = 8;  // unverified
   repeated .tikcast.linkmic.common.SpotInfo spot_list = 9;  // unverified
   string invitee_linker_session_id = 10;  // unverified
+}
+
+message ReserveInfo {
+  message ReserveUser {
+    .webcast.data.User user = 1;  // unverified
+    int64 room_id = 2;  // unverified
+  }
+  int64 reservation_id = 1;  // unverified
+  bool is_reservation_sender = 2;  // unverified
+  int64 accept_appointment_cnts = 3;  // unverified
+  int64 reservation_anchor_cnts = 4;  // unverified
+  repeated .webcast.im.ReserveInfo.ReserveUser display_user_list = 6;  // unverified
 }
 
 // A frame payload: a batch of room messages.
@@ -3257,6 +3568,11 @@ enum ScoreType {
   SCORE_TYPE_SCORE_TYPE_UNKNOWN = 0;
   SCORE_TYPE_SCORE_TYPE_ALL_FAN_TICKET = 1;
   SCORE_TYPE_SCORE_TYPE_PLAY_SCORE = 2;
+}
+
+enum ShowType {
+  SHOW_TYPE_HOVER = 0;
+  SHOW_TYPE_PLUG = 1;
 }
 
 // Follow, share or repost; `common.display_text.key` tells which.
@@ -3372,6 +3688,26 @@ message SupportedActionsWrapper {
   bool value = 2;  // unverified
 }
 
+message TemplateContent {
+  int64 template_id = 1;  // unverified
+  string template_id_str = 2;  // unverified
+  .webcast.data.PollTemplateStatus status = 3;  // unverified
+  .webcast.data.PollKind poll_kind = 4;  // unverified
+  .webcast.data.PollAppealStatus appeal_status = 5;  // unverified
+  string violation_id_str = 6;  // unverified
+}
+
+enum TextType {
+  TEXT_TYPE_DISPLAY_TEXT = 0;
+  TEXT_TYPE_CONTENT = 1;
+}
+
+message Timing {
+  int32 delay_min_ms = 1;
+  int32 delay_max_ms = 2;
+  int64 valid_for_ms = 3;
+}
+
 message TraceInfo {
   int64 operate_time = 1;
   int64 arrival_time = 2;
@@ -3390,6 +3726,18 @@ message UnauthorizedMemberMessage {
   string nick_name = 4;
   .webcast.data.Text enter_text = 5;
   .webcast.im.PublicAreaMessageCommon public_area_common = 6;  // unverified
+}
+
+message UnionAnimationInfo {
+  .webcast.im.UnionAnimationInfoType union_type = 1;  // unverified
+  repeated .webcast.data.ProfitRankType rank_type_array = 2;  // unverified
+  int64 supported_version = 3;  // unverified
+}
+
+enum UnionAnimationInfoType {
+  UNION_ANIMATION_INFO_TYPE_NoUnionAnimation = 0;
+  UNION_ANIMATION_INFO_TYPE_Loop = 1;
+  UNION_ANIMATION_INFO_TYPE_Lock = 2;
 }
 
 message UpdateShareRevenueContent {

@@ -100,10 +100,14 @@ macro_rules! events {
 }
 
 events! {
+    /// A feature of the LIVE was suspended for a while: `scene` `GIFT` for `duration` seconds.
+    AccessRecall(AccessRecallMessage) = "accessRecall",
     AiSummary(AiSummaryMessage) = "aiSummary",
     /// Animated banner over the chat (high-level viewer joined, fan club level up, ...).
     Barrage(BarrageMessage) = "barrage",
     BattleGameplay(BattleGameplayMessage) = "battleGameplay",
+    /// A notice from TikTok about an account, such as a risk warning: see `biz_type` and `punish_info`.
+    Bottom(BottomMessage) = "bottom",
     /// Live captions of what is being said, one message per language, TikTok's translations included.
     Caption(CaptionMessage) = "caption",
     /// A small prompt with a button over the chat, such as a reminder to pin something: see `scene` and `desc`.
@@ -135,6 +139,8 @@ events! {
     /// A gift lit up in the host's Gift Gallery.
     GiftGallery(GiftGalleryMessage) = "giftGallery",
     GiftPanelUpdate(GiftPanelUpdateMessage) = "giftPanelUpdate",
+    /// Asks the page to load the gift panel again, for instance during a PK battle.
+    GiftRefresh(GiftRefreshMessage) = "giftRefresh",
     GoalUpdate(GoalUpdateMessage) = "goalUpdate",
     /// Members of a group LIVE.
     GroupLiveMemberNotify(GroupLiveMemberNotifyMessage) = "groupLiveMemberNotify",
@@ -152,6 +158,8 @@ events! {
     Like(LikeMessage) = "like",
     LinkLayer(LinkLayerMessage) = "linkLayer",
     Link(LinkMessage) = "link",
+    /// A co-host suggestion or reminder for the host: see `guide_type`.
+    LinkMicAnchorGuide(LinkMicAnchorGuideMessage) = "linkMicAnchorGuide",
     LinkMicArmies(LinkMicArmies) = "linkMicArmies",
     LinkMicBattle(LinkMicBattle) = "linkMicBattle",
     LinkMicBattleItemCard(LinkMicBattleItemCard) = "linkMicBattleItemCard",
@@ -174,10 +182,15 @@ events! {
     OecLiveShopping(OecLiveShoppingMessage) = "oecLiveShopping",
     /// Tells the page what to show during a multi-guest game, such as another style of name label for the players.
     PersistentExecutorDispatch(PersistentExecutorDispatchMessage) = "persistentExecutorDispatch",
+    /// A poll: `message_type` 0 opened (`start_content`), 2 new votes (`update_votes_content`), 1 closed
+    /// (`end_content`).
+    Poll(PollMessage) = "poll",
     PrivilegeAdvance(PrivilegeAdvanceMessage) = "privilegeAdvance",
     QuestionNew(QuestionNewMessage) = "questionNew",
     /// A viewer moved up among the top viewers, with the sentence TikTok shows for it.
     RankText(RankTextMessage) = "rankText",
+    /// The hourly, daily and other rankings of hosts: a new period started, or the host's place in them.
+    RankUpdate(RankUpdateMessage) = "rankUpdate",
     Room(RoomMessage) = "room",
     /// A message was pinned in the chat, or unpinned: see `action`.
     RoomPin(PinMessage) = "roomPin",
