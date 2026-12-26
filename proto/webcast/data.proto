@@ -656,6 +656,23 @@ message BestTeammateRelation {
   int64 best_teammate_id = 2;  // unverified
 }
 
+message BubbleCondition {
+  enum Type {
+    TYPE_TYPE_BACKPACK_GIFT = 0;
+    TYPE_TYPE_EFFECT = 1;
+    TYPE_TYPE_STICKER = 2;
+    TYPE_TYPE_BACKPACK_GIFT_FALLBACK = 4;
+    TYPE_TYPE_GIFT_SKIN = 5;
+  }
+  .webcast.data.BubbleCondition.Type type = 1;  // unverified
+  string bag_item_type = 2;  // unverified
+  string bag_item_id = 3;  // unverified
+  string gift_id = 4;  // unverified
+  string resource_id = 5;  // unverified
+  string uri = 6;  // unverified
+  string gift_effect_id = 7;  // unverified
+}
+
 message ChallengeInfo {
   int64 playbook_id = 1;
   int64 playbook_content_id = 2;
@@ -876,7 +893,7 @@ message CompetitionABInfo {
 
 message CompetitionCommon {
   .webcast.data.BattleType type = 1;
-  int64 channel_id = 2;  // unverified
+  int64 channel_id = 2;
   int64 competition_id = 3;
   int64 room_id = 4;
   string competition_id_str = 5;  // unverified
@@ -886,7 +903,7 @@ message CompetitionCommon {
 message CompetitionContributorInfo {
   .webcast.data.CompetitionUserBase user = 1;
   int64 score = 2;
-  .webcast.data.Image avatar = 3;  // unverified
+  .webcast.data.Image avatar = 3;
 }
 
 enum CompetitionEndReason {
@@ -975,7 +992,7 @@ message CompetitionResultsTeamInfo {
     RESULT_RESULT_DRAW = 3;
   }
   int64 team_id = 1;
-  int64 rank = 2;  // unverified
+  int64 rank = 2;
   int64 score = 3;
   .webcast.data.CompetitionResultsTeamInfo.Result result = 4;
   repeated .webcast.data.CompetitionContributorInfo contributors = 5;
@@ -1284,6 +1301,20 @@ message EnigmaBattleSetting {
   int64 enigma_score_reveal_duration_sec = 5;
 }
 
+enum EnlargeScreenScene {
+  ENLARGE_SCREEN_SCENE_ENLARGE_UNKNOWN = 0;
+  ENLARGE_SCREEN_SCENE_ENLARGE_HOST_SCREEN = 1;
+  ENLARGE_SCREEN_SCENE_INVITE_ENLARGE_GUEST_SCREEN = 2;
+  ENLARGE_SCREEN_SCENE_CANCEL_ENLARGE_FOR_HOST = 3;
+  ENLARGE_SCREEN_SCENE_CANCEL_ENLARGE_FOR_GUEST = 4;
+  ENLARGE_SCREEN_SCENE_HOST_RECEIVE_CANCEL_ENLARGE = 5;
+  ENLARGE_SCREEN_SCENE_GET_ENLARGE_STATUS = 6;
+  ENLARGE_SCREEN_SCENE_ENLARGE_POSITION = 7;
+  ENLARGE_SCREEN_SCENE_CANCEL_ENLARGE_POSITION = 8;
+  ENLARGE_SCREEN_SCENE_CANCEL_ENLARGE_FOR_ALL = 9;
+  ENLARGE_SCREEN_SCENE_CHANGE_ENLARGE_RECORD = 10;
+}
+
 enum EntranceGroupType {
   ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_DEFAULT = 0;
   ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_GIFT = 1;
@@ -1291,6 +1322,17 @@ enum EntranceGroupType {
   ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_GAME = 3;
   ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_CONTENT_SPOTLIGHT = 5;
   ENTRANCE_GROUP_TYPE_ENTRANCE_GROUP_TYPE_FRIEND = 6;
+}
+
+message EntryData {
+  message Conditions {
+    int64 gift_price = 1;  // unverified
+    repeated int64 block_gift_ids = 2;  // unverified
+  }
+  int64 entry_type = 1;  // unverified
+  .webcast.data.EntryData.Conditions conditions = 2;  // unverified
+  string schema_url = 3;  // unverified
+  repeated .webcast.data.BubbleCondition bubble_condition = 4;  // unverified
 }
 
 enum EnvelopeBusinessType {
@@ -1531,7 +1573,7 @@ message GiftColorInfo {
   int64 color_image_size = 8;  // unverified
   repeated string color_reason = 9;  // unverified
   string color_name_english = 10;
-  string gift_describe = 11;  // unverified
+  string gift_describe = 11;
 }
 
 message GiftEffect {
@@ -1627,7 +1669,7 @@ message GiftInfoInBox {
 
 message GiftLockInfo {
   bool lock = 1;  // unverified
-  int32 lock_type = 2;  // unverified
+  int32 lock_type = 2;
   int32 gift_level = 3;  // unverified
   bool highlight_enabled = 4;  // unverified
   string unlock_button_text = 5;  // unverified
@@ -1741,7 +1783,7 @@ message GiftStruct {
     string more_scheme_link = 2;  // unverified
   }
   message GiftRandomEffectInfo {
-    .webcast.data.GiftStruct.RandomGiftPanelBanner random_gift_panel_banner = 1;  // unverified
+    .webcast.data.GiftStruct.RandomGiftPanelBanner random_gift_panel_banner = 1;
     repeated int64 effect_ids = 2;  // unverified
     string host_key = 3;
     string audience_key = 4;
@@ -1800,13 +1842,13 @@ message GiftStruct {
   message RandomGiftPanelBanner {
     .webcast.data.Image bg_image = 1;  // unverified
     .webcast.data.Image shading_image = 2;  // unverified
-    int64 target_num = 3;  // unverified
-    int64 collect_num = 4;  // unverified
+    int64 target_num = 3;
+    int64 collect_num = 4;
     string display_text = 5;  // unverified
     .webcast.data.Image left_icon = 6;  // unverified
     string schema_url = 7;  // unverified
     repeated string bg_color_values = 8;  // unverified
-    int64 round = 9;  // unverified
+    int64 round = 9;
     int32 banner_priority = 10;  // unverified
   }
   enum SchemeGiftType {
@@ -1816,8 +1858,8 @@ message GiftStruct {
     SCHEME_GIFT_TYPE_SCHEME_GIFT_TYPE_SHINY_CARD = 3;
   }
   message SchemeInfo {
-    .webcast.data.GiftStruct.SchemeGiftType scheme_gift_type = 1;  // unverified
-    string scheme_url = 2;  // unverified
+    .webcast.data.GiftStruct.SchemeGiftType scheme_gift_type = 1;
+    string scheme_url = 2;
     string scheme_describe = 3;  // unverified
     string scheme_describe_color = 4;  // unverified
   }
@@ -1849,7 +1891,7 @@ message GiftStruct {
   bool can_put_in_gift_box = 53;  // unverified
   .webcast.data.GiftBoxInfo gift_box_info = 54;  // unverified
   map<string, string> tracker_params = 100;  // unverified
-  .webcast.data.GiftLockInfo lock_info = 101;  // unverified
+  .webcast.data.GiftLockInfo lock_info = 101;
   repeated .webcast.data.GiftColorInfo color_infos = 102;
   string gift_rank_recommend_info = 103;  // unverified
   .webcast.data.GiftStruct.GiftRandomEffectInfo random_effect_info = 104;
@@ -1874,7 +1916,7 @@ message GiftStruct {
   map<int64, string> biz_extra = 123;  // unverified
   .webcast.data.GiftStruct.LynxCrossScreenEffectInfo lynx_cross_screen_effect_info = 124;  // unverified
   string gift_struct_hash = 125;  // unverified
-  .webcast.data.GiftStruct.SchemeInfo scheme_info = 126;  // unverified
+  .webcast.data.GiftStruct.SchemeInfo scheme_info = 126;
   .webcast.data.GiftStruct.GiftSeriesInfo series_info = 127;  // unverified
   .webcast.data.GiftStruct.ColorPickerInfo color_picker_info = 128;  // unverified
   .webcast.data.GiftStruct.MusicGiftInfo music_info = 140;  // unverified
@@ -2100,9 +2142,9 @@ enum HashtagNamespace {
 }
 
 message HighScoreControlCfg {
-  bool normal_control_applied = 1;  // unverified
-  int64 threshold = 2;  // unverified
-  repeated int64 origin_display_to_user_list = 3;  // unverified
+  bool normal_control_applied = 1;
+  int64 threshold = 2;
+  repeated int64 origin_display_to_user_list = 3;
 }
 
 enum HorizontalPaddingRule {
@@ -2813,7 +2855,7 @@ message PerceptionDialogInfo {
   .webcast.data.Text advice_action_text = 4;  // unverified
   .webcast.data.Text default_action_text = 5;  // unverified
   string violation_detail_url = 6;  // unverified
-  int32 scene = 7;  // unverified
+  int32 scene = 7;
   int64 target_user_id = 8;  // unverified
   int64 target_room_id = 9;  // unverified
   int64 count_down_time = 10;  // unverified
@@ -2827,6 +2869,21 @@ message PerceptionDialogInfo {
 message PerceptionFeedbackOption {
   int64 id = 1;  // unverified
   string content_key = 2;  // unverified
+}
+
+message PerceptionSheetInfo {
+  .webcast.data.PerceptionDialogIconType icon_type = 1;  // unverified
+  .webcast.data.Text title = 2;  // unverified
+  .webcast.data.Text sub_title = 3;  // unverified
+  .webcast.data.Text reason_title = 4;  // unverified
+  .webcast.data.Text reason_info = 5;  // unverified
+  .webcast.data.Text not_allowed_title = 6;  // unverified
+  .webcast.data.Text not_allowed_text = 7;  // unverified
+  .webcast.data.Text default_action_text = 8;  // unverified
+  int32 scene = 9;  // unverified
+  int64 target_user_id = 10;  // unverified
+  int64 target_room_id = 11;  // unverified
+  int64 count_down_time = 12;  // unverified
 }
 
 message PerformCountdown {
@@ -3020,7 +3077,7 @@ message PromptElem {
 
 message PunishEventInfo {
   string punish_type = 1;
-  string punish_reason = 2;  // unverified
+  string punish_reason = 2;
   string punish_id = 3;
   int64 violation_uid = 4;
   .webcast.data.PunishTypeId punish_type_id = 5;  // unverified
@@ -3104,7 +3161,7 @@ message RankUserAnchorCertificationInfo {
 }
 
 message RankUserEnigmaInfo {
-  bool is_enigma_mask_on = 1;  // unverified
+  bool is_enigma_mask_on = 1;
 }
 
 message ReceiverRestriction {
@@ -3366,6 +3423,68 @@ message SubtitleSettings {
   string label_text = 6;  // unverified
 }
 
+message TPClickableText {
+  .webcast.data.TPText text = 1;  // unverified
+  int64 action_type = 2;  // unverified
+  string schema = 3;  // unverified
+  .webcast.data.TouchPointBackground background = 4;  // unverified
+  int32 alignment = 5;  // unverified
+  string jsb = 6;  // unverified
+}
+
+message TPCountDownConfig {
+  int64 end_time = 1;  // unverified
+  .webcast.data.TouchPointColor background_color = 2;  // unverified
+  .webcast.data.TouchPointPadding padding = 3;  // unverified
+  double background_radius = 4;  // unverified
+}
+
+message TPFormat {
+  string color = 1;  // unverified
+  string tux_font = 2;  // unverified
+  int32 weight = 3;  // unverified
+  int32 font_size = 4;  // unverified
+}
+
+message TPSize {
+  int32 width = 1;  // unverified
+  int32 height = 2;  // unverified
+}
+
+message TPText {
+  string key = 1;  // unverified
+  string string_value = 2;  // unverified
+  .webcast.data.TPFormat format = 3;  // unverified
+  repeated .webcast.data.TPTextPiece pieces = 4;  // unverified
+  map<string, string> extra = 10;  // unverified
+}
+
+message TPTextPiece {
+  int32 type = 1;  // unverified
+  .webcast.data.TPFormat format = 2;  // unverified
+  string string_value = 3;  // unverified
+  string key = 4;  // unverified
+  repeated .webcast.data.TPClickableText click_span = 6;  // unverified
+  .webcast.data.TPTextPieceImage image_value = 7;  // unverified
+  .webcast.data.TPCountDownConfig countdown_config = 8;  // unverified
+}
+
+message TPTextPieceImage {
+  .webcast.data.Image image = 1;  // unverified
+  .webcast.data.TPTuxIcon tux_icon = 2;  // unverified
+}
+
+message TPTuxIcon {
+  .webcast.data.TPTuxImage tux_image = 1;  // unverified
+  string schema = 2;  // unverified
+  int64 action_type = 3;  // unverified
+}
+
+message TPTuxImage {
+  string protocol = 1;  // unverified
+  .webcast.data.TPSize size = 2;  // unverified
+}
+
 message Tag {
   int32 tag_type = 1;  // unverified
   string tag_value = 2;  // unverified
@@ -3491,8 +3610,8 @@ message TagV2 {
 
 message TakeTheStageOrderInfo {
   message AnchorInfo {
-    int64 user_id = 1;  // unverified
-    int64 default_order = 2;  // unverified
+    int64 user_id = 1;
+    int64 default_order = 2;
   }
   enum SwitchTurnReason {
     SWITCH_TURN_REASON_SWITCH_TURN_REASON_UNKNOWN = 0;
@@ -3500,7 +3619,7 @@ message TakeTheStageOrderInfo {
     SWITCH_TURN_REASON_SWITCH_TURN_REASON_USER_LEFT = 2;
     SWITCH_TURN_REASON_SWITCH_TURN_REASON_COUNTDOWN_END = 3;
   }
-  repeated .webcast.data.TakeTheStageOrderInfo.AnchorInfo anchors = 1;  // unverified
+  repeated .webcast.data.TakeTheStageOrderInfo.AnchorInfo anchors = 1;
   .webcast.data.CompetitionUserBase initiator = 2;  // unverified
   .webcast.data.TakeTheStageOrderInfo.SwitchTurnReason switch_turn_reason = 3;  // unverified
 }
@@ -3702,6 +3821,21 @@ message TopHostInfo {
 enum TopicActionType {
   TOPIC_ACTION_TYPE_TOPIC_ACTION_TYPE_UNKNOWN = 0;
   TOPIC_ACTION_TYPE_TOPIC_ACTION_TYPE_FOLLOW = 1;
+}
+
+message TouchPointBackground {
+  .webcast.data.TouchPointColor color = 1;  // unverified
+  .webcast.data.Image image = 2;  // unverified
+}
+
+message TouchPointColor {
+  string light = 1;  // unverified
+  string dark = 2;  // unverified
+}
+
+message TouchPointPadding {
+  int32 horizontal = 1;  // unverified
+  int32 vertical = 2;  // unverified
 }
 
 message TransitionConfig {

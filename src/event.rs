@@ -136,21 +136,27 @@ events! {
     /// One step of a gift streak: TikTok sends a message per tap while the sender keeps tapping, then a last one
     /// with `repeat_end`. `repeat_count` is the streak total so far; `fan_ticket_count` the coins this message adds.
     Gift(GiftMessage) = "gift",
+    /// Progress of a gift whose variants the host collects, such as the destinations of "Travel with You".
+    GiftCollectionUpdate(GiftCollectionUpdateMessage) = "giftCollectionUpdate",
     /// A gift lit up in the host's Gift Gallery.
     GiftGallery(GiftGalleryMessage) = "giftGallery",
     GiftPanelUpdate(GiftPanelUpdateMessage) = "giftPanelUpdate",
     /// Asks the page to load the gift panel again, for instance during a PK battle.
     GiftRefresh(GiftRefreshMessage) = "giftRefresh",
+    /// Gifts that viewers can now send in this LIVE.
+    GiftUnlock(GiftUnlockMessage) = "giftUnlock",
     GoalUpdate(GoalUpdateMessage) = "goalUpdate",
     /// Members of a group LIVE.
     GroupLiveMemberNotify(GroupLiveMemberNotifyMessage) = "groupLiveMemberNotify",
     /// A hint on how to use the LIVE, such as double tap to like: see `scene`.
     Guide(GuideMessage) = "guide",
-    /// The boards the host keeps on the screen. Only says which ones: the gift wishes are in
-    /// [`Event::ViewerPicksUpdate`].
+    /// The boards the host keeps on the screen, with the text the host wrote (`cell_list`). For the board of gift
+    /// wishes it only says that it is there: the gifts are in [`Event::ViewerPicksUpdate`].
     HostBoard(HostBoardMessage) = "hostBoard",
     ImDelete(ImDeleteMessage) = "imDelete",
     InRoomBanner(InRoomBannerMessage) = "inRoomBanner",
+    /// Asks the page to load its banners again.
+    InRoomBannerRefresh(InRoomBannerRefreshMessage) = "inRoomBannerRefresh",
     /// Songs viewers asked the host to sing, with who asked and how often.
     KaraokeReq(KaraokeReqMessage) = "karaokeReq",
     /// Level change of a user; meaning inferred from the names, never seen in captures. See also [`Event::Barrage`].
@@ -169,6 +175,8 @@ events! {
     LinkMicLayoutState(LinkMicLayoutStateMessage) = "linkMicLayoutState",
     LinkMicMethod(LinkMicMethod) = "linkMicMethod",
     LinkMicOpponentGifts(LinkMicOpponentGifts) = "linkMicOpponentGifts",
+    /// Someone's picture in a multi-guest LIVE was enlarged, or put back: see `enlarge_status_syn`.
+    LinkScreenChange(LinkScreenChangeMessage) = "linkScreenChange",
     LinkmicBattleNotice(LinkmicBattleNoticeMessage) = "linkmicBattleNotice",
     LinkmicBattleTask(LinkmicBattleTaskMessage) = "linkmicBattleTask",
     LiveGameIntro(LiveGameIntroMessage) = "liveGameIntro",
@@ -180,6 +188,8 @@ events! {
     Member(MemberMessage) = "member",
     /// TikTok Shop in the LIVE: `action_type` 1 shows a product card, 4 is a stock change.
     OecLiveShopping(OecLiveShoppingMessage) = "oecLiveShopping",
+    /// A moderation dialog from TikTok, such as a mute that ended: see `punish_info`. See also [`Event::Bottom`].
+    Perception(PerceptionMessage) = "perception",
     /// Tells the page what to show during a multi-guest game, such as another style of name label for the players.
     PersistentExecutorDispatch(PersistentExecutorDispatchMessage) = "persistentExecutorDispatch",
     /// A poll: `message_type` 0 opened (`start_content`), 2 new votes (`update_votes_content`), 1 closed
@@ -196,8 +206,12 @@ events! {
     RoomPin(PinMessage) = "roomPin",
     /// Periodic audience update: viewers now, total, top gifters.
     RoomUserSeq(RoomUserSeqMessage) = "roomUserSeq",
+    /// A check of the room by TikTok: only `action` 3 and then 4 were captured.
+    RoomVerify(RoomVerifyMessage) = "roomVerify",
     /// Follow, share, repost: see [`SocialMessage::is_follow`](crate::SocialMessage::is_follow).
     Social(SocialMessage) = "social",
+    /// A reaction sent to someone on stage, shown for `show_time_ms`.
+    StageReaction(StageReactionMessage) = "stageReaction",
     /// The host's video stream changed state (3 = stopped). Not the end of the LIVE, which is [`Event::Ended`].
     StreamStatus(StreamStatusMessage) = "streamStatus",
     /// Someone subscribed (Super Fan).

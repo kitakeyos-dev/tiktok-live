@@ -79,12 +79,12 @@ Field names below are TikTok's (`SeqID`, `LogID`, `service`, `method`, `headers`
 script bundles: about 3,200 message types and 1,300 enums under `webcast.im`, `webcast.data` and
 `tikcast.linkmic.*`, with TikTok's own names. The `.proto` files in `proto/` are that schema, written out for the
 message types of every method seen in captures (plus `EmoteChatMessage`, `FansclubMessage`, `LevelUpMessage`,
-`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 830 messages, 4,450 fields, 330 enums.
+`QuestionNewMessage`, `SubNotifyMessage`) and everything they reference: about 860 messages, 4,600 fields, 340 enums.
 Fields that never occurred in the captures are marked `// unverified`; known meanings are written as comments.
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,154 messages of 65 methods from over
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,217 messages of 72 methods from over
 ten channels, no wrong type and six unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18,
 `LudoPlayerState` 11 and 12, `LudoStateMessage` 4). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
@@ -118,7 +118,8 @@ Meanings checked against real messages:
 - `ViewerPicksUpdateMessage`: the host's list of gifts, each with what they do for it (`customized_desc`) and `score`,
   the coins it has brought in (always a multiple of `gift_price`). `update_type` 2 repeats the whole list while it
   runs, 4 ends it.
-- `HostBoardMessage`: boards on the host's screen; the only `biz_type` captured is `viewer_wishes`, the list above.
+- `HostBoardMessage`: boards on the host's screen. `biz_type` `viewer_wishes` is the list above; `pcs` is a board of the
+  host's own, its text in `cell_list`.
 - `RankTextMessage.scene` 1: `cur_user_id` went from place `owner_idx_before_update` to `owner_idx_after_update` among
   the top viewers.
 - `LudoStateMessage.payload`: `cycle` is the roll and move just made, `snapshot` the board after it. The schema has no
@@ -143,6 +144,14 @@ Meanings checked against real messages:
   `delay_max_ms`; `scene_ctx` names the PK battle that caused it.
 - `MultiGuestSocialGameBollMessage`, another game between guests (`game_id` 3002, Ludo is 3001), is left without a
   type on purpose: the schema leaves its payload empty, while `Event::Unknown` keeps the fields by number.
+- `LinkScreenChangeMessage.message_type` 2: `enlarge_status_syn.is_enlarge` 1 enlarged the picture of
+  `target_linkmic_id`, 0 put it back; `operator_info` is who did it.
+- `PerceptionMessage.punish_info.punish_type` `muting_cancel`: the mute of `violation_uid` was lifted.
+- `StageReactionMessage`: `reaction_id` is an id only; the message has no picture of the reaction.
+- `ViewerPicksUpdateMessage` can belong to a game: `extra.game_interaction` of the list names the game, that of a gift
+  the effect it has there.
+- `GiftCollectionUpdateMessage` came when all variants of the gift "Travel with You" were collected ("completed a
+  round-the-world tour"): `gift.random_effect_info.random_gift_panel_banner` has `collect_num` of `target_num`.
 - `BarrageMessage.msg_type` 9 with `sub_type` `user_level_entrance`, 10 with `fans_upgrade`.
 
 Gift streak example (one sender, "Rose", price 1): messages with (`fan_ticket_count`, `repeat_count`) = (1,1) (2,3) (2,5) then a last one

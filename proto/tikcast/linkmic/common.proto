@@ -252,10 +252,10 @@ enum LinkedSubReason {
 }
 
 message LinkerMediaChangeOperator {
-  int64 user_id = 1;  // unverified
-  .tikcast.linkmic.common.LinkMicUserAdminType operator_type = 2;  // unverified
-  string nick_name = 3;  // unverified
-  string display_id = 4;  // unverified
+  int64 user_id = 1;
+  .tikcast.linkmic.common.LinkMicUserAdminType operator_type = 2;
+  string nick_name = 3;
+  string display_id = 4;
 }
 
 enum LinkerMode {

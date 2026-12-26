@@ -144,7 +144,6 @@ pub struct AnnouncementEvent {
     #[prost(enumeration = "announcement_event::AnnouncementType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub announcement_type: i32,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
@@ -1466,6 +1465,27 @@ pub struct BottomMessage {
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
+pub struct BubbleDecoration {
+    /// unverified
+    #[prost(enumeration = "BubbleDecorationType", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub decoration_type: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub image: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Image>>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub text: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Text>>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub tp_text: ::core::option::Option<::prost::alloc::boxed::Box<super::data::TpText>>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
 pub struct BusinessContent {
     /// unverified
     #[prost(int64, tag = "1")]
@@ -1905,7 +1925,6 @@ pub struct CapsuleBizParamsMultiGuestApplyGuide {
     pub apply_user: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::User>,
     >,
-    /// unverified
     #[prost(enumeration = "LinkmicAudienceApplyNoticeDisplayStrategy", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub display_strategy: i32,
@@ -2620,7 +2639,6 @@ pub struct CompetitionScoreChange {
     #[prost(message, repeated, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub team_infos: ::prost::alloc::vec::Vec<super::data::CompetitionResultsTeamInfo>,
-    /// unverified
     #[prost(enumeration = "competition_score_change::TriggerReason", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub trigger_reason: i32,
@@ -2639,15 +2657,12 @@ pub mod competition_score_change {
     #[non_exhaustive]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct TakeTheStageBiz {
-        /// unverified
         #[prost(enumeration = "super::super::data::TakeTheStageStatus", tag = "1")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub status: i32,
-        /// unverified
         #[prost(int64, tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub performance_start_time: i64,
-        /// unverified
         #[prost(message, optional, boxed, tag = "3")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub order_info: ::core::option::Option<
@@ -2707,7 +2722,6 @@ pub mod competition_score_change {
     #[derive(::serde::Serialize)]
     #[derive(Clone, PartialEq, ::prost::Oneof)]
     pub enum BizInfo {
-        /// unverified
         #[prost(message, tag = "100")]
         TakeTheStageBiz(TakeTheStageBiz),
     }
@@ -2977,6 +2991,53 @@ pub struct EnhancementTextInfo {
     #[prost(message, repeated, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub enhancement_texts: ::prost::alloc::vec::Vec<EnhancementText>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct EnlargePositionStatusSynContent {
+    /// unverified
+    #[prost(int32, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub is_enlarge: i32,
+    /// unverified
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub target_position: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(enumeration = "super::data::EnlargeScreenScene", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub scene: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub operator_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<
+            super::super::tikcast::linkmic::common::LinkerMediaChangeOperator,
+        >,
+    >,
+    /// unverified
+    #[prost(string, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub layout_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, repeated, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub linked_user_ui_positions: ::prost::alloc::vec::Vec<
+        ::prost::alloc::string::String,
+    >,
+    /// unverified
+    #[prost(message, repeated, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enlarged_positions: ::prost::alloc::vec::Vec<
+        super::super::tikcast::linkmic::common::PosIdentity,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub target_pos_identity: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::PosIdentity>,
+    >,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -3735,6 +3796,47 @@ pub struct GameServerFeatureMessage {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub all_features: ::prost::alloc::vec::Vec<super::data::GameServerFeature>,
 }
+/// Progress of a gift whose variants the host collects.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GiftCollectionUpdateMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub gift_collection: ::core::option::Option<
+        ::prost::alloc::boxed::Box<gift_collection_update_message::GiftCollection>,
+    >,
+}
+/// Nested message and enum types in `GiftCollectionUpdateMessage`.
+pub mod gift_collection_update_message {
+    #[derive(::serde::Serialize)]
+    #[non_exhaustive]
+    #[derive(Clone, PartialEq, ::prost::Message)]
+    pub struct GiftCollection {
+        #[prost(int64, tag = "1")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub round: i64,
+        /// unverified
+        #[prost(string, tag = "2")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub effect_name_key: ::prost::alloc::string::String,
+        #[prost(message, required, tag = "3")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub gift: super::super::data::GiftStruct,
+        #[prost(int64, tag = "4")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub r#type: i64,
+        #[prost(bool, tag = "5")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub filter_host: bool,
+        #[prost(string, tag = "6")]
+        #[serde(skip_serializing_if = "crate::ext::is_default")]
+        pub schema_url: ::prost::alloc::string::String,
+    }
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -3770,7 +3872,6 @@ pub struct GiftGalleryMessage {
     #[prost(enumeration = "GiftGalleryMsgType", tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub msg_type: i32,
-    /// unverified
     #[prost(bool, tag = "21")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub all_sponsored: bool,
@@ -4114,7 +4215,6 @@ pub mod gift_message {
         #[prost(enumeration = "super::super::data::GiftTrayStyle", tag = "7")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub gift_tray_style: i32,
-        /// unverified
         #[prost(bool, tag = "21")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub become_all_sponsored: bool,
@@ -4360,6 +4460,34 @@ pub mod gift_refresh_message {
             }
         }
     }
+}
+/// Gifts that viewers can now send in this LIVE.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct GiftUnlockMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, repeated, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub gifts: ::prost::alloc::vec::Vec<super::data::GiftStruct>,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub bubble_text: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::Text>,
+    >,
+    /// unverified
+    #[prost(bool, tag = "18")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub style_dictate: bool,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "19")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub style_dictate_params: ::core::option::Option<
+        ::prost::alloc::boxed::Box<StyleDictateParams>,
+    >,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -4697,6 +4825,22 @@ pub mod in_room_banner_message {
             }
         }
     }
+}
+/// Asks the page to load its banners again.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct InRoomBannerRefreshMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub max_delay_seconds: i64,
+    /// unverified
+    #[prost(bool, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub only_anchor: bool,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -5949,7 +6093,6 @@ pub struct LinkMicArmies {
     pub battle_settings: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::BattleSettings>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "19")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub fuzzy_display_config_v2: ::core::option::Option<
@@ -6116,7 +6259,6 @@ pub struct LinkMicBattle {
     pub team_match_campaign: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::TeamMatchCampaign>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "21")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub fuzzy_display_config_v2: ::core::option::Option<
@@ -6825,6 +6967,35 @@ pub struct LinkMicOpponentGifts {
         ::prost::alloc::boxed::Box<super::data::EnigmaBattleExtraInfo>,
     >,
 }
+/// Someone's picture in a multi-guest LIVE was enlarged, or put back.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct LinkScreenChangeMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(enumeration = "LinkScreenChangeMessageType", tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub message_type: i32,
+    #[prost(oneof = "link_screen_change_message::Content", tags = "3, 4, 5")]
+    pub content: ::core::option::Option<link_screen_change_message::Content>,
+}
+/// Nested message and enum types in `LinkScreenChangeMessage`.
+pub mod link_screen_change_message {
+    #[derive(::serde::Serialize)]
+    #[derive(Clone, PartialEq, ::prost::Oneof)]
+    pub enum Content {
+        /// unverified
+        #[prost(message, tag = "3")]
+        GuestCancelEnlarge(super::LinkerGuestCancelEnlargeContent),
+        #[prost(message, tag = "4")]
+        EnlargeStatusSyn(super::LinkerEnlargeStatusSynContent),
+        /// unverified
+        #[prost(message, tag = "5")]
+        EnlargePosStatusSyn(super::EnlargePositionStatusSynContent),
+    }
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
@@ -6894,6 +7065,40 @@ pub struct LinkerCreateContent {
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct LinkerEnlargeStatusSynContent {
+    #[prost(int32, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub is_enlarge: i32,
+    #[prost(string, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub enlarge_linkmic_id: ::prost::alloc::string::String,
+    #[prost(enumeration = "super::data::EnlargeScreenScene", tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub scene: i32,
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub target_linkmic_id: ::prost::alloc::string::String,
+    #[prost(message, optional, boxed, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub operator_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<
+            super::super::tikcast::linkmic::common::LinkerMediaChangeOperator,
+        >,
+    >,
+    /// unverified
+    #[prost(string, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub layout_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, repeated, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub linked_user_ui_positions: ::prost::alloc::vec::Vec<
+        ::prost::alloc::string::String,
+    >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct LinkerEnterContent {
     /// unverified
@@ -6910,6 +7115,23 @@ pub struct LinkerEnterContent {
     pub anchor_setting_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::LinkmicUserSettingInfo>,
     >,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
+pub struct LinkerGuestCancelEnlargeContent {
+    /// unverified
+    #[prost(enumeration = "super::data::EnlargeScreenScene", tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub scene: i32,
+    /// unverified
+    #[prost(int32, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub is_reject_enlarge: i32,
+    /// unverified
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub cancel_linkmic_id: ::prost::alloc::string::String,
 }
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -7408,7 +7630,6 @@ pub struct LinkmicAudienceApplyGuide {
     #[prost(message, required, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub user: super::data::User,
-    /// unverified
     #[prost(enumeration = "LinkmicAudienceApplyNoticeDisplayStrategy", tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub display_strategy: i32,
@@ -8797,6 +9018,57 @@ pub struct P2pGroupChangeContent {
         ::prost::alloc::boxed::Box<super::super::tikcast::linkmic::common::LayoutData>,
     >,
 }
+/// A moderation dialog from TikTok.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct PerceptionMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(message, optional, boxed, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub dialog: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::PerceptionDialogInfo>,
+    >,
+    #[prost(message, optional, boxed, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub punish_info: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::PunishEventInfo>,
+    >,
+    /// unverified
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub end_time: i64,
+    /// unverified
+    #[prost(bool, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub show_violation_warning: bool,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub toast: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Text>>,
+    /// unverified
+    #[prost(int32, tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub float_style: i32,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub float_text: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::Text>,
+    >,
+    /// unverified
+    #[prost(message, optional, boxed, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub sheet: ::core::option::Option<
+        ::prost::alloc::boxed::Box<super::data::PerceptionSheetInfo>,
+    >,
+    /// unverified
+    #[prost(enumeration = "super::data::PerceptionDialogIconType", tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub float_icon_type: i32,
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
@@ -9623,7 +9895,6 @@ pub mod public_area_message_common {
                 ::prost::alloc::string::String,
                 ::prost::alloc::string::String,
             >,
-            /// unverified
             #[prost(string, tag = "6")]
             #[serde(skip_serializing_if = "crate::ext::is_default")]
             pub biz_name: ::prost::alloc::string::String,
@@ -9631,7 +9902,6 @@ pub mod public_area_message_common {
             #[prost(bool, tag = "10")]
             #[serde(skip_serializing_if = "crate::ext::is_default")]
             pub disable_count_frequency_control: bool,
-            /// unverified
             #[prost(bool, tag = "11")]
             #[serde(skip_serializing_if = "crate::ext::is_default")]
             pub disable_crm_click: bool,
@@ -9736,7 +10006,6 @@ pub mod public_area_message_common {
                 ::prost::alloc::string::String,
                 ::prost::alloc::string::String,
             >,
-            /// unverified
             #[prost(string, tag = "9")]
             #[serde(skip_serializing_if = "crate::ext::is_default")]
             pub biz_name: ::prost::alloc::string::String,
@@ -10913,6 +11182,30 @@ pub mod room_user_seq_message {
         pub delta: i64,
     }
 }
+/// A check of the room by TikTok.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct RoomVerifyMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int32, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub action: i32,
+    /// unverified
+    #[prost(string, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub content: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub notice_type: i64,
+    /// unverified
+    #[prost(bool, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub close_room: bool,
+}
 /// Follow, share or repost; `common.display_text.key` tells which.
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
@@ -11045,6 +11338,29 @@ pub struct SpecifiedDisplayText {
         ::prost::alloc::boxed::Box<super::data::Text>,
     >,
 }
+/// A reaction sent to someone on stage.
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct StageReactionMessage {
+    #[prost(message, optional, boxed, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
+    #[prost(int64, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub sender_user_id: i64,
+    #[prost(int64, repeated, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::ids_as_strings")]
+    pub to_user_id: ::prost::alloc::vec::Vec<i64>,
+    #[prost(string, repeated, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub reaction_id: ::prost::alloc::vec::Vec<::prost::alloc::string::String>,
+    #[prost(int64, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub show_time_ms: i64,
+}
 #[derive(::serde::Serialize)]
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
@@ -11075,6 +11391,85 @@ pub struct StreamStatusMessage {
     #[prost(message, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub streams: ::prost::alloc::vec::Vec<StreamStatusChangeInfo>,
+}
+#[derive(::serde::Serialize)]
+#[non_exhaustive]
+#[derive(Clone, PartialEq, ::prost::Message)]
+pub struct StyleDictateParams {
+    /// unverified
+    #[prost(message, repeated, tag = "1")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub bubble_decoration_list: ::prost::alloc::vec::Vec<BubbleDecoration>,
+    /// unverified
+    #[prost(bool, tag = "2")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub animated: bool,
+    /// unverified
+    #[prost(int32, tag = "3")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub duration: i32,
+    /// unverified
+    #[prost(string, tag = "4")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub onclick_schema: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "5")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub preselected_gift_id: i64,
+    /// unverified
+    #[prost(int64, tag = "6")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    #[serde(serialize_with = "crate::ext::as_string")]
+    pub preselected_match_item_id: i64,
+    /// unverified
+    #[prost(enumeration = "TapDismissArea", tag = "7")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub tap_dismiss_area: i32,
+    /// unverified
+    #[prost(string, tag = "8")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub background_color: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int64, tag = "9")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub max_line: i64,
+    /// unverified
+    #[prost(int64, tag = "10")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub max_width: i64,
+    /// unverified
+    #[prost(string, tag = "11")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub business_type: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "12")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub bubble_content_id: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "13")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub pointing_target_type: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(bool, tag = "14")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub show_trailing_arrow: bool,
+    /// unverified
+    #[prost(message, optional, tag = "15")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub entry_data: ::core::option::Option<super::data::EntryData>,
+    /// unverified
+    #[prost(string, tag = "16")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub log_extra: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(string, tag = "17")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub focus_icon_schema: ::prost::alloc::string::String,
+    /// unverified
+    #[prost(int32, tag = "18")]
+    #[serde(skip_serializing_if = "crate::ext::is_default")]
+    pub focus_icon_click_extend_time: i32,
 }
 /// Someone subscribed (Super Fan).
 #[derive(::serde::Serialize)]
@@ -12322,6 +12717,69 @@ impl BizType {
                 Some(Self::AgsAtRiskOfUnableToComment)
             }
             "BIZ_TYPE_PerceptionCenter" => Some(Self::PerceptionCenter),
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum BubbleDecorationType {
+    BubbleDecorationTypeBubbleText = 0,
+    BubbleDecorationTypeBackgroundImage = 1,
+    BubbleDecorationTypeTopLightImage = 2,
+    BubbleDecorationTypeHaloImage = 3,
+    BubbleDecorationTypeBottomLightImage = 4,
+    BubbleDecorationTypeMainIcon = 5,
+}
+impl BubbleDecorationType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::BubbleDecorationTypeBubbleText => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BUBBLE_TEXT"
+            }
+            Self::BubbleDecorationTypeBackgroundImage => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BACKGROUND_IMAGE"
+            }
+            Self::BubbleDecorationTypeTopLightImage => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_TOP_LIGHT_IMAGE"
+            }
+            Self::BubbleDecorationTypeHaloImage => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_HALO_IMAGE"
+            }
+            Self::BubbleDecorationTypeBottomLightImage => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BOTTOM_LIGHT_IMAGE"
+            }
+            Self::BubbleDecorationTypeMainIcon => {
+                "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_MAIN_ICON"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BUBBLE_TEXT" => {
+                Some(Self::BubbleDecorationTypeBubbleText)
+            }
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BACKGROUND_IMAGE" => {
+                Some(Self::BubbleDecorationTypeBackgroundImage)
+            }
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_TOP_LIGHT_IMAGE" => {
+                Some(Self::BubbleDecorationTypeTopLightImage)
+            }
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_HALO_IMAGE" => {
+                Some(Self::BubbleDecorationTypeHaloImage)
+            }
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_BOTTOM_LIGHT_IMAGE" => {
+                Some(Self::BubbleDecorationTypeBottomLightImage)
+            }
+            "BUBBLE_DECORATION_TYPE_BUBBLE_DECORATION_TYPE_MAIN_ICON" => {
+                Some(Self::BubbleDecorationTypeMainIcon)
+            }
             _ => None,
         }
     }
@@ -13960,6 +14418,55 @@ impl LinkMicAnchorConnectType {
 #[derive(::serde::Serialize)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
 #[repr(i32)]
+pub enum LinkScreenChangeMessageType {
+    BizTpyeLinkerUnknown = 0,
+    BizTypeLinkerCancelEnlarge = 1,
+    BizTypeEnlargeStatusSyn = 2,
+    BizTypeEnlargePositionStatusSyn = 3,
+}
+impl LinkScreenChangeMessageType {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::BizTpyeLinkerUnknown => {
+                "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TPYE_LINKER_UNKNOWN"
+            }
+            Self::BizTypeLinkerCancelEnlarge => {
+                "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_LINKER_CANCEL_ENLARGE"
+            }
+            Self::BizTypeEnlargeStatusSyn => {
+                "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_ENLARGE_STATUS_SYN"
+            }
+            Self::BizTypeEnlargePositionStatusSyn => {
+                "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_ENLARGE_POSITION_STATUS_SYN"
+            }
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TPYE_LINKER_UNKNOWN" => {
+                Some(Self::BizTpyeLinkerUnknown)
+            }
+            "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_LINKER_CANCEL_ENLARGE" => {
+                Some(Self::BizTypeLinkerCancelEnlarge)
+            }
+            "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_ENLARGE_STATUS_SYN" => {
+                Some(Self::BizTypeEnlargeStatusSyn)
+            }
+            "LINK_SCREEN_CHANGE_MESSAGE_TYPE_BIZ_TYPE_ENLARGE_POSITION_STATUS_SYN" => {
+                Some(Self::BizTypeEnlargePositionStatusSyn)
+            }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
 pub enum LinkmicAnchorGuideType {
     AnchorLinkmicGuide = 0,
     AnchorFollowGuide = 1,
@@ -15049,6 +15556,47 @@ impl SubscribingStatus {
             "SUBSCRIBING_STATUS_SubscribingStatus_NotInGracePeriod" => {
                 Some(Self::SubscribingStatusNotInGracePeriod)
             }
+            _ => None,
+        }
+    }
+}
+#[derive(::serde::Serialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, ::prost::Enumeration)]
+#[repr(i32)]
+pub enum TapDismissArea {
+    TapDismissAreaNone = 0,
+    TapDismissAreaBubbleSelf = 1,
+    TapDismissAreaPointingView = 2,
+    TapDismissAreaAll = 3,
+}
+impl TapDismissArea {
+    /// String value of the enum field names used in the ProtoBuf definition.
+    ///
+    /// The values are not transformed in any way and thus are considered stable
+    /// (if the ProtoBuf definition does not change) and safe for programmatic use.
+    pub fn as_str_name(&self) -> &'static str {
+        match self {
+            Self::TapDismissAreaNone => "TAP_DISMISS_AREA_TAP_DISMISS_AREA_NONE",
+            Self::TapDismissAreaBubbleSelf => {
+                "TAP_DISMISS_AREA_TAP_DISMISS_AREA_BUBBLE_SELF"
+            }
+            Self::TapDismissAreaPointingView => {
+                "TAP_DISMISS_AREA_TAP_DISMISS_AREA_POINTING_VIEW"
+            }
+            Self::TapDismissAreaAll => "TAP_DISMISS_AREA_TAP_DISMISS_AREA_ALL",
+        }
+    }
+    /// Creates an enum from field names used in the ProtoBuf definition.
+    pub fn from_str_name(value: &str) -> ::core::option::Option<Self> {
+        match value {
+            "TAP_DISMISS_AREA_TAP_DISMISS_AREA_NONE" => Some(Self::TapDismissAreaNone),
+            "TAP_DISMISS_AREA_TAP_DISMISS_AREA_BUBBLE_SELF" => {
+                Some(Self::TapDismissAreaBubbleSelf)
+            }
+            "TAP_DISMISS_AREA_TAP_DISMISS_AREA_POINTING_VIEW" => {
+                Some(Self::TapDismissAreaPointingView)
+            }
+            "TAP_DISMISS_AREA_TAP_DISMISS_AREA_ALL" => Some(Self::TapDismissAreaAll),
             _ => None,
         }
     }

@@ -28,27 +28,27 @@ message ControlChaosInfo {
 }
 
 message GameInteractionEffectInfo {
-  string instruction_icon_url = 1;  // unverified
-  .webcast.data.viewer_picks_extra.GameInteractionText instruction_name = 2;  // unverified
-  .webcast.data.viewer_picks_extra.GameInteractionText instruction_desc = 3;  // unverified
-  .webcast.data.viewer_picks_extra.GameInteractionText effect_type_name = 4;  // unverified
+  string instruction_icon_url = 1;
+  .webcast.data.viewer_picks_extra.GameInteractionText instruction_name = 2;
+  .webcast.data.viewer_picks_extra.GameInteractionText instruction_desc = 3;
+  .webcast.data.viewer_picks_extra.GameInteractionText effect_type_name = 4;
   string effect_mode = 5;  // unverified
-  .webcast.data.viewer_picks_extra.GameInteractionText effect_mode_name = 6;  // unverified
-  string instruction = 7;  // unverified
-  string effect_id = 8;  // unverified
-  string effect_version = 9;  // unverified
-  int32 protocol_version = 10;  // unverified
-  string gift_id = 11;  // unverified
-  int32 effect_type = 12;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionText effect_mode_name = 6;
+  string instruction = 7;
+  string effect_id = 8;
+  string effect_version = 9;
+  int32 protocol_version = 10;
+  string gift_id = 11;
+  int32 effect_type = 12;
 }
 
 message GameInteractionText {
-  string default_pattern = 1;  // unverified
-  string key = 2;  // unverified
+  string default_pattern = 1;
+  string key = 2;
 }
 
 message GameTricksShortcut {
-  repeated .webcast.data.viewer_picks_extra.HotKey hot_keys = 1;  // unverified
+  repeated .webcast.data.viewer_picks_extra.HotKey hot_keys = 1;
 }
 
 enum GameTricksType {
@@ -58,24 +58,24 @@ enum GameTricksType {
 
 message GiftPickExtra {
   .webcast.data.viewer_picks_extra.GiftPickExtraGameTricks game_tricks = 1;  // unverified
-  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteraction game_interaction = 2;  // unverified
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteraction game_interaction = 2;
 }
 
 message GiftPickExtraGameInteraction {
-  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionStorage storage = 1;  // unverified
-  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionExternal external = 2;  // unverified
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionStorage storage = 1;
+  .webcast.data.viewer_picks_extra.GiftPickExtraGameInteractionExternal external = 2;
 }
 
 message GiftPickExtraGameInteractionExternal {
-  .webcast.data.viewer_picks_extra.GameInteractionEffectInfo effect_info = 1;  // unverified
+  .webcast.data.viewer_picks_extra.GameInteractionEffectInfo effect_info = 1;
 }
 
 message GiftPickExtraGameInteractionStorage {
-  string instruction = 1;  // unverified
-  string instruction_desc_key = 2;  // unverified
-  int32 protocol_version = 3;  // unverified
-  string effect_id = 4;  // unverified
-  string effect_version = 8;  // unverified
+  string instruction = 1;
+  string instruction_desc_key = 2;
+  int32 protocol_version = 3;
+  string effect_id = 4;
+  string effect_version = 8;
 }
 
 message GiftPickExtraGameTricks {
@@ -92,8 +92,8 @@ message GiftPickExtraGameTricksStorage {
 }
 
 message HotKey {
-  .webcast.data.viewer_picks_extra.HotKeyType key_type = 1;  // unverified
-  repeated .webcast.data.viewer_picks_extra.KeyBoardHotKey keyboard_keys = 2;  // unverified
+  .webcast.data.viewer_picks_extra.HotKeyType key_type = 1;
+  repeated .webcast.data.viewer_picks_extra.KeyBoardHotKey keyboard_keys = 2;
   repeated .webcast.data.viewer_picks_extra.MouseHotKey mouse_keys = 3;  // unverified
 }
 
@@ -130,20 +130,20 @@ enum MouseType {
 }
 
 message ProfileExtra {
-  .webcast.data.viewer_picks_extra.ProfileExtraGameTricks game_tricks = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameTricks game_tricks = 1;
   .webcast.data.viewer_picks_extra.ProfileExtraGameInteraction game_interaction = 2;
 }
 
 message ProfileExtraGameInteraction {
   .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionStorage storage = 1;
-  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionExternal external = 2;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameInteractionExternal external = 2;
 }
 
 message ProfileExtraGameInteractionExternal {
-  string game_name = 1;  // unverified
-  string game_name_key = 2;  // unverified
-  string game_icon_url = 3;  // unverified
-  string game_tag_id = 4;  // unverified
+  string game_name = 1;
+  string game_name_key = 2;
+  string game_icon_url = 3;
+  string game_tag_id = 4;
 }
 
 message ProfileExtraGameInteractionStorage {
@@ -153,7 +153,7 @@ message ProfileExtraGameInteractionStorage {
 }
 
 message ProfileExtraGameTricks {
-  .webcast.data.viewer_picks_extra.ProfileExtraGameTricksStorage storage = 1;  // unverified
+  .webcast.data.viewer_picks_extra.ProfileExtraGameTricksStorage storage = 1;
   .webcast.data.viewer_picks_extra.ProfileExtraGameTricksExternal external = 2;  // unverified
 }
 
@@ -164,7 +164,7 @@ message ProfileExtraGameTricksExternal {
 }
 
 message ProfileExtraGameTricksStorage {
-  .webcast.data.viewer_picks_extra.GameTricksType game_tricks_type = 1;  // unverified
-  int64 game_tag_id = 2;  // unverified
-  .webcast.data.viewer_picks_extra.GameTricksShortcut game_tricks_shortcut = 3;  // unverified
+  .webcast.data.viewer_picks_extra.GameTricksType game_tricks_type = 1;
+  int64 game_tag_id = 2;
+  .webcast.data.viewer_picks_extra.GameTricksShortcut game_tricks_shortcut = 3;
 }

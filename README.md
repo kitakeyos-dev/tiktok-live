@@ -45,7 +45,7 @@ messages for anyone who wants to extend it.
 ## Stability
 
 Room messages use TikTok's own message types: the `.proto` files in [`proto/`](proto) hold the schema from TikTok's
-web client (about 830 messages), and module `proto` is generated from them. Every captured message decodes against
+web client (about 860 messages), and module `proto` is generated from them. Every captured message decodes against
 it; fields that never showed up in a capture are marked "unverified". Message types, `Event`, `Error`, `Reconnect`
 and `StopReason` are `#[non_exhaustive]`. The protocol itself can change at TikTok's will.
 

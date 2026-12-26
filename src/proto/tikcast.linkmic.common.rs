@@ -528,20 +528,16 @@ pub struct LinkUserIdentity {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct LinkerMediaChangeOperator {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub user_id: i64,
-    /// unverified
     #[prost(enumeration = "LinkMicUserAdminType", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub operator_type: i32,
-    /// unverified
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub nick_name: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub display_id: ::prost::alloc::string::String,

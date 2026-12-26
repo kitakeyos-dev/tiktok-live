@@ -16,8 +16,8 @@ enum Alignment {
 }
 
 message BoardCell {
-  string type = 1;  // unverified
-  string text = 2;  // unverified
+  string type = 1;
+  string text = 2;
   .webcast.data.host_board.TuxIcon icon = 3;  // unverified
   .webcast.data.Image image = 4;  // unverified
   .webcast.data.host_board.Alignment alignment = 5;  // unverified
@@ -25,7 +25,7 @@ message BoardCell {
   .webcast.data.host_board.ClickAction click_action = 7;  // unverified
   bool nonfoldable = 8;  // unverified
   string id = 9;  // unverified
-  .webcast.data.host_board.Padding padding = 10;  // unverified
+  .webcast.data.host_board.Padding padding = 10;
   .webcast.data.host_board.TextStyle text_style = 11;  // unverified
   .webcast.data.host_board.ImageStyle image_style = 12;  // unverified
   bytes params_data = 13;  // unverified
@@ -52,7 +52,7 @@ message ClickAction {
 }
 
 message DisplayPosition {
-  int64 margin_top = 1;  // unverified
+  int64 margin_top = 1;
   .webcast.data.host_board.Alignment alignment = 2;
 }
 
@@ -62,11 +62,11 @@ message HostBoard {
   string board_id = 3;
   string template_id = 4;  // unverified
   string biz_template_id = 5;  // unverified
-  int32 priority = 6;  // unverified
+  int32 priority = 6;
   .webcast.data.host_board.ClickAction click_action = 7;  // unverified
-  repeated .webcast.data.host_board.BoardCell cell_list = 8;  // unverified
-  .webcast.data.host_board.Padding padding = 9;  // unverified
-  bytes params_data = 10;  // unverified
+  repeated .webcast.data.host_board.BoardCell cell_list = 8;
+  .webcast.data.host_board.Padding padding = 9;
+  bytes params_data = 10;
   bool non_clippable = 11;
   bool non_foldable = 12;
   bool non_deletable = 13;
@@ -92,10 +92,10 @@ message MultiHostBoard {
 }
 
 message Padding {
-  int32 padding_left = 1;  // unverified
-  int32 padding_right = 2;  // unverified
-  int32 padding_top = 3;  // unverified
-  int32 padding_bottom = 4;  // unverified
+  int32 padding_left = 1;
+  int32 padding_right = 2;
+  int32 padding_top = 3;
+  int32 padding_bottom = 4;
 }
 
 message TextStyle {

@@ -3,11 +3,9 @@
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BoardCell {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub r#type: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub text: ::prost::alloc::string::String,
@@ -39,7 +37,6 @@ pub struct BoardCell {
     #[prost(string, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding: ::core::option::Option<::prost::alloc::boxed::Box<Padding>>,
@@ -103,7 +100,6 @@ pub mod click_action {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct DisplayPosition {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub margin_top: i64,
@@ -132,7 +128,6 @@ pub struct HostBoard {
     #[prost(string, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub biz_template_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub priority: i32,
@@ -140,15 +135,12 @@ pub struct HostBoard {
     #[prost(message, optional, boxed, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub click_action: ::core::option::Option<::prost::alloc::boxed::Box<ClickAction>>,
-    /// unverified
     #[prost(message, repeated, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cell_list: ::prost::alloc::vec::Vec<BoardCell>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding: ::core::option::Option<::prost::alloc::boxed::Box<Padding>>,
-    /// unverified
     #[prost(bytes = "vec", tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub params_data: ::prost::alloc::vec::Vec<u8>,
@@ -224,19 +216,15 @@ pub struct MultiHostBoard {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct Padding {
-    /// unverified
     #[prost(int32, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding_left: i32,
-    /// unverified
     #[prost(int32, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding_right: i32,
-    /// unverified
     #[prost(int32, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding_top: i32,
-    /// unverified
     #[prost(int32, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub padding_bottom: i32,

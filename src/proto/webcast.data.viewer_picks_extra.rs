@@ -20,23 +20,19 @@ pub struct ControlChaosInfo {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GameInteractionEffectInfo {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction_icon_url: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction_name: ::core::option::Option<
         ::prost::alloc::boxed::Box<GameInteractionText>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction_desc: ::core::option::Option<
         ::prost::alloc::boxed::Box<GameInteractionText>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_type_name: ::core::option::Option<
@@ -46,33 +42,26 @@ pub struct GameInteractionEffectInfo {
     #[prost(string, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_mode: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_mode_name: ::core::option::Option<
         ::prost::alloc::boxed::Box<GameInteractionText>,
     >,
-    /// unverified
     #[prost(string, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_version: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "10")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub protocol_version: i32,
-    /// unverified
     #[prost(string, tag = "11")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub gift_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "12")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_type: i32,
@@ -81,11 +70,9 @@ pub struct GameInteractionEffectInfo {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GameInteractionText {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub default_pattern: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub key: ::prost::alloc::string::String,
@@ -94,7 +81,6 @@ pub struct GameInteractionText {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GameTricksShortcut {
-    /// unverified
     #[prost(message, repeated, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub hot_keys: ::prost::alloc::vec::Vec<HotKey>,
@@ -109,7 +95,6 @@ pub struct GiftPickExtra {
     pub game_tricks: ::core::option::Option<
         ::prost::alloc::boxed::Box<GiftPickExtraGameTricks>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_interaction: ::core::option::Option<
@@ -120,13 +105,11 @@ pub struct GiftPickExtra {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GiftPickExtraGameInteraction {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub storage: ::core::option::Option<
         ::prost::alloc::boxed::Box<GiftPickExtraGameInteractionStorage>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub external: ::core::option::Option<
@@ -137,7 +120,6 @@ pub struct GiftPickExtraGameInteraction {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GiftPickExtraGameInteractionExternal {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_info: ::core::option::Option<
@@ -148,23 +130,18 @@ pub struct GiftPickExtraGameInteractionExternal {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct GiftPickExtraGameInteractionStorage {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub instruction_desc_key: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int32, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub protocol_version: i32,
-    /// unverified
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub effect_version: ::prost::alloc::string::String,
@@ -209,11 +186,9 @@ pub struct GiftPickExtraGameTricksStorage {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct HotKey {
-    /// unverified
     #[prost(enumeration = "HotKeyType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub key_type: i32,
-    /// unverified
     #[prost(message, repeated, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub keyboard_keys: ::prost::alloc::vec::Vec<KeyBoardHotKey>,
@@ -248,7 +223,6 @@ pub struct MouseHotKey {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ProfileExtra {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_tricks: ::core::option::Option<
@@ -269,7 +243,6 @@ pub struct ProfileExtraGameInteraction {
     pub storage: ::core::option::Option<
         ::prost::alloc::boxed::Box<ProfileExtraGameInteractionStorage>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub external: ::core::option::Option<
@@ -280,19 +253,15 @@ pub struct ProfileExtraGameInteraction {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct ProfileExtraGameInteractionExternal {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_name: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_name_key: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_icon_url: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_tag_id: ::prost::alloc::string::String,
@@ -316,7 +285,6 @@ pub struct ProfileExtraGameInteractionStorage {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ProfileExtraGameTricks {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub storage: ::core::option::Option<
@@ -350,16 +318,13 @@ pub struct ProfileExtraGameTricksExternal {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct ProfileExtraGameTricksStorage {
-    /// unverified
     #[prost(enumeration = "GameTricksType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_tricks_type: i32,
-    /// unverified
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub game_tag_id: i64,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub game_tricks_shortcut: ::core::option::Option<
