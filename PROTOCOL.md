@@ -84,7 +84,7 @@ Fields that never occurred in the captures are marked `// unverified`; known mea
 
 `src/proto/` is generated from `proto/` by `cargo run --manifest-path tools/protogen/Cargo.toml` (prost-build with
 protox, so no `protoc` is needed). Before writing the `.proto` files, every captured message was walked alongside
-the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,217 messages of 72 methods from over
+the schema, checking wire types, UTF-8 strings and unknown field numbers: 2,242 messages of 72 methods from over
 ten channels, no wrong type and six unknown numbers (`EnvelopeMessage.EnvelopeInfo` 19, `GiftTrayInfo` 17 and 18,
 `LudoPlayerState` 11 and 12, `LudoStateMessage` 4). (The extraction
 and check scripts read TikTok's bundles and are not part of this repository.)
@@ -99,7 +99,9 @@ Meanings checked against real messages:
 - `GiftMessage.fan_ticket_count` equals the coins the message adds; `repeat_count` is the streak total so far;
   `repeat_end` is 1 on the streak's last message; `group_id` is the same for the whole streak.
 - `SocialMessage.common.display_text.key` tells follow (`..._follow_...`), share (`..._share`) and repost apart.
-- `ControlMessage.action` 3: the LIVE ended. 1 came with `extra.source` `app_pause`: by its name, a pause.
+- `ControlMessage.action`: 1 the host paused (captured with `extra.source` `app_pause`), 2 the host is back, 3 the LIVE
+  ended, 4 TikTok ended it (captured with "Your LIVE was discontinued due to inactivity."). TikTok's page treats 3 and
+  4 alike.
 - Method `WebcastRoomPinMessage` carries type `PinMessage`, the only method whose type has another name.
   `pin_msg_id` equals its own `common.msg_id`, not the id of the pinned message; `display_duration` was always 60.
 - `UnauthorizedMemberMessage`: a viewer who is not logged in joined; the name is `nick_name_prefix` (`Viewer%s`)
@@ -142,6 +144,8 @@ Meanings checked against real messages:
   seconds (600), until `end_time`.
 - `GiftRefreshMessage`: load the gift panel again, after a random delay between `timing.delay_min_ms` and
   `delay_max_ms`; `scene_ctx` names the PK battle that caused it.
+- `PrivilegeUserStateChangeMessage` was captured twice (two user ids, a 1 and a 1000), but the web client has no schema
+  for it.
 - `MultiGuestSocialGameBollMessage`, another game between guests (`game_id` 3002, Ludo is 3001), is left without a
   type on purpose: the schema leaves its payload empty, while `Event::Unknown` keeps the fields by number.
 - `LinkScreenChangeMessage.message_type` 2: `enlarge_status_syn.is_enlarge` 1 enlarged the picture of

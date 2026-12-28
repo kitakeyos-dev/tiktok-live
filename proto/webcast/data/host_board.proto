@@ -21,7 +21,7 @@ message BoardCell {
   .webcast.data.host_board.TuxIcon icon = 3;  // unverified
   .webcast.data.Image image = 4;  // unverified
   .webcast.data.host_board.Alignment alignment = 5;  // unverified
-  int32 bottom_padding = 6;  // unverified
+  int32 bottom_padding = 6;
   .webcast.data.host_board.ClickAction click_action = 7;  // unverified
   bool nonfoldable = 8;  // unverified
   string id = 9;  // unverified
@@ -60,7 +60,7 @@ message HostBoard {
   string biz_type = 1;
   string sub_biz_type = 2;
   string board_id = 3;
-  string template_id = 4;  // unverified
+  string template_id = 4;
   string biz_template_id = 5;  // unverified
   int32 priority = 6;
   .webcast.data.host_board.ClickAction click_action = 7;  // unverified
@@ -87,7 +87,7 @@ message MultiHostBoard {
   bool foldable = 2;  // unverified
   .webcast.data.host_board.DisplayPosition position = 3;
   string cur_board_id = 4;
-  .webcast.data.host_board.BoardStyle board_style = 5;  // unverified
+  .webcast.data.host_board.BoardStyle board_style = 5;
   int64 version = 6;
 }
 

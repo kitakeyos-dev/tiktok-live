@@ -122,7 +122,8 @@ events! {
     Competition(CompetitionMessage) = "competition",
     /// Ranking of a competition between the members of a group LIVE.
     CompetitionRankList(CompetitionRankListMessage) = "competitionRankList",
-    /// Room control other than the end of the LIVE (which is [`Event::Ended`]).
+    /// Room control: `action` 1 the host paused, 2 is back, 4 TikTok ended the LIVE (`perception_dialog` and
+    /// `punish_info` say why; [`Event::Ended`] follows). The normal end is [`Event::Ended`] alone.
     Control(ControlMessage) = "control",
     EmoteChat(EmoteChatMessage) = "emoteChat",
     Envelope(EnvelopeMessage) = "envelope",

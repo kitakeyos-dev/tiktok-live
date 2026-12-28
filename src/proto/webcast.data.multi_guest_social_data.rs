@@ -208,7 +208,6 @@ pub struct LudoSessionState {
     #[prost(enumeration = "GameSessionStatus", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub status: i32,
-    /// unverified
     #[prost(enumeration = "GameEndReason", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub end_reason: i32,

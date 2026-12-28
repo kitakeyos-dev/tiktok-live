@@ -1589,9 +1589,9 @@ message GiftEffectAnimaxSpec {
 }
 
 message GiftEffectCrossScreenStickerSpec {
-  map<int64, int32> single_action_asset_ids = 1;  // unverified
-  map<int64, int32> action_asset_ids = 2;  // unverified
-  map<int64, int32> reaction_asset_ids = 3;  // unverified
+  map<int64, int32> single_action_asset_ids = 1;
+  map<int64, int32> action_asset_ids = 2;
+  map<int64, int32> reaction_asset_ids = 3;
 }
 
 message GiftEffectInlineResource {
@@ -1622,7 +1622,7 @@ message GiftEffectSerialSpec {
 }
 
 message GiftEffectSpecs {
-  .webcast.data.GiftEffectCrossScreenStickerSpec cross_screen_sticker = 1;  // unverified
+  .webcast.data.GiftEffectCrossScreenStickerSpec cross_screen_sticker = 1;
   .webcast.data.GiftEffectLynxSpec lynx = 2;
   .webcast.data.GiftEffectPrefabSpec prefab = 3;
   .webcast.data.GiftEffectSerialSpec serial_spec = 4;  // unverified
@@ -1757,9 +1757,9 @@ message GiftStruct {
     repeated .webcast.data.GiftStruct.ColorGroup groups = 1;  // unverified
   }
   message CrossScreenEffectInfo {
-    map<int64, int32> single_action_effect_ids = 1;  // unverified
-    map<int64, int32> action_effect_ids = 2;  // unverified
-    map<int64, int32> reaction_effect_ids = 3;  // unverified
+    map<int64, int32> single_action_effect_ids = 1;
+    map<int64, int32> action_effect_ids = 2;
+    map<int64, int32> reaction_effect_ids = 3;
   }
   message GiftPanelBanner {
     .webcast.data.Text display_text = 1;  // unverified
@@ -1909,7 +1909,7 @@ message GiftStruct {
   bool is_global_gift = 116;  // unverified
   bool disable_gallery_banner = 117;  // unverified
   .webcast.data.GiftStruct.UGGiftStructInfo ug_gift_info = 118;  // unverified
-  .webcast.data.GiftStruct.CrossScreenEffectInfo cross_screen_effect_info = 119;  // unverified
+  .webcast.data.GiftStruct.CrossScreenEffectInfo cross_screen_effect_info = 119;
   .webcast.data.GiftPanelBeaconBubble beacon_bubble = 120;  // unverified
   map<string, .webcast.data.GiftResource> gift_resources = 121;  // unverified
   int64 resource_id = 122;  // unverified
@@ -2442,20 +2442,20 @@ message LinkmicUserSettingInfo {
   .webcast.data.LinkmicUserSettingShowAction fix_mic_num = 3;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_user = 4;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_follower_only = 5;
-  .webcast.data.LinkmicApplierSortSetting applier_sort_setting = 7;  // unverified
+  .webcast.data.LinkmicApplierSortSetting applier_sort_setting = 7;
   int64 applier_sort_gift_score_threshold = 8;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_friends = 9;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_followers = 10;
   .webcast.data.LinkmicUserSettingShowAction allow_request_from_others = 11;
   .webcast.data.LinkmicUserSettingShowAction enable_show_multi_guest_layout = 12;
   .webcast.data.LinkmicUserSettingDisableVideoLinkmic disable_video_linkmic = 13;  // unverified
-  .webcast.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;  // unverified
+  .webcast.data.LinkmicUserSettingMultiGuestApplyAutoApprove multi_guest_apply_auto_approve = 14;
   int64 multi_guest_share_revenue_info_version = 15;  // unverified
   .webcast.data.LinkmicUserSettingShowAction show_available_spot = 16;
   .webcast.data.LinkmicUserSettingShowAction save_as_default_layout = 17;
   .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation = 18;
   .webcast.data.LinkmicUserSettingMultiGuestAllowCohostInvitation multi_guest_allow_cohost_invitation_once = 19;
-  .webcast.data.LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera = 20;  // unverified
+  .webcast.data.LinkmicUserSettingDisableGuestOpenCamera disable_guest_open_camera = 20;
 }
 
 enum LinkmicUserSettingLayout {
@@ -2849,11 +2849,11 @@ enum PerceptionDialogIconType {
 }
 
 message PerceptionDialogInfo {
-  .webcast.data.PerceptionDialogIconType icon_type = 1;  // unverified
-  .webcast.data.Text title = 2;  // unverified
-  .webcast.data.Text sub_title = 3;  // unverified
+  .webcast.data.PerceptionDialogIconType icon_type = 1;
+  .webcast.data.Text title = 2;
+  .webcast.data.Text sub_title = 3;
   .webcast.data.Text advice_action_text = 4;  // unverified
-  .webcast.data.Text default_action_text = 5;  // unverified
+  .webcast.data.Text default_action_text = 5;
   string violation_detail_url = 6;  // unverified
   int32 scene = 7;
   int64 target_user_id = 8;  // unverified
@@ -3174,7 +3174,7 @@ message RecommendedPlaybookInfo {
     map<string, string> custom_atomic_capabilities = 1;  // unverified
   }
   repeated int64 playbook_ids = 1;
-  map<int64, .webcast.data.RecommendedPlaybookInfo.PlaybookBizExtra> playbook_biz_extras = 2;  // unverified
+  map<int64, .webcast.data.RecommendedPlaybookInfo.PlaybookBizExtra> playbook_biz_extras = 2;
 }
 
 message ReqSong {
@@ -3893,7 +3893,7 @@ message User {
   message Border {
     .webcast.data.Image icon = 1;
     int64 level = 2;
-    string source = 3;  // unverified
+    string source = 3;
     .webcast.data.Image profile_decoration_ribbon = 4;
     .webcast.data.PrivilegeLogExtra border_privilege_log_extra = 5;
     .webcast.data.PrivilegeLogExtra profile_privilege_log_extra = 6;
@@ -4496,9 +4496,9 @@ message ViewerPicksInfo {
   int64 round_duration_sec = 4;
   int64 start_time_ms = 5;
   int64 end_time_ms = 6;
-  bool has_duration = 7;  // unverified
+  bool has_duration = 7;
   bool has_score = 8;
-  bool enable_auto_restart = 9;  // unverified
+  bool enable_auto_restart = 9;
   bool started_from_auto_restart = 10;
   string viewer_picks_id_str = 11;
   .webcast.data.ViewerPicksDisplayMode display_mode = 12;

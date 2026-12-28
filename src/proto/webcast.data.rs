@@ -3446,15 +3446,12 @@ pub struct GiftEffectAnimaxSpec {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GiftEffectCrossScreenStickerSpec {
-    /// unverified
     #[prost(map = "int64, int32", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub single_action_asset_ids: ::std::collections::HashMap<i64, i32>,
-    /// unverified
     #[prost(map = "int64, int32", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub action_asset_ids: ::std::collections::HashMap<i64, i32>,
-    /// unverified
     #[prost(map = "int64, int32", tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub reaction_asset_ids: ::std::collections::HashMap<i64, i32>,
@@ -3540,7 +3537,6 @@ pub struct GiftEffectSerialSpec {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct GiftEffectSpecs {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cross_screen_sticker: ::core::option::Option<
@@ -4010,7 +4006,6 @@ pub struct GiftStruct {
     pub ug_gift_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<gift_struct::UgGiftStructInfo>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "119")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cross_screen_effect_info: ::core::option::Option<
@@ -4137,15 +4132,12 @@ pub mod gift_struct {
     #[non_exhaustive]
     #[derive(Clone, PartialEq, ::prost::Message)]
     pub struct CrossScreenEffectInfo {
-        /// unverified
         #[prost(map = "int64, int32", tag = "1")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub single_action_effect_ids: ::std::collections::HashMap<i64, i32>,
-        /// unverified
         #[prost(map = "int64, int32", tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub action_effect_ids: ::std::collections::HashMap<i64, i32>,
-        /// unverified
         #[prost(map = "int64, int32", tag = "3")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub reaction_effect_ids: ::std::collections::HashMap<i64, i32>,
@@ -5569,7 +5561,6 @@ pub struct LinkmicUserSettingInfo {
     #[prost(enumeration = "LinkmicUserSettingShowAction", tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub allow_request_from_follower_only: i32,
-    /// unverified
     #[prost(enumeration = "LinkmicApplierSortSetting", tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub applier_sort_setting: i32,
@@ -5592,7 +5583,6 @@ pub struct LinkmicUserSettingInfo {
     #[prost(enumeration = "LinkmicUserSettingDisableVideoLinkmic", tag = "13")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub disable_video_linkmic: i32,
-    /// unverified
     #[prost(enumeration = "LinkmicUserSettingMultiGuestApplyAutoApprove", tag = "14")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub multi_guest_apply_auto_approve: i32,
@@ -5618,7 +5608,6 @@ pub struct LinkmicUserSettingInfo {
     )]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub multi_guest_allow_cohost_invitation_once: i32,
-    /// unverified
     #[prost(enumeration = "LinkmicUserSettingDisableGuestOpenCamera", tag = "20")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub disable_guest_open_camera: i32,
@@ -6407,15 +6396,12 @@ pub struct PatternRef {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct PerceptionDialogInfo {
-    /// unverified
     #[prost(enumeration = "PerceptionDialogIconType", tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub icon_type: i32,
-    /// unverified
     #[prost(message, optional, boxed, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub title: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub sub_title: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
@@ -6423,7 +6409,6 @@ pub struct PerceptionDialogInfo {
     #[prost(message, optional, boxed, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub advice_action_text: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
-    /// unverified
     #[prost(message, optional, boxed, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub default_action_text: ::core::option::Option<::prost::alloc::boxed::Box<Text>>,
@@ -6952,7 +6937,6 @@ pub struct RecommendedPlaybookInfo {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::ids_as_strings")]
     pub playbook_ids: ::prost::alloc::vec::Vec<i64>,
-    /// unverified
     #[prost(map = "int64, message", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub playbook_biz_extras: ::std::collections::HashMap<
@@ -9576,7 +9560,6 @@ pub mod user {
         #[prost(int64, tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub level: i64,
-        /// unverified
         #[prost(string, tag = "3")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub source: ::prost::alloc::string::String,
@@ -11528,14 +11511,12 @@ pub struct ViewerPicksInfo {
     #[prost(int64, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub end_time_ms: i64,
-    /// unverified
     #[prost(bool, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub has_duration: bool,
     #[prost(bool, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub has_score: bool,
-    /// unverified
     #[prost(bool, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub enable_auto_restart: bool,

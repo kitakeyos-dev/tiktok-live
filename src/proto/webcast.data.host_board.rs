@@ -21,7 +21,6 @@ pub struct BoardCell {
     #[prost(enumeration = "Alignment", tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub alignment: i32,
-    /// unverified
     #[prost(int32, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub bottom_padding: i32,
@@ -120,7 +119,6 @@ pub struct HostBoard {
     #[prost(string, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub board_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub template_id: ::prost::alloc::string::String,
@@ -204,7 +202,6 @@ pub struct MultiHostBoard {
     #[prost(string, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub cur_board_id: ::prost::alloc::string::String,
-    /// unverified
     #[prost(enumeration = "BoardStyle", tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub board_style: i32,

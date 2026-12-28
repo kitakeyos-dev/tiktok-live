@@ -144,7 +144,7 @@ message LudoRollPreview {
 message LudoSessionState {
   int64 host_user_id = 1;
   .webcast.data.multi_guest_social_data.GameSessionStatus status = 2;
-  .webcast.data.multi_guest_social_data.GameEndReason end_reason = 3;  // unverified
+  .webcast.data.multi_guest_social_data.GameEndReason end_reason = 3;
   string rules_version = 4;
   repeated int64 turn_order = 5;
 }

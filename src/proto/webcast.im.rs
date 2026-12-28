@@ -1382,7 +1382,6 @@ pub struct BizLayoutState {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct BizSpotExtra {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub multi_guest_biz_spot_extra: ::core::option::Option<
@@ -2802,7 +2801,7 @@ pub struct ControlMessage {
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub common: ::core::option::Option<::prost::alloc::boxed::Box<Common>>,
-    /// 3 = the LIVE ended.
+    /// 1 = the host paused, 2 = the host is back, 3 = the LIVE ended, 4 = TikTok ended the LIVE.
     #[prost(int64, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub action: i64,
@@ -2815,7 +2814,6 @@ pub struct ControlMessage {
     pub extra: ::core::option::Option<
         ::prost::alloc::boxed::Box<control_message::Extra>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub perception_dialog: ::core::option::Option<
@@ -2827,7 +2825,6 @@ pub struct ControlMessage {
     pub perception_audience_text: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::Text>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "7")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub punish_info: ::core::option::Option<
@@ -2854,7 +2851,6 @@ pub mod control_message {
         #[prost(string, tag = "1")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub ban_info_url: ::prost::alloc::string::String,
-        /// unverified
         #[prost(int64, tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub reason_no: i64,
@@ -4109,7 +4105,6 @@ pub struct GiftMessage {
     #[prost(string, tag = "47")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub to_member_nickname: ::prost::alloc::string::String,
-    /// unverified
     #[prost(message, optional, boxed, tag = "48")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub interactive_gift_info: ::core::option::Option<
@@ -4164,7 +4159,6 @@ pub mod gift_message {
         #[prost(int64, tag = "1")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub cross_screen_delay: i64,
-        /// unverified
         #[prost(int64, tag = "2")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub cross_screen_role: i64,
@@ -4172,7 +4166,6 @@ pub mod gift_message {
         #[prost(enumeration = "super::GiftMessageIgnoreConfig", tag = "3")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         pub ignore_config: i32,
-        /// unverified
         #[prost(int64, tag = "4")]
         #[serde(skip_serializing_if = "crate::ext::is_default")]
         #[serde(serialize_with = "crate::ext::as_string")]
@@ -8394,7 +8387,6 @@ pub struct MultiGuestBizLayoutExtra {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct MultiGuestBizSpotExtra {
-    /// unverified
     #[prost(message, optional, boxed, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub sound_ware_effect_extra: ::core::option::Option<
@@ -10433,13 +10425,11 @@ pub struct RankTextMessage {
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub cur_user_id: i64,
-    /// unverified
     #[prost(message, optional, boxed, tag = "8")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub left_icon: ::core::option::Option<
         ::prost::alloc::boxed::Box<super::data::Image>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "9")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub content: ::core::option::Option<::prost::alloc::boxed::Box<super::data::Text>>,
@@ -11269,20 +11259,16 @@ pub struct SocialMessage {
 #[non_exhaustive]
 #[derive(Clone, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct SoundWareEffectExtra {
-    /// unverified
     #[prost(string, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub static_image_name: ::prost::alloc::string::String,
-    /// unverified
     #[prost(string, tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub dynamic_image_name: ::prost::alloc::string::String,
-    /// unverified
     #[prost(int64, tag = "3")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub user_right_id: i64,
-    /// unverified
     #[prost(int64, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
@@ -11948,7 +11934,6 @@ pub struct UserArmiesWrapper {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UserCountdownInfo {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
@@ -11985,13 +11970,11 @@ pub struct UserFanTicket {
     #[prost(int32, tag = "4")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub match_rank: i32,
-    /// unverified
     #[prost(message, optional, boxed, tag = "5")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub countdown_info: ::core::option::Option<
         ::prost::alloc::boxed::Box<UserCountdownInfo>,
     >,
-    /// unverified
     #[prost(message, optional, boxed, tag = "6")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub play_info: ::core::option::Option<::prost::alloc::boxed::Box<UserPlayInfo>>,
@@ -12052,12 +12035,10 @@ pub struct UserModelPredictionData {
 #[non_exhaustive]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, ::prost::Message)]
 pub struct UserPlayInfo {
-    /// unverified
     #[prost(int64, tag = "1")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     #[serde(serialize_with = "crate::ext::as_string")]
     pub play_id: i64,
-    /// unverified
     #[prost(enumeration = "super::data::multi_guest_play::PlayScene", tag = "2")]
     #[serde(skip_serializing_if = "crate::ext::is_default")]
     pub play_scene: i32,

@@ -257,10 +257,11 @@ async fn listen(ws: Ws, tx: &Tx, dump: Option<&Path>) -> Close {
                         }
                         let ev = Event::from_message(&item.method, &item.payload);
                         let ended = matches!(ev, Event::Ended);
-                        if tx.send(ev).await.is_err() {
+                        let cut = cut_off(&ev);
+                        if tx.send(ev).await.is_err() || (cut && tx.send(Event::Ended).await.is_err()) {
                             return Close::Abandoned;
                         }
-                        if ended {
+                        if ended || cut {
                             let _ = out.send(Message::Close(None)).await;
                             return Close::Ended;
                         }
@@ -285,6 +286,11 @@ fn save(dir: &Path, method: &str, body: &[u8]) {
     if n < 40 {
         let _ = std::fs::write(dir.join(format!("{n}.bin")), body);
     }
+}
+
+/// TikTok ended the LIVE itself (`action` 4). The event goes out first, as it says why; [`Event::Ended`] follows.
+fn cut_off(ev: &Event) -> bool {
+    matches!(ev, Event::Control(c) if c.action == 4)
 }
 
 #[cfg(test)]
@@ -319,5 +325,13 @@ mod tests {
             im::PushFrame { payload_type: "im_enter_room_resp".into(), payload: vec![1, 2], ..Default::default() }
                 .encode_to_vec();
         assert!(messages(&first).is_empty());
+    }
+
+    #[test]
+    fn tiktok_ending_the_live_ends_the_session() {
+        let control = |action| Event::from_message("WebcastControlMessage", &[0x10, action]);
+        assert!(cut_off(&control(4)));
+        assert!(!cut_off(&control(1)) && !cut_off(&control(2)));
+        assert!(matches!(control(3), Event::Ended));
     }
 }
